@@ -1,0 +1,11 @@
+"""Gera o index.html do site a partir do app (mesmo arquivo usado no Claude)."""
+import sys
+src = open(sys.argv[1], encoding="utf-8").read()
+head = (
+        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17604a">'
+        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
+        '<script src="fb.js"></script><script src="config.js"></script><script src="site.js"></script>')
+i = src.index("</head>")
+out = src[:i] + head + src[i:]
+out = out.replace("<title>Meu controle financeiro</title>", "<title>10 Pila</title>", 1)
+open("index.html", "w", encoding="utf-8").write(out)

@@ -1,0 +1,36 @@
+/* 10 Pila fora do Claude: login com Firebase e a mesma API de dados que o app usa no Claude. */
+(function(){
+var K="fin1";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function clearLocal(){ls(K,null);ls(K+"_pend",null);ls(K+"_uid",null)}
+if(!ls(K+"_uid"))clearLocal();
+var css='#lg{position:fixed;inset:0;z-index:99999;background:var(--bg,#f4f6f3);display:flex;align-items:flex-start;justify-content:center;overflow:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#lg .bx{width:100%;max-width:360px;margin:10vh 16px 24px;background:#fff;border:1px solid #dde3de;border-radius:16px;padding:22px}#lg h1{margin:0 0 4px;font-size:26px;color:#17604a}#lg p{margin:0 0 14px;color:#66706a;font-size:14px}#lg label{display:block;font-size:13px;color:#66706a;margin:10px 0 4px}#lg input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #dde3de;border-radius:10px;background:#f4f6f3}#lg button{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:10px;border:1px solid #dde3de;background:#fff;margin-top:10px;cursor:pointer}#lg button.p{background:#17604a;color:#fff;border-color:#17604a;font-weight:600}#lg .er{color:#a8322b;font-size:14px;min-height:18px;margin-top:8px}#lg .ok{color:#1b6b3a}#lg a{color:#17604a;font-size:14px;cursor:pointer;text-decoration:underline}';
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var MODE="in";
+function box(){var c=MODE==="up";return'<div class="bx"><h1>10 Pila</h1><p>'+(c?"Crie sua conta com e-mail e uma senha.":"Entre com seu e-mail e senha.")+'</p><label for="lge">E-mail</label><input id="lge" type="email" autocomplete="email"><label for="lgs">Senha'+(c?" (mínimo 6 caracteres)":"")+'</label><input id="lgs" type="password" autocomplete="'+(c?"new-password":"current-password")+'">'+(c?'<label for="lgs2">Repita a senha</label><input id="lgs2" type="password" autocomplete="new-password">':"")+'<div class="er" id="lger"></div><button class="p" id="lgb">'+(c?"Criar conta":"Entrar")+'</button><button id="lgm">'+(c?"Já tenho conta: entrar":"Criar uma conta nova")+'</button>'+(c?"":'<p style="margin-top:14px"><a id="lgf">Esqueci minha senha</a></p>')+'</div>'}
+function show(msg){var o=document.getElementById("lg");if(!o){o=document.createElement("div");o.id="lg";document.body.appendChild(o)}o.innerHTML=msg?'<div class="bx"><h1>10 Pila</h1><p>'+msg+'</p></div>':box();o.style.display="flex";
+var b=document.getElementById("lgb");if(!b)return;b.onclick=go;document.getElementById("lgm").onclick=function(){MODE=MODE==="up"?"in":"up";show()};var f=document.getElementById("lgf");if(f)f.onclick=forgot;
+o.onkeydown=function(e){if(e.key==="Enter")go()};setTimeout(function(){var i=document.getElementById("lge");if(i)i.focus()},30)}
+function hide(){var o=document.getElementById("lg");if(o)o.style.display="none"}
+function err(m,ok){var e=document.getElementById("lger");if(e){e.textContent=m;e.className=ok?"er ok":"er"}}
+function why(e){var c=e&&e.code||"";if(/invalid-email/.test(c))return"E-mail inválido.";if(/invalid-credential|wrong-password|user-not-found/.test(c))return"E-mail ou senha errados.";if(/email-already-in-use/.test(c))return"Já existe uma conta com esse e-mail. Use Entrar.";if(/weak-password/.test(c))return"Senha fraca: use pelo menos 6 caracteres.";if(/too-many-requests/.test(c))return"Muitas tentativas. Espere alguns minutos.";if(/network/.test(c))return"Sem internet agora.";return"Não deu certo ("+c+")."}
+var A,DB,F=window.FB;
+function go(){var e=document.getElementById("lge").value.trim(),s=document.getElementById("lgs").value;if(!e||!s){err("Preencha e-mail e senha.");return}
+if(MODE==="up"){if(s!==document.getElementById("lgs2").value){err("As duas senhas não são iguais.");return}err("Criando conta…",1);F.createUserWithEmailAndPassword(A,e,s).catch(function(x){err(why(x))})}
+else{err("Entrando…",1);F.signInWithEmailAndPassword(A,e,s).catch(function(x){err(why(x))})}}
+function forgot(){var e=document.getElementById("lge").value.trim();if(!e){err("Digite seu e-mail acima e toque de novo em Esqueci minha senha.");return}F.sendPasswordResetEmail(A,e).then(function(){err("Enviamos um e-mail para trocar a senha. Veja também o spam.",1)},function(x){err(why(x))})}
+var userP=null,resU;userP=new Promise(function(r){resU=r});
+function wrapDoc(path){var r=F.doc(DB,path);return{get:function(){return F.getDoc(r).then(function(s){return{exists:s.exists(),data:function(){return s.data()},id:s.id}})},set:function(d){return F.setDoc(r,d)},delete:function(){return F.deleteDoc(r)},collection:function(n){return wrapCol(path+"/"+n)}}}
+function wrapCol(path){return{get:function(){return F.getDocs(F.collection(DB,path)).then(function(q){return{docs:q.docs.map(function(d){return{id:d.id,data:function(){return d.data()}}})}})},doc:function(id){return wrapDoc(path+"/"+id)}}}
+var dbNs={doc:function(p){return wrapDoc(p)}};
+window.claude={use:function(n){if(n==="db")return userP.then(function(u){return u?dbNs:null});if(n==="user")return userP.then(function(u){return u?{id:function(){return Promise.resolve(u.uid)}}:null});return Promise.resolve(null)}};
+window.SITE={email:"",logout:function(){clearLocal();F.signOut(A).then(function(){location.reload()})}};
+function start(){if(!window.FB_CONFIG||!F){show("O app ainda não foi configurado. Volte daqui a pouco.");return}
+var app=F.initializeApp(window.FB_CONFIG);A=F.getAuth(app);DB=F.initializeFirestore(app,{ignoreUndefinedProperties:true});
+show("Carregando…");
+F.onAuthStateChanged(A,function(u){if(!u){if(ls(K+"_uid"))clearLocal();show();return}
+if(ls(K+"_uid")!==u.uid){clearLocal();ls(K+"_uid",u.uid);location.reload();return}
+SITE.email=u.email||"";hide();resU(u)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+})();
