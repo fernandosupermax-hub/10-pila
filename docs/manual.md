@@ -102,15 +102,23 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Fatura do mês: despesas no crédito do mês selecionado.
 
 ## 9. Projetos
-- Na aba Projetos, crie quantos projetos quiser: informe o nome e, se quiser, uma meta de valor.
-- Em cada projeto, escolha a conta do banco, digite um valor e toque em Aportar ou Resgatar.
-  - Aportar: o dinheiro sai da conta escolhida e entra no projeto. O saldo do banco diminui.
-  - Resgatar: o dinheiro sai do projeto e volta para a conta escolhida. Não dá para resgatar mais do que o projeto tem.
-  - A opção "Sem conta (não mexe no banco)" só muda o valor do projeto.
-- Alterar: o botão "Alterar" de cada projeto permite mudar o nome, a meta e o valor guardado hoje. Mudar o valor por aqui não mexe nas contas do banco.
-  - Aportes e resgates aparecem nos lançamentos como transferência (por exemplo "Itaú → Projeto FÉRIAS"). Não contam como receita nem despesa. Para desfazer, exclua o lançamento: o valor do projeto e do banco voltam ao que eram.
-- Com meta definida, aparece a barra com o percentual atingido.
-- Para excluir, toque em Excluir e toque de novo para confirmar.
+Seus sonhos e metas, com o dinheiro andando.
+- **Topo:** total guardado em todos os projetos e o botão "+ Novo projeto".
+- **Primeiro uso:** toque em um exemplo (Reserva de emergência, Viagem, Troca do carro, Casa, Estudo) para já abrir o cadastro preenchido, ou em "Criar do meu jeito".
+- **Cadastro:** nome, ícone, cor, meta (digite só os números, o app põe vírgula e ponto), prazo opcional (mês e ano) e quanto já tem guardado (só marca, não mexe no banco). Com meta e prazo, o app mostra quanto guardar por mês para chegar lá.
+- **Guardar todo mês (opcional):** marque, informe o valor (vem sugerido pela meta e prazo) e o dia. Esse aporte entra na Projeção como compromisso e, no dia, o sino lembra. O app não move o dinheiro sozinho: você toca em Guardar.
+- **Cartões:** o primeiro projeto (o principal) tem um anel que fecha conforme o percentual. Os outros têm barra. Cada um mostra quanto falta, o prazo ("faltam 5 meses") e uma frase de ritmo, como "Guardando R$ 600 por mês, tu chega lá em jun/2027" ou "No ritmo atual, atinge em março". Sem meta ou sem histórico, não inventa previsão.
+- **Marcos:** 25%, 50%, 75% e 100%. Ao passar de um marco guardando dinheiro, aparece uma chuva de confete e o selo fica marcado. Em 100%, o cartão vira "Conquista!" com o botão "Concluir e arquivar".
+- **Guardar e Resgatar:** botões no cartão. Escolha o valor e a conta.
+  - Guardar: o dinheiro sai da conta escolhida e fica reservado no projeto, fora do saldo livre. O saldo do banco diminui.
+  - Resgatar: o dinheiro volta para a conta escolhida. Não dá para resgatar mais do que o projeto tem.
+  - "Sem conta (não mexe no banco)" só muda o valor do projeto.
+  - Na mesma tela aparece o histórico de aportes e resgates do projeto.
+- **Por voz ou texto:** "guarda 50 no projeto viagem" (ou "resgata 100 da viagem") abre a tela de Guardar ou Resgatar já preenchida.
+- **Alterar (lápis):** muda nome, ícone, cor, meta, prazo, valor guardado hoje (sem mexer no banco) e o aporte mensal. Também tem "Mais prioridade"/"Menos prioridade" (o primeiro da lista é o principal), "Concluir / arquivar" e "Excluir projeto" (toque duas vezes).
+- **Concluídos e arquivados:** ficam numa lista no fim da tela, com o botão Reativar.
+- Aportes e resgates aparecem nos lançamentos como transferência (por exemplo "Itaú → Projeto FÉRIAS"). Não contam como receita nem despesa. Para desfazer, exclua o lançamento: o valor do projeto e do banco voltam ao que eram.
+- **Em outras telas:** Gráficos mostra quanto foi guardado nos projetos no mês; a Projeção inclui os aportes mensais combinados; o sino lembra o dia do aporte e prazo perto, e leva para a aba Projetos.
 
 ## 10. Meu carro
 - Toque no carrinho na barra de baixo (no computador, Meu carro na barra de baixo também).
@@ -300,3 +308,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: Gráficos: novo gráfico com a projeção dos próximos 3 meses.
 - 18/12/2026: Meu carro reconstruído com visual de garagem: foto de fundo, desenho do carro que entra, estaciona e fica vermelho conforme o vencimento mais apertado (seguro, óleo ou revisão), indicadores com custo do carro no mês, cartão do seguro, saúde do carro, próximos vencimentos e abas organizadas. Novos campos: marca, modelo, ano, placa, carroceria, cor do desenho, tanque e foto própria; combustível, posto e tanque cheio no abastecimento (com comparação gasolina x etanol); gastos do carro (IPVA parcelado, pedágio, lavagem, estacionamento, multa, manutenção); valores do seguro.
 - 18/12/2026: o desenho do carro foi trocado pelo próprio carro da foto da garagem, que fica prata e é pintado de vermelho (prazos) ou verde (pagamentos). O carro virou o destaque da tela, com quadros de seguro, financiamento, óleo, revisão, pneus e IPVA ao lado; tocar em um deles faz o carro mostrar aquele andamento.
+- 18/12/2026: aba Projetos virou área de sonhos e metas: total guardado no topo, cadastro em janela com ícone, cor, meta com máscara, prazo e aporte mensal sugerido, anel e barras animados, frase de ritmo, marcos com confete, Guardar e Resgatar com histórico, prioridade, arquivar, exemplos no primeiro uso, "guarda 50 no projeto viagem" por voz ou texto, e integração com Gráficos, Projeção e sino.
