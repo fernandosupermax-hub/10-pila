@@ -54,6 +54,8 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 ## 5. Parcelamento no cartão de crédito
 - Escolha a forma de pagamento Crédito e informe o valor total e o número de parcelas.
+- Logo abaixo de "Em quantas parcelas?", o app já mostra a conta pronta, por exemplo "3x de R$ 333,33 (última de R$ 333,34) · total R$ 1.000,00".
+- Na Projeção, cada mês mostra só a parcela daquele mês na fatura, nunca o valor total da compra.
 - O app divide o valor e lança uma parcela em cada mês seguinte, como "TV (3/12)". A diferença de centavos do arredondamento vai para a última parcela.
 - A fatura do mês aparece na área de Carteiras, na tela inicial.
 - Para excluir, use a lixeira em qualquer parcela e escolha entre apagar só aquela parcela ou todas as parcelas da compra.
@@ -240,3 +242,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: no Financiamento, o carro fica verde na proporção do número de parcelas pagas.
 - 18/12/2026: no celular, o número em destaque no topo passou a ser o Saldo nos bancos, igual ao computador. O Resultado do mês fica logo abaixo.
 - 18/12/2026: Projeção: as compras no crédito de cada mês são somadas na fatura do mês seguinte, separadas por cartão.
+- 18/12/2026: no lançamento no crédito, o app mostra na hora o valor de cada parcela enquanto você digita o valor total e o número de parcelas.
