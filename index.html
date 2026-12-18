@@ -56,7 +56,7 @@ nav .mc{width:auto;height:auto;margin:0 0 12px;padding:11px 12px;border-radius:1
 <div id="t" role="status"></div>
 <script>
 var K="fin1";
-function DEF(){return{tx:[],boxes:[],cash:0,goals:{},cats:{out:["Moradia","Alimentação em casa","Alimentação fora de casa","Transporte","Saúde","Educação","Lazer","Assinaturas","Compras","Impostos e taxas","Dívidas","Outros"],in:["Salário","Vale refeição","Vale alimentação","Bônus","Renda extra","Rendimentos","Outros"]},bonusCat:1}}
+function DEF(){return{name:"",tx:[],boxes:[],cash:0,goals:{},cats:{out:["Moradia","Alimentação em casa","Alimentação fora de casa","Transporte","Saúde","Educação","Lazer","Assinaturas","Compras","Impostos e taxas","Dívidas","Outros"],in:["Salário","Vale refeição","Vale alimentação","Bônus","Renda extra","Rendimentos","Outros"]},bonusCat:1}}
 var S=null,HADLOCAL=false;try{S=JSON.parse(localStorage.getItem(K));HADLOCAL=!!(S&&S.tx)}catch(e){}
 if(!S||!S.tx)S=DEF();cars();
 function save(){if(!CL.ready)CL.dirty=true;try{localStorage.setItem(K+"_pend","1")}catch(e){}cloudPush();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}

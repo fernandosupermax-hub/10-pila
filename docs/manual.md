@@ -243,3 +243,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: no celular, o número em destaque no topo passou a ser o Saldo nos bancos, igual ao computador. O Resultado do mês fica logo abaixo.
 - 18/12/2026: Projeção: as compras no crédito de cada mês são somadas na fatura do mês seguinte, separadas por cartão.
 - 18/12/2026: no lançamento no crédito, o app mostra na hora o valor de cada parcela enquanto você digita o valor total e o número de parcelas.
+- 18/12/2026: conta nova começa zerada e sem nome na saudação (antes aparecia "Olá, Fernando" para quem criava conta).
