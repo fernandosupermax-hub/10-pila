@@ -33,5 +33,8 @@ F.onAuthStateChanged(A,function(u){if(!u){if(ls(K+"_uid"))clearLocal();show();re
 if(ls(K+"_uid")!==u.uid){clearLocal();ls(K+"_uid",u.uid);location.reload();return}
 SITE.email=u.email||"";hide();resU(u)})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+/* Convite de instalação: guarda o pedido do navegador para o botão "Instalar app". */
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.PWA_EVT=e;if(window.render)try{render()}catch(x){}});
+window.addEventListener("appinstalled",function(){window.PWA_EVT=null;window.PWA_OK=1;if(window.render)try{render()}catch(x){}});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();

@@ -11,7 +11,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Endereço: https://fernandosupermax-hub.github.io/10-pila/ . Abre em qualquer navegador, sem precisar do Claude.
 - Entre com e-mail e senha. Na primeira vez, toque em "Criar uma conta nova". Esqueceu a senha? Toque em "Esqueci minha senha" e siga o e-mail.
 - Cada pessoa vê só os próprios dados. Em Ajustes → Sua conta → "Sair da conta" para trocar de usuário.
-- Instalar no celular: no Chrome, três pontinhos → "Instalar app" (ou "Adicionar à tela inicial"). No iPhone, Safari → Compartilhar → "Adicionar à Tela de Início".
+- Instalar no celular: em Ajustes, quadro **Instalar app**, toque em "Instalar app". No celular, a tela inicial também mostra o convite "Instale o 10 Pila no celular" (o ✕ esconde o convite). Se o navegador não abrir a janela de instalação: no Chrome, três pontinhos → "Instalar app" (ou "Adicionar à tela inicial"). No iPhone, Safari → Compartilhar → "Adicionar à Tela de Início".
 - Atualizações chegam sozinhas: o endereço não muda. Recarregue a página (ou feche e abra o app instalado) para ver a versão nova.
 - Para ditar por voz no site, use o microfone do teclado do celular no campo de texto.
 
@@ -31,7 +31,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Cartões de meta: um para cada categoria com meta definida.
 - Carteiras: dinheiro, vale refeição e caixinhas, mais a fatura do cartão de crédito no mês.
 - Últimos lançamentos: os cinco mais recentes, com atalho "Ver todos".
-- Barra de baixo: Início, Gráficos, microfone (centro), Meu carro e Projetos. No celular, os Ajustes ficam na engrenagem do topo da tela inicial.
+- Barra de baixo: Início, Gráficos, microfone (centro), Meu carro, Projeção e Projetos, com o nome escrito embaixo de cada ícone. No celular, os Ajustes ficam na engrenagem do topo da tela inicial.
 
 ## 3. Como fazer um lançamento
 **Pelo botão Lançar:** toque em Lançar com o campo vazio. Abre a tela de lançamento, onde você escolhe Despesa ou Receita e preenche os campos.
@@ -40,6 +40,10 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - despesa 35 restaurante
 - receita 5000 salário
 - TV 1200 em 12x crédito
+
+**Categoria automática:** o app só escolhe a categoria quando encontra uma palavra clara na frase (por exemplo "restaurante", "mercado", "uber"). Sem palavra clara, usa "Outros". Você pode trocar na tela de conferência.
+
+**Conta:** quem ainda não cadastrou banco vê "Sem conta" já escolhido. Para cadastrar um banco ali mesmo, escolha "+ Cadastrar nova conta" na lista.
 
 **Campos da tela de lançamento:** valor (pode digitar 1.200,50 ou 1200,50), descrição, categoria (ou "Sem categoria"), forma de pagamento (débito, crédito, dinheiro, vale refeição/alimentação ou Pix), parcelas (só no crédito) e data.
 
@@ -62,6 +66,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Limite atual: o app usa a data da compra e não o dia de fechamento do cartão.
 
 ## 6. Receitas, vale refeição e vale alimentação
+- Toda receita guarda como o dinheiro chegou: "Transferência ou depósito" (padrão), "Pix" ou "Dinheiro". O app lembra a última escolha entre Pix e Transferência. Receita em dinheiro vai para a Carteira, não para o banco (igual ao Bônus). Receita num cartão benefício fica como "Cartão benefício".
 - Categorias de receita: salário, vale refeição, vale alimentação, renda extra, rendimentos e outros.
 - O saldo de vale refeição na tela inicial soma as receitas dessas duas categorias e desconta as despesas pagas com a forma "Vale refeição/alimentação".
 
@@ -244,3 +249,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: Projeção: as compras no crédito de cada mês são somadas na fatura do mês seguinte, separadas por cartão.
 - 18/12/2026: no lançamento no crédito, o app mostra na hora o valor de cada parcela enquanto você digita o valor total e o número de parcelas.
 - 18/12/2026: conta nova começa zerada e sem nome na saudação (antes aparecia "Olá, Fernando" para quem criava conta).
+- 18/12/2026: ajustes de uso: conta padrão "Sem conta" para quem não tem banco; categoria automática só com palavra clara (senão "Outros"); últimos lançamentos do mais novo para o mais antigo; receita sempre com forma (Transferência, Pix ou Dinheiro), inclusive no CSV; ícone de Ajustes virou engrenagem; nomes embaixo dos ícones da barra; barras de despesa em vermelho nos gráficos; botão "Instalar app" em Ajustes e convite na tela inicial do celular.
