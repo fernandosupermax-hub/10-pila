@@ -23,7 +23,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 ## 2. Tela inicial
 - No topo: o mês (setas ‹ › para mudar), a saudação com seu nome, o sino de alertas e a engrenagem, que abre os Ajustes.
-- Resultado do mês: receitas menos despesas do mês, com os totais logo abaixo. Não é o saldo do banco.
+- No topo, em destaque: Saldo nos bancos (o dinheiro que está nos bancos hoje). Logo abaixo, menor, o Resultado do mês (receitas menos despesas do mês), com os totais de receitas e despesas. O resultado não é o saldo do banco.
 - Saldo nos bancos: a soma do dinheiro em todos os bancos cadastrados, com o saldo de cada um. Sem banco cadastrado, aparece o botão "+ Cadastrar banco". O botão "Bancos e cartões" leva ao cadastro, em Ajustes.
 - Saldo benefícios: logo abaixo, a soma dos cartões benefício (Ticket, Flash, VR, VA), com o saldo de cada um. Sem cartão cadastrado, aparece o botão "+ Cadastrar cartão benefício".
 - Cartões de crédito: aparece quando há cartão de crédito cadastrado, com o valor em aberto de cada cartão e o botão "Pagar fatura".
@@ -237,3 +237,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: nova categoria de receita "Bônus". Bônus é sempre em dinheiro: entra na carteira e não pede conta do banco.
 - 18/12/2026: aba Financiamento no Meu carro: percentual quitado, quanto falta, próxima parcela, parcela automática na Projeção e aviso no sino perto do vencimento.
 - 18/12/2026: no Financiamento, o carro fica verde na proporção do número de parcelas pagas.
+- 18/12/2026: no celular, o número em destaque no topo passou a ser o Saldo nos bancos, igual ao computador. O Resultado do mês fica logo abaixo.
