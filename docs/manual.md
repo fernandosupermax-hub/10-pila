@@ -113,6 +113,13 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - **Verificar nível do óleo:** informe a data e de quantos em quantos dias verificar (padrão 30).
 - **Valor pago (opcional):** se você informar, o app pergunta quem pagou. Se foi você, vira despesa na categoria "Manutenção do carro". Se foi a empresa, não sai da sua conta.
 - **Histórico de serviços:** lista tudo o que foi feito. A lixeira apaga o registro e a despesa ligada a ele.
+
+### Financiamento
+- Na aba **Financiamento** do carro, informe o valor da parcela, o número de parcelas, o dia do vencimento e o mês da 1ª parcela. Banco e valor financiado são opcionais.
+- O app conta como pagas as parcelas com vencimento até hoje e mostra o percentual quitado, quanto falta pagar, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também quanto custam os juros e taxas.
+- Pagou uma parcela adiantada ou atrasada? Use "+ 1 parcela paga" ou "− 1 parcela paga".
+- A parcela entra sozinha na Projeção como despesa fixa (categoria Transporte) até a última parcela. Dá para desligar isso no "Alterar".
+- O sino avisa 5 dias antes do vencimento.
 - **Seguro e contatos:** segurado, seguradora, número da apólice, validade do seguro, telefones da seguradora, do corretor, da oficina, da concessionária e do guincho. Salva sozinho. Os telefones preenchidos aparecem no topo em "Ligar em caso de emergência". Faltando 30 dias ou menos para o seguro vencer, aparece um aviso.
 - **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, e seguro vencendo.
 
@@ -227,3 +234,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: ao salvar um lançamento com data anterior ao saldo informado da conta, o app avisa que o saldo do banco não muda (o saldo informado já inclui o que veio antes dele).
 - 18/12/2026: Projeção: receita fixa agora pede "De onde vem" (Salário, Ticket / vale, Bônus ou Outra), o dia do mês e onde cai (banco, cartão benefício ou carteira). Cada mês e o resumo mostram as receitas separadas por origem.
 - 18/12/2026: nova categoria de receita "Bônus". Bônus é sempre em dinheiro: entra na carteira e não pede conta do banco.
+- 18/12/2026: aba Financiamento no Meu carro: percentual quitado, quanto falta, próxima parcela, parcela automática na Projeção e aviso no sino perto do vencimento.
