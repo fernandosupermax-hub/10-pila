@@ -2,7 +2,7 @@
 import sys
 src = open(sys.argv[1], encoding="utf-8").read()
 head = (
-        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17604a">'
+        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1512">'
         '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
         '<script src="fb.js"></script><script src="config.js"></script><script src="site.js"></script>')
 i = src.index("</head>")
