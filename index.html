@@ -165,6 +165,8 @@ nav .mc{width:64px;height:64px;min-width:64px;margin:-34px 10px 0;padding:0;bord
 .cft{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.cft i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:cft 1.7s cubic-bezier(.25,.6,.4,1) both}@keyframes cft{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.2}}
 @media(min-width:900px){.bxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bxg .c{margin:0}.bxl{display:flex;flex-direction:column;gap:14px}.bxexs{grid-template-columns:repeat(5,1fr)}.bxempty{padding:30px}}
 @media(prefers-reduced-motion:reduce){.bxra,.bxg .gx{animation:none!important}}
+.cgrid{display:grid;gap:12px;margin-bottom:12px}.cgrid .c{margin:0}.cgc{display:grid;gap:12px;align-content:start}
+@media(min-width:900px){.ctop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:14px}.ctop .cqa{flex-direction:column;margin:0!important}.ctop .cqa button{flex:1}.ctop .kcs{margin:0}.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start;margin-bottom:14px}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1512"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="fb.js"></script><script src="config.js"></script><script src="site.js"></script></head><body>
 <main id="app"></main>
 <nav id="nv"></nav>
@@ -654,7 +656,7 @@ function carPhoto(file,cb){var r=new FileReader();r.onload=function(){var im=new
 function car(){var cs=cars(),c=carD(),an=CARLV!=="car";CARLV="car";var h='<h1 style="margin-bottom:10px">Meu carro</h1>';
 h+='<div class="cchips">'+cs.map(function(x){return'<button data-a="carSel" data-id="'+x.id+'" class="'+(x.id===c.id&&!NEWCAR?"on":"")+'">'+ic("car")+" "+esc(x.n||"Carro")+(x.emp?" · empresa":"")+"</button>"}).join("")+'<button data-a="carNew" class="'+(NEWCAR?"on":"")+'">+ Novo carro</button></div>';
 if(NEWCAR)return h+carForm(null);if(EDITCAR)return h+carForm(c);
-h+=heroCar(c,an)+'<div class="cgr"><div><div class="row2 cqa" style="margin:0 0 12px"><button class="p" data-a="fuel" style="flex:1">⛽ Abastecer</button><button data-a="gx" style="flex:1">🧾 Gasto do carro</button></div>'+indCar(c)+"</div><div>"+segCard(c)+healthCard(c)+dueList(c)+"</div></div>";
+var ik=indCar(c),ix=ik.indexOf('<div class="c cbk">');h+=heroCar(c,an)+'<div class="ctop"><div class="row2 cqa" style="margin:0 0 12px"><button class="p" data-a="fuel" style="flex:1">⛽ Abastecer</button><button data-a="gx" style="flex:1">🧾 Gasto do carro</button></div>'+(ix>-1?ik.slice(0,ix):ik)+'</div><div class="cgrid"><div class="cgc">'+(ix>-1?ik.slice(ix):"")+segCard(c)+"</div>"+healthCard(c)+dueList(c)+"</div>";
 h+=carTabs()+'<div class="ctc">';if(CT==="serv")h+=servHtml(c);else if(CT==="info")h+=infoHtml(c);else if(CT==="fin")h+=finHtml(c);else h+=fuelHtml(c);return h+"</div>"}
 function fuelHtml(c){var st=fuelStats(c),ef=fuelEff(c),f=fuelSorted(c),h="";
 if(!f.length)return'<div class="c">'+emp("⛽","Nenhum abastecimento ainda. Registre o primeiro com o km do painel. O consumo aparece a partir do segundo.",'<button class="p" data-a="fuel">+ Abastecimento</button>')+"</div>";
