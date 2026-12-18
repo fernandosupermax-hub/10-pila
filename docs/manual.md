@@ -23,7 +23,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 ## 2. Tela inicial
 - **Visual "Noite Gaúcha" (desde 18/12/2026):** tema escuro verde-noite com destaque em verde-lima. No topo, o logo **10 Pila** e "Olá, [seu nome]" (se o nome estiver em Ajustes). Ícones de alertas, atualizar e Ajustes (engrenagem) em círculos.
-- **Resultado do mês** é o cartão principal: valor grande em lima (vermelho se ficar negativo), com Receitas e Despesas lado a lado logo abaixo. O total nos bancos aparece no canto do mesmo cartão.
+- **Cartão principal no celular:** Saldo nos bancos em destaque (valor grande em lima), com o saldo de cada conta em letra pequena logo abaixo. No mesmo cartão vêm o Resultado do mês, menor, e Receitas e Despesas lado a lado. Sem banco cadastrado, o destaque é o Resultado do mês. No computador, o Resultado do mês continua em destaque no quadro da direita.
 - **Lançamentos:** cada linha tem um ícone da categoria, o nome, a data e a categoria, e o valor colorido (lima para receita, vermelho para despesa). Para editar ou excluir, toque no lançamento: a tela de edição tem o botão "Excluir este lançamento". Aportes e resgates de projetos abrem direto a confirmação de exclusão.
 - Quando ainda não há banco, cartão benefício, dinheiro na carteira ou lançamentos, aparece um aviso curto com ícone e um botão para começar.
 - No topo: o mês (setas ‹ › para mudar), a saudação com seu nome, o sino de alertas e a engrenagem, que abre os Ajustes.
@@ -257,3 +257,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: prévia do novo painel para computador em previa.html (barra de botões embaixo, visual mais claro, gráfico dos últimos 6 meses). A versão principal continua igual até o Fernando aprovar.
 - 18/12/2026: prévia do painel: o gráfico de receitas e despesas mostra o mês passado, o mês atual e os 4 seguintes. Os meses futuros usam o previsto na Projeção e aparecem mais claros, com asterisco.
 - 18/12/2026: novo visual "Noite Gaúcha" em todas as telas (tema escuro com destaque lima, fonte Inter, logo 10 Pila, Resultado do mês em destaque, ícone de categoria nos lançamentos, editar/excluir pelo toque no lançamento, avisos curtos quando falta cadastro, gráficos com resumo do mês, tela de voz com microfone pulsando e exemplos). No computador, o painel da prévia virou a versão principal, já no tema novo.
+- 18/12/2026: no celular, o cartão principal voltou a destacar o Saldo nos bancos (com o saldo de cada conta em letra pequena). O Resultado do mês ficou logo abaixo, menor.
