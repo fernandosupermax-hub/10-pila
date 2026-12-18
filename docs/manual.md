@@ -132,6 +132,7 @@ Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 mes
 - A projeção começa no mês seguinte ao atual.
 
 ## 12. Ver, editar e excluir lançamentos
+- Filtros: na tela de lançamentos (Ver todos), toque em "Filtros". Dá para procurar pela descrição ou categoria, escolher um período (De e Até), a forma de pagamento, a conta ou cartão e o tipo (receitas, despesas ou transferências). O total do que foi filtrado aparece logo acima da lista. Sem datas, a busca fica no mês escolhido no topo; com datas, procura em todos os meses. "Limpar filtros" volta ao normal.
 - Em "Ver todos", na tela inicial, aparecem todos os lançamentos do mês.
 - Toque no ícone da lixeira (no computador, no botão Excluir) ao lado do lançamento. O app mostra os dados do lançamento e pede confirmação: Cancelar não apaga nada, e Excluir este lançamento apaga só aquele. Se o lançamento for uma parcela do crédito, aparece também Excluir todas as parcelas, que apaga a compra parcelada inteira.
 - Para corrigir um lançamento, toque no lápis (no computador, no botão Editar). Abre a mesma tela de lançamento, já preenchida, com o título Editar lançamento. Mude o que precisar e toque em Salvar alterações. Numa compra parcelada, a edição vale só para aquela parcela, e o campo de parcelas não aparece.
@@ -220,3 +221,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: tela de login do site: a senha aparece com bolinhas visíveis (também no modo escuro do celular) e o botão do olho mostra ou esconde a senha.
 - 18/12/2026: aba Projeção, com receitas e despesas fixas e análise mês a mês do comprometimento da receita para 3, 6 ou 12 meses; atalho na tela inicial.
 - 18/12/2026: botão Atualizar (duas setas em círculo) ao lado do botão de Ajustes, para recarregar o app.
+- 18/12/2026: filtros na lista de lançamentos: descrição, período, forma de pagamento, conta e tipo, com o total do que foi filtrado.
