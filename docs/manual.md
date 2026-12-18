@@ -121,12 +121,24 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Despesas por categoria, da maior para a menor.
 - As setas ‹ › mudam o mês.
 
+## 11.1 Projeção dos próximos meses
+
+Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 meses. Abra pelo ícone de linha subindo na barra de baixo (entre Meu carro e Projetos) ou pelo cartão "Projeção dos próximos meses" na tela inicial.
+
+- **Receitas e despesas fixas:** cadastre o que se repete todo mês, como salário fixo, aluguel, impostos e escola. Informe tipo, descrição, valor mensal, categoria, mês de início e por quantos meses (em branco = sem prazo). São só previsão: não mexem no saldo dos bancos.
+- **Resumo do período:** receitas previstas, despesas comprometidas, sobra prevista e barras com o percentual comprometido de cada mês. O mês mais apertado aparece destacado.
+- **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, parcelas do cartão, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
+- **Cores:** verde até 70% da receita comprometida, laranja a partir de 70% e vermelho a partir de 90%.
+- A projeção começa no mês seguinte ao atual.
+
 ## 12. Ver, editar e excluir lançamentos
 - Em "Ver todos", na tela inicial, aparecem todos os lançamentos do mês.
 - Toque no ícone da lixeira (no computador, no botão Excluir) ao lado do lançamento. O app mostra os dados do lançamento e pede confirmação: Cancelar não apaga nada, e Excluir este lançamento apaga só aquele. Se o lançamento for uma parcela do crédito, aparece também Excluir todas as parcelas, que apaga a compra parcelada inteira.
 - Para corrigir um lançamento, toque no lápis (no computador, no botão Editar). Abre a mesma tela de lançamento, já preenchida, com o título Editar lançamento. Mude o que precisar e toque em Salvar alterações. Numa compra parcelada, a edição vale só para aquela parcela, e o campo de parcelas não aparece.
 
 ## 13. Ajustes
+
+No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botão **Atualizar** (duas setas em círculo). Ele recarrega o app e traz a versão mais nova do site.
 - **Seu nome:** aparece na saudação da tela inicial.
 - **Carteira em dinheiro:** saldo inicial em dinheiro.
 - **Categorias de despesa e metas:** criar, excluir e definir meta.
@@ -206,3 +218,5 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - 17/12/2026: em Ajustes, "Trazer dados de uma cópia": escolhe um arquivo de cópia e, depois de confirmar, troca os dados do app pelos da cópia.
 - 18/12/2026: o app passou a ter site próprio, com login por e-mail e senha e instalação no celular: https://fernandosupermax-hub.github.io/10-pila/ . É a versão principal daqui em diante.
 - 18/12/2026: tela de login do site: a senha aparece com bolinhas visíveis (também no modo escuro do celular) e o botão do olho mostra ou esconde a senha.
+- 18/12/2026: aba Projeção, com receitas e despesas fixas e análise mês a mês do comprometimento da receita para 3, 6 ou 12 meses; atalho na tela inicial.
+- 18/12/2026: botão Atualizar (duas setas em círculo) ao lado do botão de Ajustes, para recarregar o app.

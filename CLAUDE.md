@@ -24,6 +24,9 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Contas: `S.accts` [{id,n,ini,d}] (saldo = ini + lançamentos com data >= d); tx tem `a` (conta) e, se k=="tr" (transferência), `to`.
 - O Fernando usa só a web: a cada mudança, republicar no mesmo slug e mandar o link.
 
+- Projeção (18/12/2026): view `proj`, dados em `S.rec` [{id,k:'in'|'out',n,v,c,f:'AAAA-MM',m:meses ou 0}] e `S.ph` (3/6/12). Ideia pedida e ainda não feita: botão "Pagar"/"Recebi" em cada item previsto, que vira lançamento real e marca a previsão como paga.
+- Botão Atualizar (`reload`) ao lado da engrenagem de Ajustes.
+
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
 2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.
