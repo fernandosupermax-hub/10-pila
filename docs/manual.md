@@ -156,6 +156,7 @@ A aba Gráficos é um painel com movimento. As colunas sobem, a rosca gira, a li
 - **Receitas × despesas:** colunas dos últimos 6 meses (receita em lima, despesa em coral), com o mês escolhido em destaque. Toque numa coluna para ver mês, receitas, despesas e resultado. Toque de novo, ou fora, para fechar.
 - **Despesas por categoria:** rosca com o total no centro. Cada categoria tem sempre a mesma cor (Sem categoria em cinza). A partir da 7ª categoria, as menores viram "Outras". Toque numa fatia ou na lista para destacar e ver o detalhe. Em "Ver lançamentos" aparecem só os lançamentos daquela categoria no mês, com o botão "Voltar aos gráficos".
 - **Resultado acumulado no mês:** linha com receitas menos despesas, dia a dia. Toque ou arraste para ver o valor de cada dia. No mês atual, o dia de hoje tem um ponto em destaque.
+- **Projeção dos próximos 3 meses:** colunas com as receitas previstas e as despesas já comprometidas (despesas fixas, fatura do cartão e lançamentos futuros), usando o que está na aba Projeção. Embaixo, a sobra prevista e quanto da receita já está comprometido em cada mês. Toque numa coluna para ver o detalhe. Sem nada previsto, aparece o botão "Cadastrar na Projeção".
 - **Maiores gastos do mês:** os 5 maiores, com barra na cor da categoria. Toque para abrir o lançamento.
 - Mês sem lançamentos: aparece um aviso curto e o botão "Fazer um lançamento".
 
@@ -281,3 +282,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: lançamento a partir da notificação do banco (link com o texto da notificação abre o lançamento preenchido para conferir). Feito para o Itaú, com o MacroDroid no Android.
 - 18/12/2026: 10 Pila no botão Compartilhar do Android: comprovante de Pix ou pagamento (imagem, PDF ou texto) vira lançamento preenchido para conferir.
 - 18/12/2026: aba Gráficos virou painel animado: leitura do mês, colunas de 6 meses com balão, rosca de categorias com toque para ver os lançamentos, linha do resultado dia a dia e ranking dos 5 maiores gastos.
+- 18/12/2026: Gráficos: novo gráfico com a projeção dos próximos 3 meses.
