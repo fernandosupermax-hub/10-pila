@@ -59,6 +59,13 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Se já existir um lançamento com o mesmo valor na mesma data, aparece um aviso para não lançar duas vezes.
 - Para isso funcionar sozinho, use o app MacroDroid (passo a passo em docs/macrodroid-itau.md).
 
+### Lançar pelo comprovante (botão Compartilhar do Android)
+- Depois de um Pix ou pagamento (por exemplo no Banrisul), toque em **Compartilhar** no comprovante e escolha **10 Pila**.
+- O app lê o comprovante (imagem, PDF ou texto), acha o valor, a data, para quem foi e o banco, e abre o lançamento preenchido. Você confere e toca em Salvar. Nada é salvo sozinho.
+- A leitura de imagem é feita no próprio celular e pode levar alguns segundos na primeira vez.
+- Para o 10 Pila aparecer na lista do Compartilhar, ele precisa estar instalado pela versão nova (Ajustes → Instalar app). Se já estava instalado antes de 18/12/2026, apague e instale de novo.
+- Se o app não achar o valor, ele avisa e você preenche.
+
 ## 4. Lançamento por voz
 - Toque no microfone redondo no centro da barra de baixo (no computador, "Lançar por voz" no menu). Abre a tela "Lançar por voz".
 - Na primeira vez, o Claude pede permissão para usar o microfone. Aceite.
@@ -268,3 +275,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: no celular, o cartão principal voltou a destacar o Saldo nos bancos (com o saldo de cada conta em letra pequena). O Resultado do mês ficou logo abaixo, menor.
 - 18/12/2026: ícone novo do app no celular (opção A escolhida: "10" branco e "Pila" em lima sobre fundo verde-noite), com versões para Android, iPhone e aba do navegador.
 - 18/12/2026: lançamento a partir da notificação do banco (link com o texto da notificação abre o lançamento preenchido para conferir). Feito para o Itaú, com o MacroDroid no Android.
+- 18/12/2026: 10 Pila no botão Compartilhar do Android: comprovante de Pix ou pagamento (imagem, PDF ou texto) vira lançamento preenchido para conferir.
