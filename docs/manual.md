@@ -51,6 +51,14 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 **Campos da tela de lançamento:** valor (pode digitar 1.200,50 ou 1200,50), descrição, categoria (ou "Sem categoria"), forma de pagamento (débito, crédito, dinheiro, vale refeição/alimentação ou Pix), parcelas (só no crédito) e data.
 
+### Lançar pelas notificações do banco (Android)
+- O app aceita um link com o texto da notificação do banco e abre a tela de lançamento já preenchida (valor, loja como descrição, categoria, forma e conta). **Nada é salvo sozinho:** você confere e toca em Salvar.
+- Formato do link: `https://fernandosupermax-hub.github.io/10-pila/#banco=itau&n=TEXTO DA NOTIFICAÇÃO`.
+- Itaú: entende "Compra aprovada de R$ 4,50 em GOOGLE 25M no dia 18/12…". A loja vira a descrição e a data vem da notificação. Como a notificação não diz se foi crédito ou débito, o app marca Crédito. Troque na tela, se precisar.
+- Também entende textos de Pix enviado ("para FULANO"), Pix recebido ("de FULANO") e transferência recebida (vira receita).
+- Se já existir um lançamento com o mesmo valor na mesma data, aparece um aviso para não lançar duas vezes.
+- Para isso funcionar sozinho, use o app MacroDroid (passo a passo em docs/macrodroid-itau.md).
+
 ## 4. Lançamento por voz
 - Toque no microfone redondo no centro da barra de baixo (no computador, "Lançar por voz" no menu). Abre a tela "Lançar por voz".
 - Na primeira vez, o Claude pede permissão para usar o microfone. Aceite.
@@ -259,3 +267,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: novo visual "Noite Gaúcha" em todas as telas (tema escuro com destaque lima, fonte Inter, logo 10 Pila, Resultado do mês em destaque, ícone de categoria nos lançamentos, editar/excluir pelo toque no lançamento, avisos curtos quando falta cadastro, gráficos com resumo do mês, tela de voz com microfone pulsando e exemplos). No computador, o painel da prévia virou a versão principal, já no tema novo.
 - 18/12/2026: no celular, o cartão principal voltou a destacar o Saldo nos bancos (com o saldo de cada conta em letra pequena). O Resultado do mês ficou logo abaixo, menor.
 - 18/12/2026: ícone novo do app no celular (opção A escolhida: "10" branco e "Pila" em lima sobre fundo verde-noite), com versões para Android, iPhone e aba do navegador.
+- 18/12/2026: lançamento a partir da notificação do banco (link com o texto da notificação abre o lançamento preenchido para conferir). Feito para o Itaú, com o MacroDroid no Android.
