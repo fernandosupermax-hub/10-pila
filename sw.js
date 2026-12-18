@@ -1,5 +1,5 @@
 /* Guarda o app para abrir rápido e funcionar sem internet; sempre tenta a versão nova primeiro. */
-var C="10pila-v4",F=["./","index.html","site.js","config.js","fb.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+var C="10pila-v5",F=["./","index.html","site.js","config.js","fb.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
