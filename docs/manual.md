@@ -113,42 +113,57 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Para excluir, toque em Excluir e toque de novo para confirmar.
 
 ## 10. Meu carro
-- Toque no carrinho na barra de baixo (no computador, Meu carro no menu lateral).
-- **Vários carros:** toque em "+ Novo carro", dê um nome e responda "De quem é o carro?": meu carro (o combustível sai da minha conta) ou carro da empresa (o combustível não sai da minha conta). Os botões no topo trocam de carro. Para mudar o nome ou o tipo, ou excluir o carro, toque em "Alterar" no quadro do carro, faça a mudança e toque em "Salvar alterações".
-- **Lançar abastecimento:** toque em "+ Abastecimento" e informe o carro (se tiver mais de um), o valor, os litros, o km que aparece no painel agora, quem pagou e a data.
-- **Quem pagou?** O app sugere pelo tipo do carro, mas você confirma em cada abastecimento:
-  - "Eu paguei": você escolhe de onde saiu o pagamento (débito, crédito, dinheiro ou Pix) e o valor vira uma despesa sua na categoria Combustível.
-  - "A empresa pagou": não vira despesa sua. Serve só para o km e o consumo do carro.
-- Também dá para digitar ou falar a frase, como "abasteci 200 reais 35 litros km 50450". Com a palavra "empresa" na frase, o app já marca que a empresa pagou.
-- O km precisa ser maior que o do abastecimento anterior daquele carro. Se não for, o app avisa e não salva.
-- **Indicadores de cada carro:** consumo médio (km por litro), custo por km, km do painel, km rodados no mês, combustível no mês e quanto disso foi pago por você.
-- O consumo médio aparece a partir do segundo abastecimento. Ele fica mais certo se você encher o tanque sempre.
-- **Histórico:** cada abastecimento mostra data, km, litros, preço por litro, o consumo desde o anterior e se foi pago pela empresa. Para excluir, toque na lixeira e depois em "Toque para confirmar". A despesa ligada a ele também é apagada.
-- Se você editar ou excluir a despesa do abastecimento na lista de lançamentos, o abastecimento acompanha.
+- Toque no carrinho na barra de baixo (no computador, Meu carro na barra de baixo também).
+- **Vários carros:** os botões no topo trocam de carro. "+ Novo carro" abre o cadastro.
 
-### Serviços, desenho do carro e contatos
-- A página de cada carro tem três abas: Serviços, Abastecimentos e Seguro e contatos.
-- **Desenho do carro:** vai ficando vermelho conforme o prazo da troca de óleo e da revisão é usado, pelo que vencer primeiro (data ou km). Com metade do prazo usado, metade do carro fica vermelha. A frase abaixo avisa a partir de 80% e quando vence.
-- **A cor muda conforme a aba:**
-  - Serviços: prazo do óleo e da revisão, como explicado acima.
-  - Abastecimentos: compara o consumo do último abastecimento com a média do carro. Quanto pior, mais vermelho; 25% pior deixa o carro todo vermelho. Precisa de pelo menos 3 abastecimentos.
-  - Seguro e contatos: fica vermelho conforme a validade do seguro se aproxima, contando um ano de apólice.
-- **Km do painel:** vem do último abastecimento ou serviço. Toque em "atualizar km" para informar o km de hoje sem abastecer.
-- **Troca de óleo e Revisão:** toque em Cadastrar (ou Registrar, depois da primeira vez) e informe a data, o km do painel nesse dia e o intervalo: a cada quantos km ou quantos meses (vale o que vencer primeiro; o padrão é 10.000 km ou 12 meses). O app mostra "Vence em data ou km" e quanto falta.
-- **Calibragem dos pneus:** informe a data, a pressão da dianteira e da traseira (psi) e de quantos em quantos dias calibrar (padrão 15).
-- **Verificar nível do óleo:** informe a data e de quantos em quantos dias verificar (padrão 30).
-- **Valor pago (opcional):** se você informar, o app pergunta quem pagou. Se foi você, vira despesa na categoria "Manutenção do carro". Se foi a empresa, não sai da sua conta.
-- **Histórico de serviços:** lista tudo o que foi feito. A lixeira apaga o registro e a despesa ligada a ele.
+### A tela do carro (visual "garagem")
+- **Cartão do carro:** foto de garagem ao fundo (ou a foto do seu carro, se você colocar uma), com o nome, marca, modelo, ano, placa e combustível. Ao abrir a aba, o desenho do carro entra pela esquerda, se desenha, assenta na suspensão e estaciona. Isso acontece uma vez a cada vez que você abre a aba. Se o celular estiver com "reduzir movimento" ligado, o carro já aparece parado.
+- **O carro é o gráfico:** o desenho vai ficando vermelho, da traseira para a frente, conforme o vencimento mais apertado entre seguro, troca de óleo e revisão. Com 50% do prazo usado, metade do carro fica vermelha; com 100%, ele fica todo vermelho. O terceiro quadrinho embaixo do carro diz qual vencimento é e o percentual.
+- **Embaixo do carro:** km do painel (toque para atualizar), tanque e autonomia (litros do tanque x consumo médio) e o vencimento mais apertado.
+- **Botões:** "Abastecer" e "Gasto do carro".
+- **Indicadores:** consumo médio (km/l), custo por km (do combustível, e com todos os gastos quando há km rodado no mês) e custo do carro no mês (combustível + serviços + IPVA, pedágio e outros + seguro + parcela do financiamento). Quando falta informação, o quadro explica o que lançar. Logo abaixo, "Para onde foi o dinheiro do carro" separa esse custo.
+- **Seguro:** barra da vigência, percentual que já passou, selo (Em dia, Renovar em breve a partir de 80%, Renovar quando vence), meses que faltam, valor por mês, franquia e cobertura.
+- **Saúde do carro:** barras de óleo, revisão e pneus (calibragem), com percentual e quanto falta em km ou dias. Sem cadastro, aparece o botão Cadastrar.
+- **Próximos vencimentos:** lista com selo de cada item (seguro, óleo, revisão, calibragem, nível do óleo, parcela do financiamento e parcelas de IPVA ou outros gastos com data futura), do mais urgente para o menos.
+- **Abas embaixo:** Serviços e gastos, Abastecimentos, Seguro e contatos, Financiamento.
+
+### Cadastro do carro
+- Toque no lápis no canto do cartão do carro. Campos: tipo de carroceria (hatch, sedã, SUV ou picape, muda o desenho), cor do desenho (branco, prata, azul, lima, amarelo ou coral), nome, marca, modelo, ano, placa, combustível (flex, gasolina, etanol, diesel ou GNV), tamanho do tanque em litros, de quem é o carro (meu ou da empresa) e foto própria (opcional, substitui o fundo da garagem; "Tirar a foto" volta ao fundo padrão).
+- A prévia do desenho muda na hora quando você escolhe carroceria e cor.
+- **Excluir este veículo:** no mesmo formulário, tocando duas vezes. As despesas já lançadas continuam nos lançamentos.
+
+### Abastecimentos
+- **Lançar:** botão "Abastecer". Escolha o combustível (gasolina, etanol, diesel ou GNV), informe valor, litros e km do painel. O preço por litro aparece sozinho. Marque "Enchi o tanque" quando encher (vem marcado). Posto é opcional. Depois, quem pagou e a data.
+- **Quem pagou?** "Eu paguei": vira despesa sua na categoria Combustível, com a forma de pagamento escolhida. "A empresa pagou": não vira despesa sua, conta só para km e consumo.
+- Também dá para falar a frase, como "abasteci 200 reais 35 litros km 50450 etanol". A palavra "empresa" marca que a empresa pagou.
+- O km precisa ser maior que o do abastecimento anterior daquele carro.
+- **Consumo certo:** o consumo médio é calculado de tanque cheio a tanque cheio. Abastecimentos antigos contam como tanque cheio.
+- **Gasolina x etanol:** com pelo menos 2 abastecimentos de tanque cheio de cada, a aba mostra km/l e custo por km de cada um e diz qual está saindo mais barato no seu carro.
+- **Resumo do mês** (com setas para trocar o mês): km rodados, combustível no mês e quanto foi pago por você.
+- **Histórico:** data, km, combustível, litros, preço por litro, consumo, posto e se foi pago pela empresa. A lixeira apaga o abastecimento e a despesa ligada a ele.
+
+### Serviços e gastos
+- **Troca de óleo e Revisão:** Cadastrar (ou Registrar) com data, km do painel e intervalo em km ou meses (vale o que vencer primeiro; padrão 10.000 km ou 12 meses).
+- **Calibragem dos pneus:** data, pressão dianteira e traseira (psi) e de quantos em quantos dias (padrão 15). **Verificar nível do óleo:** padrão 30 dias.
+- **Valor pago (opcional) do serviço:** se foi você, vira despesa em "Manutenção do carro".
+- **Gastos do carro:** botão "Gasto do carro" ou "+ Gasto". Tipos: IPVA / licenciamento, pedágio, lavagem, estacionamento, multa e manutenção (freio, pneu, bateria etc.). Se foi você que pagou, vira despesa: manutenção em "Manutenção do carro" e os outros em "Despesas do carro" (a categoria é criada sozinha).
+- **IPVA parcelado:** informe o valor total, o número de parcelas e o vencimento da 1ª. Cada parcela vira uma despesa no mês do vencimento e aparece em Próximos vencimentos. Excluir uma parcela apaga todas as parcelas daquele IPVA.
+- O sino avisa gastos com vencimento nos próximos 5 dias.
+- **Histórico de serviços:** lista o que foi feito; a lixeira apaga o registro e a despesa ligada.
+
+### Seguro e contatos
+- **Seguro:** segurado, seguradora, apólice, início e fim da vigência, valor total (prêmio), valor e número de parcelas, franquia e cobertura (completa, só terceiros, roubo e furto, outra). Salva sozinho.
+- **Custo do seguro no mês:** com parcela e número de parcelas, soma a parcela nos meses certos a partir do início da vigência. Só com o valor total, soma 1/12 por mês. Esse valor é estimado e não vira lançamento (para não contar duas vezes se você já lança o pagamento do seguro).
+- Sem início da vigência, o app conta um ano antes da validade.
+- **Contatos:** telefones da seguradora, corretor, oficina, concessionária e guincho. Os preenchidos aparecem em "Ligar em caso de emergência", com toque para ligar.
 
 ### Financiamento
 - Na aba **Financiamento** do carro, informe o valor da parcela, o número de parcelas, o dia do vencimento e o mês da 1ª parcela. Banco e valor financiado são opcionais.
 - O app conta como pagas as parcelas com vencimento até hoje e mostra o percentual quitado, quanto falta pagar, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também quanto custam os juros e taxas.
-- Na aba Financiamento, o desenho do carro fica verde na mesma proporção das parcelas pagas (19 de 48 = 40% do carro verde).
 - Pagou uma parcela adiantada ou atrasada? Use "+ 1 parcela paga" ou "− 1 parcela paga".
-- A parcela entra sozinha na Projeção como despesa fixa (categoria Transporte) até a última parcela. Dá para desligar isso no "Alterar".
+- A parcela entra sozinha na Projeção como despesa fixa (categoria Transporte) até a última parcela, e no custo do carro do mês. Dá para desligar a Projeção no "Alterar".
 - O sino avisa 5 dias antes do vencimento.
-- **Seguro e contatos:** segurado, seguradora, número da apólice, validade do seguro, telefones da seguradora, do corretor, da oficina, da concessionária e do guincho. Salva sozinho. Os telefones preenchidos aparecem no topo em "Ligar em caso de emergência". Faltando 30 dias ou menos para o seguro vencer, aparece um aviso.
-- **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, e seguro vencendo.
+- **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, seguro com 80% da vigência ou a 30 dias do fim, parcela do financiamento e gastos do carro perto do vencimento.
 
 ## 11. Gráficos
 A aba Gráficos é um painel com movimento. As colunas sobem, a rosca gira, a linha se desenha e os números contam até o valor. Isso acontece ao abrir a aba, ao trocar de mês e depois de um lançamento novo. Quem desligou as animações no celular vê tudo direto, sem movimento.
@@ -283,3 +298,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: 10 Pila no botão Compartilhar do Android: comprovante de Pix ou pagamento (imagem, PDF ou texto) vira lançamento preenchido para conferir.
 - 18/12/2026: aba Gráficos virou painel animado: leitura do mês, colunas de 6 meses com balão, rosca de categorias com toque para ver os lançamentos, linha do resultado dia a dia e ranking dos 5 maiores gastos.
 - 18/12/2026: Gráficos: novo gráfico com a projeção dos próximos 3 meses.
+- 18/12/2026: Meu carro reconstruído com visual de garagem: foto de fundo, desenho do carro que entra, estaciona e fica vermelho conforme o vencimento mais apertado (seguro, óleo ou revisão), indicadores com custo do carro no mês, cartão do seguro, saúde do carro, próximos vencimentos e abas organizadas. Novos campos: marca, modelo, ano, placa, carroceria, cor do desenho, tanque e foto própria; combustível, posto e tanque cheio no abastecimento (com comparação gasolina x etanol); gastos do carro (IPVA parcelado, pedágio, lavagem, estacionamento, multa, manutenção); valores do seguro.
