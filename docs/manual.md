@@ -137,7 +137,8 @@ Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 mes
 - **Receita fixa por origem:** ao escolher "Receita fixa", diga de onde vem (Salário, Ticket / vale, Bônus ou Outra receita), o dia do mês e onde cai (banco, cartão benefício ou carteira). Ticket já sugere o cartão benefício. Bônus vai sempre para a carteira e, se você não disser quantos meses, conta só no mês de início.
 - **Bônus nos lançamentos:** uma receita na categoria "Bônus" entra na carteira em dinheiro. Ela não pergunta conta e não muda o saldo dos bancos.
 - **Resumo do período:** receitas previstas, despesas comprometidas, sobra prevista, de onde vêm as receitas (salário, ticket, bônus, outras) e barras com o percentual comprometido de cada mês. O mês mais apertado aparece destacado.
-- **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, parcelas do cartão, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
+- **Fatura do cartão:** tudo o que foi comprado no crédito em um mês (compras à vista e parcelas) é somado e aparece para pagar no mês seguinte, separado por cartão. Exemplo: as compras de dezembro aparecem na fatura de janeiro.
+- **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, fatura do cartão, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
 - **Cores:** verde até 70% da receita comprometida, laranja a partir de 70% e vermelho a partir de 90%.
 - A projeção começa no mês seguinte ao atual.
 
@@ -238,3 +239,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: aba Financiamento no Meu carro: percentual quitado, quanto falta, próxima parcela, parcela automática na Projeção e aviso no sino perto do vencimento.
 - 18/12/2026: no Financiamento, o carro fica verde na proporção do número de parcelas pagas.
 - 18/12/2026: no celular, o número em destaque no topo passou a ser o Saldo nos bancos, igual ao computador. O Resultado do mês fica logo abaixo.
+- 18/12/2026: Projeção: as compras no crédito de cada mês são somadas na fatura do mês seguinte, separadas por cartão.
