@@ -8,4 +8,4 @@ head = (
 i = src.index("</head>")
 out = src[:i] + head + src[i:]
 out = out.replace("<title>Meu controle financeiro</title>", "<title>10 Pila</title>", 1)
-open("index.html", "w", encoding="utf-8").write(out)
+open(sys.argv[2] if len(sys.argv) > 2 else "index.html", "w", encoding="utf-8").write(out)
