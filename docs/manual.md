@@ -205,3 +205,4 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - 17/12/2026: em Ajustes, "Cópia dos dados": baixa um arquivo com todos os dados do app (ou copia como texto), para guardar como segurança ou levar para outra versão do app.
 - 17/12/2026: em Ajustes, "Trazer dados de uma cópia": escolhe um arquivo de cópia e, depois de confirmar, troca os dados do app pelos da cópia.
 - 18/12/2026: o app passou a ter site próprio, com login por e-mail e senha e instalação no celular: https://fernandosupermax-hub.github.io/10-pila/ . É a versão principal daqui em diante.
+- 18/12/2026: tela de login do site: a senha aparece com bolinhas visíveis (também no modo escuro do celular) e o botão do olho mostra ou esconde a senha.
