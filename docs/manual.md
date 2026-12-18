@@ -222,3 +222,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: aba Projeção, com receitas e despesas fixas e análise mês a mês do comprometimento da receita para 3, 6 ou 12 meses; atalho na tela inicial.
 - 18/12/2026: botão Atualizar (duas setas em círculo) ao lado do botão de Ajustes, para recarregar o app.
 - 18/12/2026: filtros na lista de lançamentos: descrição, período, forma de pagamento, conta e tipo, com o total do que foi filtrado.
+- 18/12/2026: ao salvar um lançamento com data anterior ao saldo informado da conta, o app avisa que o saldo do banco não muda (o saldo informado já inclui o que veio antes dele).
