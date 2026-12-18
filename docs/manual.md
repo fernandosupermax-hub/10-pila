@@ -126,7 +126,9 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 meses. Abra pelo ícone de linha subindo na barra de baixo (entre Meu carro e Projetos) ou pelo cartão "Projeção dos próximos meses" na tela inicial.
 
 - **Receitas e despesas fixas:** cadastre o que se repete todo mês, como salário fixo, aluguel, impostos e escola. Informe tipo, descrição, valor mensal, categoria, mês de início e por quantos meses (em branco = sem prazo). São só previsão: não mexem no saldo dos bancos.
-- **Resumo do período:** receitas previstas, despesas comprometidas, sobra prevista e barras com o percentual comprometido de cada mês. O mês mais apertado aparece destacado.
+- **Receita fixa por origem:** ao escolher "Receita fixa", diga de onde vem (Salário, Ticket / vale, Bônus ou Outra receita), o dia do mês e onde cai (banco, cartão benefício ou carteira). Ticket já sugere o cartão benefício. Bônus vai sempre para a carteira e, se você não disser quantos meses, conta só no mês de início.
+- **Bônus nos lançamentos:** uma receita na categoria "Bônus" entra na carteira em dinheiro. Ela não pergunta conta e não muda o saldo dos bancos.
+- **Resumo do período:** receitas previstas, despesas comprometidas, sobra prevista, de onde vêm as receitas (salário, ticket, bônus, outras) e barras com o percentual comprometido de cada mês. O mês mais apertado aparece destacado.
 - **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, parcelas do cartão, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
 - **Cores:** verde até 70% da receita comprometida, laranja a partir de 70% e vermelho a partir de 90%.
 - A projeção começa no mês seguinte ao atual.
@@ -223,3 +225,5 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: botão Atualizar (duas setas em círculo) ao lado do botão de Ajustes, para recarregar o app.
 - 18/12/2026: filtros na lista de lançamentos: descrição, período, forma de pagamento, conta e tipo, com o total do que foi filtrado.
 - 18/12/2026: ao salvar um lançamento com data anterior ao saldo informado da conta, o app avisa que o saldo do banco não muda (o saldo informado já inclui o que veio antes dele).
+- 18/12/2026: Projeção: receita fixa agora pede "De onde vem" (Salário, Ticket / vale, Bônus ou Outra), o dia do mês e onde cai (banco, cartão benefício ou carteira). Cada mês e o resumo mostram as receitas separadas por origem.
+- 18/12/2026: nova categoria de receita "Bônus". Bônus é sempre em dinheiro: entra na carteira e não pede conta do banco.
