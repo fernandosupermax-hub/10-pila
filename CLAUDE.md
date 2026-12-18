@@ -1,0 +1,56 @@
+# App de controle financeiro pessoal (Fernando Freitas)
+
+Leia este arquivo no começo de toda sessão. Responda sempre em português do Brasil, em linguagem simples (o Fernando não é programador).
+
+## Objetivo
+App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar bem, a ideia é testar com 10 a 20 pessoas, lançar versão grátis com assinatura premium pequena e, só depois, o módulo de veículos. O Fernando precisa que o app gere uma nova fonte de renda.
+
+## Estado atual (17/12/2026)
+- Protótipo web de um arquivo só: `app/index.html` (HTML, CSS e JavaScript puros, sem build, sem biblioteca externa).
+- Os dados ficam no `localStorage` do navegador, chave `fin1`. Não há servidor, login nem sincronização.
+- Layout de celular (padrão) e de computador (a partir de 900 px de largura, alternam sozinhos).
+- Para testar: abrir `app/index.html` no navegador, ou servir a pasta `app` com um servidor local.
+
+## Site próprio: versão principal (desde 18/12/2026)
+- Endereço: https://fernandosupermax-hub.github.io/10-pila/ (GitHub Pages do repositório fernandosupermax-hub/10-pila, branch main, raiz).
+- Login e dados: Firebase (projeto pila-cc93e, plano Spark). Authentication com e-mail/senha; Firestore com regras em firestore.rules (cada usuário só acessa data/users/{uid}/...).
+- O código do app continua sendo este app/index.html. Para publicar: copiar para o repositório e rodar `python3 build.py app/index.html` na raiz do repositório (gera index.html com site.js, config.js e fb.js), commit e push na main. Pages publica em 1 a 2 minutos.
+- Cada mudança: testar em 390px e 1280px, atualizar docs/manual.md, publicar no site e mandar o mesmo link ao Fernando.
+- A versão no Claude (abaixo) fica como antiga; atualizar só se o Fernando pedir.
+
+## Versão online no Claude (desde 17/12/2026)
+- Publicado como artifact do Claude: slug 67d760e4-69ad-4d4f-b88b-a27661243c1e, link https://claude.ai/artifact/Dpio8yLYAaNchg6seV5YUd. Capabilities: db, user, dictation.
+- Dados: localStorage `fin1` como cópia rápida + nuvem privada em `data/users/<id>/estado` (tudo menos tx) e `.../estado/meses/<AAAA-MM>` ({tx:[...]}).
+- Contas: `S.accts` [{id,n,ini,d}] (saldo = ini + lançamentos com data >= d); tx tem `a` (conta) e, se k=="tr" (transferência), `to`.
+- O Fernando usa só a web: a cada mudança, republicar no mesmo slug e mandar o link.
+
+## Etapas do projeto
+1. Etapa 1 (em andamento): básico financeiro.
+2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.
+   Já começou (17/12/2026): aba Meu carro com abastecimento (valor, litros, km do painel), consumo médio, custo por km, km rodados no mês e histórico. Dados em `S.cars` ([{id,n,emp,fuel:[{id,d,km,l,v,tx}]}], `S.carSel` = carro aberto; o antigo `S.car` é migrado sozinho; tx null = pago pela empresa); cada abastecimento cria uma despesa na categoria Combustível ligada pelo `tx`. Próximos passos: manutenção com o carro ficando vermelho, FIPE, IPVA/seguro rateados, contatos.
+
+## O que a etapa 1 já faz
+Receitas e despesas com categorias criadas e excluídas pelo usuário; lançamento por texto e por voz (frase como "despesa 35 restaurante"); forma de pagamento (débito, crédito, dinheiro, vale refeição/alimentação, Pix); parcelamento no crédito (divide em parcelas mensais); carteira em dinheiro; saldo de vale refeição; caixinhas de investimento (criar, aportar, retirar, excluir); metas por categoria com alerta de percentual e limite por dia útil restante; gráficos simples; resumo do mês e planilha para copiar; edição de lançamentos; exclusão de lançamentos com confirmação (inclui excluir todas as parcelas); apagar todos os lançamentos; sino de alertas de meta.
+
+## Decisões já tomadas
+- Visual de referência: tela inicial com saldo, receitas, despesas, meta do restaurante, carteiras, últimos lançamentos e microfone redondo no centro da barra de baixo.
+- A meta de categorias como restaurante é dividida por dias úteis (segunda a sexta), porque o Fernando almoça fora nesses dias.
+- Vale refeição/alimentação é uma carteira própria, não dinheiro livre.
+- Parcelas usam a data da compra. Limite conhecido: não considera o dia de fechamento do cartão (melhoria sugerida: cadastrar o dia de fechamento de cada cartão).
+- Exportação por enquanto é copiar e colar (o ambiente anterior não permitia baixar arquivos). Em um ambiente normal, dá para criar download de CSV e um relatório em PDF no formato de DRE. Exemplo do formato, com dados fictícios: `docs/relatorio-dre-dezembro-2026.pdf` (receitas, despesas essenciais, variáveis, dívidas, sem categoria, resultado, aportes nas caixinhas, indicadores e detalhamento de todas as despesas por categoria).
+
+## Pendências e ideias, em ordem de prioridade sugerida
+1. Dia de fechamento do cartão de crédito.
+2. Botão para gerar o relatório do mês em formato de DRE (PDF), como o exemplo.
+3. Exportar lançamentos em CSV com download.
+4. Colunas extras na versão de computador (cartão usado, parcelas restantes).
+5. Publicar online para testar com outras pessoas (perguntar ao Fernando antes de escolher o serviço).
+6. Depois: login e sincronização na nuvem, assinatura paga e módulo de veículos (tabela FIPE, abastecimento com km e litros, consumo médio, manutenção com o carro ficando vermelho, contatos de emergência).
+
+## Regras de trabalho
+- Toda mudança ou funcionalidade nova deve ser registrada em `docs/manual.md` (seção correspondente e linha no Histórico de mudanças). Esse é um pedido permanente do Fernando.
+- Teste no navegador, em tamanho de celular (cerca de 390 px) e de computador (cerca de 1280 px), antes de dizer que ficou pronto. Não diga que testou o que não testou (por exemplo, a voz depende do navegador).
+- Ao terminar, explique em poucas frases simples o que mudou e como o Fernando testa.
+- Não apague dados do usuário nem mude a chave `fin1` do `localStorage` sem avisar, para não perder os lançamentos dele.
+- Textos do app em português do Brasil, frases curtas, sem jargão.
+- Se algo importante for ambíguo, pergunte ao Fernando antes de construir.

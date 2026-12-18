@@ -1,0 +1,207 @@
+# Manual de utilização do app de controle financeiro
+
+Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/12/2026.
+
+## 1. Como abrir e instalar
+- Abra o app no navegador do celular (Chrome no Android funciona melhor).
+- Para ficar como um app: no menu do navegador, escolha "Adicionar à tela inicial".
+- Os dados ficam salvos só no navegador do aparelho. Use sempre o mesmo celular e o mesmo navegador. Se limpar os dados do navegador, os lançamentos somem.
+
+### Site próprio (versão principal desde 18/12/2026)
+- Endereço: https://fernandosupermax-hub.github.io/10-pila/ . Abre em qualquer navegador, sem precisar do Claude.
+- Entre com e-mail e senha. Na primeira vez, toque em "Criar uma conta nova". Esqueceu a senha? Toque em "Esqueci minha senha" e siga o e-mail.
+- Cada pessoa vê só os próprios dados. Em Ajustes → Sua conta → "Sair da conta" para trocar de usuário.
+- Instalar no celular: no Chrome, três pontinhos → "Instalar app" (ou "Adicionar à tela inicial"). No iPhone, Safari → Compartilhar → "Adicionar à Tela de Início".
+- Atualizações chegam sozinhas: o endereço não muda. Recarregue a página (ou feche e abra o app instalado) para ver a versão nova.
+- Para ditar por voz no site, use o microfone do teclado do celular no campo de texto.
+
+### Versão no Claude (anterior)
+- Abra pelo link do app no Claude. Ele funciona no navegador do celular e do computador, com a mesma conta do Claude.
+- Os dados ficam guardados na sua conta, de forma privada. Abrindo em outro aparelho com a mesma conta, os lançamentos aparecem lá também (recarregue a página para ver o que foi lançado no outro aparelho).
+- Em Ajustes, logo abaixo do título, aparece se está "Salvo na sua conta" ou se os dados estão só no aparelho no momento.
+- Na primeira vez que usar o microfone, o Claude pede permissão. Fale a frase e o app abre a tela de lançamento preenchida.
+
+## 2. Tela inicial
+- No topo: o mês (setas ‹ › para mudar), a saudação com seu nome, o sino de alertas e a engrenagem, que abre os Ajustes.
+- Resultado do mês: receitas menos despesas do mês, com os totais logo abaixo. Não é o saldo do banco.
+- Saldo nos bancos: a soma do dinheiro em todos os bancos cadastrados, com o saldo de cada um. Sem banco cadastrado, aparece o botão "+ Cadastrar banco". O botão "Bancos e cartões" leva ao cadastro, em Ajustes.
+- Saldo benefícios: logo abaixo, a soma dos cartões benefício (Ticket, Flash, VR, VA), com o saldo de cada um. Sem cartão cadastrado, aparece o botão "+ Cadastrar cartão benefício".
+- Cartões de crédito: aparece quando há cartão de crédito cadastrado, com o valor em aberto de cada cartão e o botão "Pagar fatura".
+- Campo de texto com o botão Lançar.
+- Cartões de meta: um para cada categoria com meta definida.
+- Carteiras: dinheiro, vale refeição e caixinhas, mais a fatura do cartão de crédito no mês.
+- Últimos lançamentos: os cinco mais recentes, com atalho "Ver todos".
+- Barra de baixo: Início, Gráficos, microfone (centro), Meu carro e Projetos. No celular, os Ajustes ficam na engrenagem do topo da tela inicial.
+
+## 3. Como fazer um lançamento
+**Pelo botão Lançar:** toque em Lançar com o campo vazio. Abre a tela de lançamento, onde você escolhe Despesa ou Receita e preenche os campos.
+
+**Por texto:** digite uma frase e toque em Lançar. O app identifica tipo, valor, categoria e forma de pagamento e abre a tela já preenchida para você conferir. Exemplos:
+- despesa 35 restaurante
+- receita 5000 salário
+- TV 1200 em 12x crédito
+
+**Campos da tela de lançamento:** valor (pode digitar 1.200,50 ou 1200,50), descrição, categoria (ou "Sem categoria"), forma de pagamento (débito, crédito, dinheiro, vale refeição/alimentação ou Pix), parcelas (só no crédito) e data.
+
+## 4. Lançamento por voz
+- Toque no microfone redondo no centro da barra de baixo (no computador, "Lançar por voz" no menu). Abre a tela "Lançar por voz".
+- Na primeira vez, o Claude pede permissão para usar o microfone. Aceite.
+- Fale a frase, como "despesa 35 restaurante". O que você fala aparece na tela enquanto fala. Ao terminar a frase, o app abre a tela de lançamento preenchida para conferir. O botão "Pronto" encerra na hora.
+- O app entende valores falados por extenso ("trinta e cinco reais", "cento e vinte reais e cinquenta centavos") ou com números, e datas como "hoje", "ontem", "dia 10", "15 de dezembro" ou "1º de janeiro de 2026". Sem data, usa a de hoje. Sem a palavra receita, recebi ou salário, entende como despesa.
+- Na tela de conferência aparece "Você disse: ..." com a frase ouvida, para você conferir os campos.
+- A voz do app funciona no Chrome ou no Edge, entrando com a sua conta do Claude. Em outros navegadores, a tela avisa.
+- Se aparecer um aviso de erro, ele diz o motivo (por exemplo, microfone não liberado). Se o microfone não funcionar de jeito nenhum: clique no campo de texto da tela inicial e use o ditado do aparelho (Windows + H no computador, ou o microfone do teclado no celular).
+
+## 5. Parcelamento no cartão de crédito
+- Escolha a forma de pagamento Crédito e informe o valor total e o número de parcelas.
+- O app divide o valor e lança uma parcela em cada mês seguinte, como "TV (3/12)". A diferença de centavos do arredondamento vai para a última parcela.
+- A fatura do mês aparece na área de Carteiras, na tela inicial.
+- Para excluir, use a lixeira em qualquer parcela e escolha entre apagar só aquela parcela ou todas as parcelas da compra.
+- Limite atual: o app usa a data da compra e não o dia de fechamento do cartão.
+
+## 6. Receitas, vale refeição e vale alimentação
+- Categorias de receita: salário, vale refeição, vale alimentação, renda extra, rendimentos e outros.
+- O saldo de vale refeição na tela inicial soma as receitas dessas duas categorias e desconta as despesas pagas com a forma "Vale refeição/alimentação".
+
+## 7. Metas por categoria
+- Em Ajustes, digite a meta mensal em reais ao lado da categoria de despesa.
+- Na tela inicial aparece um cartão por meta, com o percentual atingido, quanto foi gasto e a frase "Hoje: até R$ X". Esse valor é o que ainda resta da meta dividido pelos dias úteis (segunda a sexta) que faltam no mês.
+- A barra muda de cor: verde até 80%, laranja a partir de 80% e vermelha ao chegar em 100%.
+- O sino do topo mostra as metas que já passaram de 80%.
+
+## 8. Carteiras
+- Dinheiro: saldo inicial (informado em Ajustes) menos as despesas pagas em dinheiro.
+- Vale refeição: veja a seção 6.
+- Projetos: soma de todos os projetos.
+- Fatura do mês: despesas no crédito do mês selecionado.
+
+## 9. Projetos
+- Na aba Projetos, crie quantos projetos quiser: informe o nome e, se quiser, uma meta de valor.
+- Em cada projeto, escolha a conta do banco, digite um valor e toque em Aportar ou Resgatar.
+  - Aportar: o dinheiro sai da conta escolhida e entra no projeto. O saldo do banco diminui.
+  - Resgatar: o dinheiro sai do projeto e volta para a conta escolhida. Não dá para resgatar mais do que o projeto tem.
+  - A opção "Sem conta (não mexe no banco)" só muda o valor do projeto.
+- Alterar: o botão "Alterar" de cada projeto permite mudar o nome, a meta e o valor guardado hoje. Mudar o valor por aqui não mexe nas contas do banco.
+  - Aportes e resgates aparecem nos lançamentos como transferência (por exemplo "Itaú → Projeto FÉRIAS"). Não contam como receita nem despesa. Para desfazer, exclua o lançamento: o valor do projeto e do banco voltam ao que eram.
+- Com meta definida, aparece a barra com o percentual atingido.
+- Para excluir, toque em Excluir e toque de novo para confirmar.
+
+## 10. Meu carro
+- Toque no carrinho na barra de baixo (no computador, Meu carro no menu lateral).
+- **Vários carros:** toque em "+ Novo carro", dê um nome e responda "De quem é o carro?": meu carro (o combustível sai da minha conta) ou carro da empresa (o combustível não sai da minha conta). Os botões no topo trocam de carro. Para mudar o nome ou o tipo, ou excluir o carro, toque em "Alterar" no quadro do carro, faça a mudança e toque em "Salvar alterações".
+- **Lançar abastecimento:** toque em "+ Abastecimento" e informe o carro (se tiver mais de um), o valor, os litros, o km que aparece no painel agora, quem pagou e a data.
+- **Quem pagou?** O app sugere pelo tipo do carro, mas você confirma em cada abastecimento:
+  - "Eu paguei": você escolhe de onde saiu o pagamento (débito, crédito, dinheiro ou Pix) e o valor vira uma despesa sua na categoria Combustível.
+  - "A empresa pagou": não vira despesa sua. Serve só para o km e o consumo do carro.
+- Também dá para digitar ou falar a frase, como "abasteci 200 reais 35 litros km 50450". Com a palavra "empresa" na frase, o app já marca que a empresa pagou.
+- O km precisa ser maior que o do abastecimento anterior daquele carro. Se não for, o app avisa e não salva.
+- **Indicadores de cada carro:** consumo médio (km por litro), custo por km, km do painel, km rodados no mês, combustível no mês e quanto disso foi pago por você.
+- O consumo médio aparece a partir do segundo abastecimento. Ele fica mais certo se você encher o tanque sempre.
+- **Histórico:** cada abastecimento mostra data, km, litros, preço por litro, o consumo desde o anterior e se foi pago pela empresa. Para excluir, toque na lixeira e depois em "Toque para confirmar". A despesa ligada a ele também é apagada.
+- Se você editar ou excluir a despesa do abastecimento na lista de lançamentos, o abastecimento acompanha.
+
+### Serviços, desenho do carro e contatos
+- A página de cada carro tem três abas: Serviços, Abastecimentos e Seguro e contatos.
+- **Desenho do carro:** vai ficando vermelho conforme o prazo da troca de óleo e da revisão é usado, pelo que vencer primeiro (data ou km). Com metade do prazo usado, metade do carro fica vermelha. A frase abaixo avisa a partir de 80% e quando vence.
+- **A cor muda conforme a aba:**
+  - Serviços: prazo do óleo e da revisão, como explicado acima.
+  - Abastecimentos: compara o consumo do último abastecimento com a média do carro. Quanto pior, mais vermelho; 25% pior deixa o carro todo vermelho. Precisa de pelo menos 3 abastecimentos.
+  - Seguro e contatos: fica vermelho conforme a validade do seguro se aproxima, contando um ano de apólice.
+- **Km do painel:** vem do último abastecimento ou serviço. Toque em "atualizar km" para informar o km de hoje sem abastecer.
+- **Troca de óleo e Revisão:** toque em Cadastrar (ou Registrar, depois da primeira vez) e informe a data, o km do painel nesse dia e o intervalo: a cada quantos km ou quantos meses (vale o que vencer primeiro; o padrão é 10.000 km ou 12 meses). O app mostra "Vence em data ou km" e quanto falta.
+- **Calibragem dos pneus:** informe a data, a pressão da dianteira e da traseira (psi) e de quantos em quantos dias calibrar (padrão 15).
+- **Verificar nível do óleo:** informe a data e de quantos em quantos dias verificar (padrão 30).
+- **Valor pago (opcional):** se você informar, o app pergunta quem pagou. Se foi você, vira despesa na categoria "Manutenção do carro". Se foi a empresa, não sai da sua conta.
+- **Histórico de serviços:** lista tudo o que foi feito. A lixeira apaga o registro e a despesa ligada a ele.
+- **Seguro e contatos:** segurado, seguradora, número da apólice, validade do seguro, telefones da seguradora, do corretor, da oficina, da concessionária e do guincho. Salva sozinho. Os telefones preenchidos aparecem no topo em "Ligar em caso de emergência". Faltando 30 dias ou menos para o seguro vencer, aparece um aviso.
+- **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, e seguro vencendo.
+
+## 11. Gráficos
+- Receitas contra despesas do mês.
+- Despesas por categoria, da maior para a menor.
+- As setas ‹ › mudam o mês.
+
+## 12. Ver, editar e excluir lançamentos
+- Em "Ver todos", na tela inicial, aparecem todos os lançamentos do mês.
+- Toque no ícone da lixeira (no computador, no botão Excluir) ao lado do lançamento. O app mostra os dados do lançamento e pede confirmação: Cancelar não apaga nada, e Excluir este lançamento apaga só aquele. Se o lançamento for uma parcela do crédito, aparece também Excluir todas as parcelas, que apaga a compra parcelada inteira.
+- Para corrigir um lançamento, toque no lápis (no computador, no botão Editar). Abre a mesma tela de lançamento, já preenchida, com o título Editar lançamento. Mude o que precisar e toque em Salvar alterações. Numa compra parcelada, a edição vale só para aquela parcela, e o campo de parcelas não aparece.
+
+## 13. Ajustes
+- **Seu nome:** aparece na saudação da tela inicial.
+- **Carteira em dinheiro:** saldo inicial em dinheiro.
+- **Categorias de despesa e metas:** criar, excluir e definir meta.
+- **Categorias de receita:** criar e excluir.
+- **Contas bancárias:** cadastre cada banco (por exemplo Itaú e Banrisul) em "+ Nova conta", com o nome, o saldo no começo do dia e o dia. O app soma a esse saldo as receitas e os gastos no débito ou Pix lançados nessa conta a partir desse dia. O saldo de cada conta aparece em Carteiras.
+  - Em "Alterar" dá para mudar nome e saldo, excluir a conta (os lançamentos continuam, só ficam sem conta) e colocar nessa conta os lançamentos que ainda estão sem conta.
+  - Toda receita pergunta "Entra em qual conta ou cartão?", e toda despesa no débito, Pix ou cartão benefício pergunta "Sai de qual conta?" (ou qual cartão benefício). O app lembra a última usada. Na mesma lista dá para escolher "+ Cadastrar nova conta" (informando nome e saldo antes do lançamento) ou "Sem conta". Despesas no crédito saem da fatura do cartão e em dinheiro saem da carteira, por isso não perguntam a conta.
+  - **Transferência entre contas:** toque em "Transferir entre contas" (ou escolha Transferência na tela de lançamento) e informe o valor, de qual conta sai e em qual entra. Também dá para digitar ou falar "transferi 500 do Itaú para o Banrisul". A transferência muda o saldo das duas contas, mas não conta como receita nem como despesa.
+- **Cartões de crédito:** em "+ Nova conta ou cartão", escolha o tipo "Cartão de crédito" e informe quanto está em aberto hoje. Uma conta já cadastrada pode virar cartão: toque em "Alterar", troque o Tipo para "Cartão de crédito" e salve.
+  - Gasto: escolha a forma de pagamento "Crédito" e o app pergunta "Qual cartão de crédito?". Também dá para falar "despesa 50 farmácia no cartão itaú".
+  - Na tela inicial, o quadro "Saldo nos bancos" mostra os cartões à parte, com o valor em aberto (isso não entra no total dos bancos).
+  - Pagar a fatura: toque em "Pagar fatura" no cartão. Abre uma transferência do banco para o cartão, já com o valor gasto no mês; confira e salve. O banco diminui e o valor em aberto do cartão também.
+  - Extrato de cartão importado vai para o cartão de crédito, não para o banco.
+- **Cartões benefício (Ticket, Flash, VR, VA):** em "+ Nova conta ou cartão", escolha o tipo "Cartão benefício", dê o nome (por exemplo Ticket ou Flash) e o saldo de hoje.
+  - Gasto: na tela de lançamento, escolha a forma de pagamento "Cartão benefício" e qual cartão. O gasto continua na categoria normal (restaurante, mercado etc.) e desconta o saldo do cartão. Também dá para falar "despesa 40 restaurante flash".
+  - Recarga: lance uma Receita e escolha o cartão em "Entra em qual conta ou cartão?". A categoria vira "Benefício" sozinha.
+  - Na tela inicial, em Carteiras, os cartões benefício aparecem separados das contas bancárias, e o total aparece em "Benefícios".
+- **Importar extrato do banco:** funciona com qualquer banco que gere o extrato em OFX (também chamado "Money" ou "Quicken"), o formato padrão dos bancos brasileiros, como Itaú, Banrisul, Banco do Brasil, Caixa, Bradesco, Santander, Nubank, Inter e Sicredi. Também lê planilhas CSV com colunas de data, descrição e valor (como a do cartão Nubank).
+  1. No app ou site do banco, baixe o extrato do período em OFX.
+  2. Toque em "Importar extrato" e escolha o arquivo.
+  3. Confira a lista: cada lançamento vem com a categoria sugerida (o app aprende com as categorias que você já usou), e você pode trocar a categoria ou desmarcar o que não quiser.
+  4. Escolha em "Para qual conta?" a conta desse extrato (o app já sugere pelo nome do banco) ou "Nova conta".
+  5. Toque em "Importar". Os lançamentos entram nessa conta, e o saldo da conta passa a ser o saldo informado pelo banco, somando o que você lançar depois.
+  - Lançamentos que já estão no app aparecem desmarcados, então importar o mesmo extrato de novo não duplica nada.
+  - O pagamento da fatura do cartão vem desmarcado, para não contar o mesmo gasto duas vezes (as compras já entram pela fatura ou pelos lançamentos do cartão).
+  - No extrato do cartão, as compras entram como Crédito. No extrato da conta, os gastos entram como Débito ou Pix.
+- **Lançamentos:** botão "Apagar todos os lançamentos". Pede um segundo toque para confirmar. Categorias, metas, caixinhas e saldo em dinheiro não são apagados.
+- **Exportar:** resumo do mês (receitas, despesas e totais por categoria) e lista de todos os lançamentos em formato de planilha. Toque em copiar e cole em outro lugar.
+
+## 14. Versão para computador
+- Em telas largas, a partir de cerca de 900 pixels, o app troca de layout sozinho. No celular, tudo continua como antes.
+- Menu lateral à esquerda, com Início, Gráficos, Meu carro, Projetos e Ajustes, e o botão Lançar por voz no topo do menu.
+- Botão Novo lançamento no canto superior direito, que abre a tela de lançamento.
+- Quatro indicadores no topo: saldo nos bancos (soma de todos os bancos), receitas, despesas e resultado do mês (com a porcentagem da receita).
+- Despesas por categoria em tabela, com a quantidade de lançamentos, o total, o percentual das despesas e quanto da meta foi atingido.
+- Lançamentos em tabela, com data, descrição, categoria, forma de pagamento e valor. A tela inicial mostra os 12 mais recentes, e Ver todos abre o mês inteiro.
+- Metas, carteiras e caixinhas ficam em colunas ao lado das tabelas.
+- Se você mudar o tamanho da janela, o layout alterna entre computador e celular na hora.
+
+## 15. Limitações desta versão
+- Dados salvos só no aparelho, sem sincronizar com outros celulares.
+- Não há download de arquivo, só copiar e colar.
+- Módulo de veículos: já tem abastecimento e consumo. Ainda faltam tabela FIPE e IPVA e seguro rateados no custo mensal.
+- A importação do extrato é por arquivo. A ligação automática com o banco (Open Finance) fica para depois.
+
+## 16. Histórico de mudanças
+- 17/12/2026: versão inicial do protótipo, com lançamentos, categorias, voz, metas, carteiras, parcelamento, caixinhas e exportação.
+- 17/12/2026: novo visual da tela inicial, igual ao desenho, com barra de baixo e microfone central, tela de Gráficos e sino de alertas.
+- 17/12/2026: botão Lançar com campo vazio abre direto a tela de lançamento.
+- 17/12/2026: botão para apagar todos os lançamentos em Ajustes.
+- 17/12/2026: criação deste manual.
+- 17/12/2026: versão para computador, com menu lateral, indicadores no topo e tabelas de despesas por categoria e de lançamentos. O layout do celular foi mantido.
+- 17/12/2026: exclusão de lançamentos com confirmação, incluindo a opção de excluir todas as parcelas de uma compra parcelada.
+- 17/12/2026: edição de lançamentos (lápis ao lado da lixeira). Correção: valores com ponto de milhar, como 1.200,50, eram salvos errado (viravam 1,20); agora valem também nas caixinhas, metas e carteira em dinheiro. Correção: frases como "TV 1200 em 12x" deixavam a palavra "em" na descrição.
+- 17/12/2026: nova aba Meu carro, com lançamento de abastecimento (valor, litros e km do painel), indicadores de consumo médio, custo por km e km rodados, e histórico. O abastecimento vira despesa na categoria Combustível. No celular, os Ajustes passaram para a engrenagem no topo da tela inicial.
+- 17/12/2026: app online no Claude. Os dados passam a ser salvos na conta do usuário (privados), além da cópia no aparelho. Microfone passa a usar o ditado do Claude.
+- 17/12/2026: importação de extrato bancário em OFX e CSV, com conferência antes de importar, categoria sugerida, proteção contra duplicados e saldo de cada banco em Carteiras.
+- 17/12/2026: a área Caixinhas passou a se chamar Projetos.
+- 17/12/2026: Meu carro aceita vários carros, próprios ou da empresa. Em cada abastecimento o app pergunta quem pagou; o pago pela empresa não vira despesa. Os abastecimentos já lançados foram mantidos no primeiro carro.
+- 17/12/2026: botão Alterar no quadro do carro, para mudar nome e tipo ou excluir.
+- 17/12/2026: Meu carro ganhou Serviços (troca de óleo, revisão, calibragem e verificação do óleo), o desenho do carro que fica vermelho conforme o prazo da manutenção, Seguro e contatos com telefones de emergência, e alertas no sino.
+- 17/12/2026: a cor do desenho do carro muda conforme a aba: manutenção em Serviços, consumo em Abastecimentos e validade em Seguro e contatos.
+- 17/12/2026: várias contas bancárias com saldo separado, escolha da conta em cada lançamento, transferência entre contas e importação de extrato para a conta escolhida. Os lançamentos já importados do Itaú ficaram na conta Itaú.
+- 17/12/2026: cartões benefício (Ticket, Flash, VR, VA) como contas próprias, com saldo, recarga como receita "Benefício" e gastos descontando do cartão escolhido.
+- 17/12/2026: nova tela "Lançar por voz", que mostra o que está sendo ouvido, avisa o motivo quando o microfone falha e ensina o ditado do aparelho como alternativa.
+- 17/12/2026: a voz e o texto passam a entender valores por extenso, centavos e datas faladas (hoje, ontem, dia 10, 1º de janeiro de 2026), e a tela de conferência mostra a frase ouvida.
+- 17/12/2026: correção grave: desde a versão das contas bancárias, os lançamentos novos não eram salvos na conta do Claude e sumiam ao recarregar a página. Agora salvam de novo, e lançamentos que ficaram só no aparelho são recuperados ao abrir o app.
+- 17/12/2026: receitas e despesas sempre perguntam a conta (ou cartão benefício), com opção de cadastrar uma conta nova na hora.
+- 17/12/2026: quadro "Saldo nos bancos" na tela inicial, com o total e cada banco, e atalho para cadastrar bancos. "Saldo do mês" passou a se chamar "Resultado do mês". Ao cadastrar o primeiro banco, o app oferece colocar nele os lançamentos que estão sem banco.
+- 17/12/2026: cartões de crédito como contas próprias: cada gasto no crédito pergunta o cartão, a tela inicial mostra o valor em aberto de cada cartão e o botão "Pagar fatura" lança a transferência do banco para o cartão.
+- 17/12/2026: correção no saldo dos bancos: lançamentos do mesmo dia que já estavam no app (por exemplo os importados do extrato) eram descontados de novo do saldo informado. Agora o saldo informado vale como o saldo de hoje do banco, e só os lançamentos feitos depois dele mudam o valor.
+- 17/12/2026: no computador, o primeiro quadro do topo passou a ser "Saldo nos bancos" (soma de todos os bancos, sem cartões de crédito). "Resultado do mês" foi para o quarto quadro, com a porcentagem da receita.
+- 17/12/2026: tela inicial com quadros separados: "Saldo nos bancos" só com os bancos, "Saldo benefícios" com Ticket, Flash e outros, e "Cartões de crédito". No computador, o quadro do topo mostra também o saldo de cada banco.
+- 17/12/2026: Projetos: aportar pergunta de qual conta do banco sai o dinheiro, e resgatar (antes "Retirar") pergunta para qual conta ele volta. O saldo do banco muda junto.
+- 17/12/2026: botão "Alterar" em cada projeto, para mudar nome, meta e valor guardado sem mexer nas contas.
+- 17/12/2026: em Ajustes, "Cópia dos dados": baixa um arquivo com todos os dados do app (ou copia como texto), para guardar como segurança ou levar para outra versão do app.
+- 17/12/2026: em Ajustes, "Trazer dados de uma cópia": escolhe um arquivo de cópia e, depois de confirmar, troca os dados do app pelos da cópia.
+- 18/12/2026: o app passou a ter site próprio, com login por e-mail e senha e instalação no celular: https://fernandosupermax-hub.github.io/10-pila/ . É a versão principal daqui em diante.
