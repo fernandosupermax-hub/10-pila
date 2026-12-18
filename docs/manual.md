@@ -151,9 +151,13 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, e seguro vencendo.
 
 ## 11. Gráficos
-- Receitas contra despesas do mês.
-- Despesas por categoria, da maior para a menor.
-- As setas ‹ › mudam o mês.
+A aba Gráficos é um painel com movimento. As colunas sobem, a rosca gira, a linha se desenha e os números contam até o valor. Isso acontece ao abrir a aba, ao trocar de mês e depois de um lançamento novo. Quem desligou as animações no celular vê tudo direto, sem movimento.
+- **Leitura do mês (topo):** uma frase como "Até agora, você gastou 12% menos que em todo o mês de novembro". Sem mês anterior para comparar, mostra a categoria principal ou a sobra. Abaixo, o gasto médio por dia comparado com a média dos 3 meses anteriores, e a sobra do mês comparada com o mês anterior.
+- **Receitas × despesas:** colunas dos últimos 6 meses (receita em lima, despesa em coral), com o mês escolhido em destaque. Toque numa coluna para ver mês, receitas, despesas e resultado. Toque de novo, ou fora, para fechar.
+- **Despesas por categoria:** rosca com o total no centro. Cada categoria tem sempre a mesma cor (Sem categoria em cinza). A partir da 7ª categoria, as menores viram "Outras". Toque numa fatia ou na lista para destacar e ver o detalhe. Em "Ver lançamentos" aparecem só os lançamentos daquela categoria no mês, com o botão "Voltar aos gráficos".
+- **Resultado acumulado no mês:** linha com receitas menos despesas, dia a dia. Toque ou arraste para ver o valor de cada dia. No mês atual, o dia de hoje tem um ponto em destaque.
+- **Maiores gastos do mês:** os 5 maiores, com barra na cor da categoria. Toque para abrir o lançamento.
+- Mês sem lançamentos: aparece um aviso curto e o botão "Fazer um lançamento".
 
 ## 11.1 Projeção dos próximos meses
 
@@ -276,3 +280,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: ícone novo do app no celular (opção A escolhida: "10" branco e "Pila" em lima sobre fundo verde-noite), com versões para Android, iPhone e aba do navegador.
 - 18/12/2026: lançamento a partir da notificação do banco (link com o texto da notificação abre o lançamento preenchido para conferir). Feito para o Itaú, com o MacroDroid no Android.
 - 18/12/2026: 10 Pila no botão Compartilhar do Android: comprovante de Pix ou pagamento (imagem, PDF ou texto) vira lançamento preenchido para conferir.
+- 18/12/2026: aba Gráficos virou painel animado: leitura do mês, colunas de 6 meses com balão, rosca de categorias com toque para ver os lançamentos, linha do resultado dia a dia e ranking dos 5 maiores gastos.
