@@ -8,7 +8,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Os dados ficam salvos só no navegador do aparelho. Use sempre o mesmo celular e o mesmo navegador. Se limpar os dados do navegador, os lançamentos somem.
 
 ### Site próprio (versão principal desde 18/12/2026)
-- Endereço: https://fernandosupermax-hub.github.io/10-pila/ . Abre em qualquer navegador, sem precisar do Claude.
+- Endereço: https://dezpila.web.app (desde 19/12/2026). O endereço antigo https://fernandosupermax-hub.github.io/10-pila/ continua funcionando, com os mesmos dados. Abre em qualquer navegador, sem precisar do Claude.
 - Entre com e-mail e senha. Na primeira vez, toque em "Criar uma conta nova". Esqueceu a senha? Toque em "Esqueci minha senha" e siga o e-mail.
 - Cada pessoa vê só os próprios dados. Em Ajustes → Sua conta → "Sair da conta" para trocar de usuário.
 - Instalar no celular: em Ajustes, quadro **Instalar app**, toque em "Instalar app". No celular, a tela inicial também mostra o convite "Instale o 10 Pila no celular" (o ✕ esconde o convite). Se o navegador não abrir a janela de instalação: no Chrome, três pontinhos → "Instalar app" (ou "Adicionar à tela inicial"). No iPhone, Safari → Compartilhar → "Adicionar à Tela de Início".
@@ -53,7 +53,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 ### Lançar pelas notificações do banco (Android)
 - O app aceita um link com o texto da notificação do banco e abre a tela de lançamento já preenchida (valor, loja como descrição, categoria, forma e conta). **Nada é salvo sozinho:** você confere e toca em Salvar.
-- Formato do link: `https://fernandosupermax-hub.github.io/10-pila/#banco=itau&n=TEXTO DA NOTIFICAÇÃO`.
+- Formato do link: `https://dezpila.web.app/#banco=itau&n=TEXTO DA NOTIFICAÇÃO`.
 - Itaú: entende "Compra aprovada de R$ 4,50 em GOOGLE 25M no dia 18/12…". A loja vira a descrição e a data vem da notificação. Como a notificação não diz se foi crédito ou débito, o app marca Crédito. Troque na tela, se precisar.
 - Também entende textos de Pix enviado ("para FULANO"), Pix recebido ("de FULANO") e transferência recebida (vira receita).
 - Se já existir um lançamento com o mesmo valor na mesma data, aparece um aviso para não lançar duas vezes.
@@ -310,3 +310,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: o desenho do carro foi trocado pelo próprio carro da foto da garagem, que fica prata e é pintado de vermelho (prazos) ou verde (pagamentos). O carro virou o destaque da tela, com quadros de seguro, financiamento, óleo, revisão, pneus e IPVA ao lado; tocar em um deles faz o carro mostrar aquele andamento.
 - 18/12/2026: aba Projetos virou área de sonhos e metas: total guardado no topo, cadastro em janela com ícone, cor, meta com máscara, prazo e aporte mensal sugerido, anel e barras animados, frase de ritmo, marcos com confete, Guardar e Resgatar com histórico, prioridade, arquivar, exemplos no primeiro uso, "guarda 50 no projeto viagem" por voz ou texto, e integração com Gráficos, Projeção e sino.
 - 18/12/2026: Meu carro no computador com os quadros lado a lado (para onde foi o dinheiro e seguro, saúde do carro, próximos vencimentos) para rolar menos.
+- 19/12/2026: endereço novo e mais curto: https://dezpila.web.app (Firebase Hosting). Cada atualização é publicada sozinha nele e no endereço antigo; o login e os dados são os mesmos.

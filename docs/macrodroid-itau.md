@@ -18,7 +18,7 @@ O MacroDroid lê a notificação do Itaú e abre o 10 Pila com o lançamento já
 **Ação (o que fazer):**
 6. Toque no **+** de Ações e procure **Abrir site** (ou "Abrir website").
 7. No endereço, escreva exatamente isto:
-   `https://fernandosupermax-hub.github.io/10-pila/#banco=itau&n=`
+   `https://dezpila.web.app/#banco=itau&n=`
 8. Logo depois do `n=`, sem espaço, toque no botão de **texto mágico** (os três pontinhos ou o botão "..."). Escolha **Texto da notificação**.
 9. Se quiser abrir no app instalado, escolha o navegador **Chrome**.
 

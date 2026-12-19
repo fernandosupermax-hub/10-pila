@@ -12,7 +12,7 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Para testar: abrir `app/index.html` no navegador, ou servir a pasta `app` com um servidor local.
 
 ## Site próprio: versão principal (desde 18/12/2026)
-- Endereço: https://fernandosupermax-hub.github.io/10-pila/ (GitHub Pages do repositório fernandosupermax-hub/10-pila, branch main, raiz).
+- Endereço principal (desde 19/12/2026): https://dezpila.web.app (Firebase Hosting, site "dezpila" do projeto pila-cc93e, publicado pelo workflow .github/workflows/firebase.yml a cada push na main, com o segredo FIREBASE_SERVICE_ACCOUNT). O endereço antigo https://fernandosupermax-hub.github.io/10-pila/ (GitHub Pages, branch main, raiz) continua no ar. dezpila.web.app e github.io são bloqueados no proxy do ambiente: conferir o deploy pelos logs dos actions runs.
 - Login e dados: Firebase (projeto pila-cc93e, plano Spark). Authentication com e-mail/senha; Firestore com regras em firestore.rules (cada usuário só acessa data/users/{uid}/...).
 - O código do app continua sendo este app/index.html. Para publicar: copiar para o repositório e rodar `python3 build.py app/index.html` na raiz do repositório (gera index.html com site.js, config.js e fb.js), commit e push na main. Pages publica em 1 a 2 minutos.
 - Cada mudança: testar em 390px e 1280px, atualizar docs/manual.md, publicar no site e mandar o mesmo link ao Fernando.
