@@ -13,6 +13,14 @@ jobs:
         env:
           K: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: if [ -n "$K" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Chave FIREBASE_SERVICE_ACCOUNT ainda não cadastrada"; fi
+      - name: Publicar regras do banco (Firestore)
+        if: steps.chave.outputs.ok == '1'
+        continue-on-error: true
+        env:
+          K: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$K" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@13 deploy --only firestore:rules --project pila-cc93e --non-interactive
       - if: steps.chave.outputs.ok == '1'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

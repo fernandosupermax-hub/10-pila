@@ -1,8 +1,25 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function dono() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admin/dono)
+        && get(/databases/$(database)/documents/admin/dono).data.uid == request.auth.uid;
+    }
     match /data/users/{uid}/{doc=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Registro de cada conta (e-mail, criação, último uso): a própria pessoa grava, só o dono lê todos.
+    match /contas/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['em', 'cr', 'ul']);
+      allow read: if request.auth != null && (request.auth.uid == uid || dono());
+    }
+    // Dono do app: o primeiro que se registrar fica sendo o dono, e não pode ser trocado pelo app.
+    match /admin/dono {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'd']);
     }
   }
 }

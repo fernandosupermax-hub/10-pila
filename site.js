@@ -31,7 +31,13 @@ var app=F.initializeApp(window.FB_CONFIG);A=F.getAuth(app);DB=F.initializeFirest
 show("Carregando…");
 F.onAuthStateChanged(A,function(u){if(!u){if(ls(K+"_uid"))clearLocal();show();return}
 if(ls(K+"_uid")!==u.uid){clearLocal();ls(K+"_uid",u.uid);location.reload();return}
-SITE.email=u.email||"";hide();resU(u)})}
+SITE.email=u.email||"";hide();resU(u);conta(u)})}
+/* Painel do dono: cada conta deixa um registro (e-mail, criação, último uso) para o dono ver quantas pessoas usam o app. */
+function conta(u){var no=function(){};var cr="";try{cr=new Date(u.metadata.creationTime).toISOString()}catch(e){}
+F.setDoc(F.doc(DB,"contas/"+u.uid),{em:u.email||"",cr:cr,ul:new Date().toISOString()},{merge:true}).catch(no);
+SITE.contas=function(){return F.getDocs(F.collection(DB,"contas")).then(function(q){return q.docs.map(function(d){return d.data()})})};
+SITE.virarDono=function(){return F.setDoc(F.doc(DB,"admin/dono"),{uid:u.uid,d:new Date().toISOString()}).then(function(){SITE.dono=true;SITE.semDono=false})};
+F.getDoc(F.doc(DB,"admin/dono")).then(function(s){SITE.dono=s.exists()&&s.data().uid===u.uid;SITE.semDono=!s.exists();if(window.render)try{render()}catch(x){}}).catch(no)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 /* Convite de instalação: guarda o pedido do navegador para o botão "Instalar app". */
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.PWA_EVT=e;if(window.render)try{render()}catch(x){}});
