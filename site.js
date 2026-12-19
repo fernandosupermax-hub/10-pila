@@ -36,6 +36,7 @@ SITE.email=u.email||"";hide();resU(u);conta(u)})}
 function conta(u){var no=function(){};var cr="";try{cr=new Date(u.metadata.creationTime).toISOString()}catch(e){}
 F.setDoc(F.doc(DB,"contas/"+u.uid),{em:u.email||"",cr:cr,ul:new Date().toISOString()},{merge:true}).catch(no);
 SITE.contas=function(){return F.getDocs(F.collection(DB,"contas")).then(function(q){return q.docs.map(function(d){return d.data()})})};
+SITE.resetSenha=function(em){return F.sendPasswordResetEmail(A,em)};
 SITE.virarDono=function(){return F.setDoc(F.doc(DB,"admin/dono"),{uid:u.uid,d:new Date().toISOString()}).then(function(){SITE.dono=true;SITE.semDono=false})};
 F.getDoc(F.doc(DB,"admin/dono")).then(function(s){SITE.dono=s.exists()&&s.data().uid===u.uid;SITE.semDono=!s.exists();if(window.render)try{render()}catch(x){}}).catch(no)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
