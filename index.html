@@ -1288,10 +1288,10 @@ var SRI=null;
 function vIsErr(t){return/^(não|microfone não|o pedido|a voz|este navegador|parei)/i.test(t||"")}
 function vEng(){if(DICT)return"dict";var SR=window.SpeechRecognition||window.webkitSpeechRecognition,fr=false;try{fr=window.self!==window.top}catch(e){fr=true}if(SR&&!fr)return"sr";return DST==="wait"?"wait":"none"}
 function voiceSheet(){var st=VOICE.st||"",er=vIsErr(st),on=!!VOICE.on,eng=vEng();
-var lab=on?"Ouvindo… fale agora. Toque para terminar.":eng==="none"?"":"Toque para falar";
+var lab=on?"Ouvindo… fale a frase inteira. Quando parar de falar, eu termino sozinho, ou toque em Pronto.":eng==="none"?"":"Toque para falar";
 return'<div class="shin"><div class="r"><h2 style="margin:0">Lançar por voz</h2><button class="x" data-a="vCancel" aria-label="Fechar" style="min-height:44px;min-width:44px">✕</button></div>'+
 (eng==="none"?"":'<button class="vm'+(on?" on":"")+'" data-a="'+(on?"vDone":"vTap")+'" aria-label="'+(on?"Terminar de falar":"Toque para falar")+'">'+ic("mic")+"</button>")+
-(lab?'<span class="vtap" style="color:'+(on?"var(--ac)":"var(--tx)")+'">'+lab+"</span>":"")+
+(lab?'<span class="vtap" style="color:'+(on?"var(--ac)":"var(--tx)")+'">'+lab+"</span>":"")+(on?'<button class="p" data-a="vDone" style="width:100%;margin-top:10px">Pronto, terminei</button>':"")+
 '<div id="vs" role="status" style="text-align:center;font-size:14px;margin-top:8px;color:'+(er?"var(--rd)":"var(--mu)")+'">'+esc(st||(eng==="none"||on?"":"Na primeira vez, o navegador pede para usar o microfone. Toque em Permitir."))+"</div>"+
 '<div id="vt" style="font-size:19px;font-weight:600;min-height:30px;margin:10px 0;text-align:center">'+esc(VOICE.txt||"")+"</div>"+
 '<label for="vq" style="margin-top:0">Ou digite aqui</label><div class="vin" style="margin-top:0"><input id="vq" placeholder="Ex.: despesa 35 restaurante" autocomplete="off"><button class="p" data-a="vTxt">Lançar</button></div>'+
@@ -1301,11 +1301,14 @@ var V_NOMIC="Não consegui acessar o microfone. Você pode digitar aqui embaixo.
 function vErr(e){var c=e&&(e.code||e.reason||e.error||e.message)||"";c=String(c);if(/not[-_]?(granted|allowed)|denied|permission|service-not-allowed/i.test(c))return V_NOMIC+" Para liberar, toque no cadeado ao lado do endereço do site e permita o microfone.";if(/dismiss/i.test(c))return"O pedido de microfone foi fechado. Toque no microfone e escolha Permitir, ou digite aqui embaixo.";if(/no-speech|silence|timeout/i.test(c))return V_NONE;if(/audio-capture|no.?device|notfound/i.test(c))return"Não encontrei um microfone neste aparelho. Você pode digitar aqui embaixo.";if(/network|offline/i.test(c))return"A voz precisa de internet. Confira a conexão ou digite aqui embaixo.";return"Não consegui ouvir agora. Toque no microfone de novo ou digite aqui embaixo."}
 function vStart(){heard="";VOICE={on:true,txt:"",st:""};sheet();
 try{DICT.start().then(function(){},function(e){if(!VOICE)return;VOICE.on=false;VOICE.st=vErr(e);sheet()})}catch(e){VOICE.on=false;VOICE.st=vErr(e);sheet()}}
-function srStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,got=false;try{var r=new SR();SRI=r;r.lang="pt-BR";r.interimResults=true;r.maxAlternatives=1;VOICE={on:true,txt:"",st:""};sheet();
-r.onresult=function(e){var t="",fin=false;for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}vSet(undefined,t);if(fin&&!got){got=true;SRI=null;VOICE=null;sheet();handleSpeech(t)}};
-r.onerror=function(ev){if(!VOICE)return;VOICE.on=false;if(ev&&ev.error==="aborted"){VOICE.st="";sheet();return}VOICE.st=vErr(ev);sheet()};
-r.onend=function(){SRI=null;if(VOICE&&VOICE.on&&!got){var t=(VOICE.txt||"").trim();if(t){got=true;VOICE=null;sheet();handleSpeech(t);return}VOICE.on=false;VOICE.st=V_NONE;sheet()}};r.start()}catch(e){VOICE={on:false,txt:"",st:vErr(e)};sheet()}}
-function vStop(){try{DICT&&DICT.stop().catch(function(){})}catch(e){}try{if(SRI){var r=SRI;SRI=null;r.onend=null;r.onresult=null;r.onerror=null;r.abort()}}catch(e){}}
+var VSIL=null;
+function vJoin(L){var o=[];L.forEach(function(t){t=t.trim();if(!t)return;var p=o.length?o[o.length-1]:"";if(p&&norm(t).indexOf(norm(p))===0)o[o.length-1]=t;else if(!(p&&norm(p).indexOf(norm(t))===0))o.push(t)});return o.join(" ")}
+function srStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,got=false;try{var r=new SR();SRI=r;r.lang="pt-BR";r.interimResults=true;r.continuous=true;r.maxAlternatives=1;VOICE={on:true,txt:"",st:""};sheet();
+var fin=function(){if(got)return;clearTimeout(VSIL);var t=(VOICE&&VOICE.txt||"").trim();if(!t)return false;got=true;SRI=null;VOICE=null;try{r.onend=null;r.stop()}catch(x){}sheet();handleSpeech(t);return true};
+r.onresult=function(e){var F=[],it="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)F.push(e.results[i][0].transcript);else it+=e.results[i][0].transcript}var t=(vJoin(F)+" "+it).trim();vSet(undefined,t);clearTimeout(VSIL);VSIL=setTimeout(fin,2600)};
+r.onerror=function(ev){clearTimeout(VSIL);if(!VOICE)return;if(ev&&ev.error==="no-speech"&&(VOICE.txt||"").trim()){fin();return}VOICE.on=false;if(ev&&ev.error==="aborted"){VOICE.st="";sheet();return}VOICE.st=vErr(ev);sheet()};
+r.onend=function(){clearTimeout(VSIL);SRI=null;if(VOICE&&VOICE.on&&!got){if(fin())return;VOICE.on=false;VOICE.st=V_NONE;sheet()}};r.start()}catch(e){VOICE={on:false,txt:"",st:vErr(e)};sheet()}}
+function vStop(){clearTimeout(VSIL);try{DICT&&DICT.stop().catch(function(){})}catch(e){}try{if(SRI){var r=SRI;SRI=null;r.onend=null;r.onresult=null;r.onerror=null;r.abort()}}catch(e){}}
 function vFinish(){if(!VOICE)return;var t=(VOICE.txt||heard).trim();VOICE=null;vStop();sheet();if(t)handleSpeech(t);else toast("Não ouvi nada. Tente de novo ou digite.")}
 function micGo(){var eng=vEng();VOICE={on:false,txt:"",st:eng==="none"?"Este navegador não reconhece voz. Use o Chrome ou o Edge, ou digite aqui embaixo.":eng==="wait"?"Preparando o microfone… toque nele de novo em alguns segundos.":""};sheet()}
 act.vTap=function(){var eng=vEng();if(eng==="dict")vStart();else if(eng==="sr")srStart();else micGo()};
@@ -1313,7 +1316,7 @@ act.vCancel=function(){VOICE=null;vStop();sheet()};act.vDone=function(){if(SRI){
 act.vTxt=function(){var e=$("#vq"),q=e?e.value.trim():"";if(!q){vSet("Escreva o lançamento, por exemplo: despesa 35 restaurante.");return}VOICE=null;vStop();sheet();handleSpeech(q)};
 if(window.claude&&claude.use){claude.use("dictation").then(function(d){if(!d){DST="none";return}DICT=d;DST="ok";
 d.onPartial(function(r){if(VOICE&&VOICE.on)vSet(undefined,(heard+" "+(r&&r.text||"")).trim())});
-d.onFinal(function(r){if(!VOICE||!VOICE.on)return;heard=(heard+" "+(r&&r.text||"")).trim();VOICE.txt=heard;vFinish()});
+d.onFinal(function(r){if(!VOICE||!VOICE.on)return;heard=(heard+" "+(r&&r.text||"")).trim();VOICE.txt=heard;vSet(undefined,heard);clearTimeout(VSIL);VSIL=setTimeout(vFinish,2600)});
 d.onState(function(s){if(!VOICE||!VOICE.on)return;if(s&&s.state==="listening")vSet("Ouvindo… pode falar");else if(s&&s.state==="idle"){if(heard.trim())vFinish();else{VOICE.on=false;VOICE.st=s.reason&&s.reason!=="stopped"?vErr({code:s.reason}):V_NONE;sheet()}}})},function(){DST="none"})}else DST="none";
 render();cloudBoot();notifGo();shareGo();window.addEventListener("hashchange",function(){notifGo();shareGo()});
 var D0=isD();window.addEventListener("resize",function(){if(isD()!==D0){D0=isD();render()}});
