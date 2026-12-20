@@ -9,11 +9,13 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 
 ### Site próprio (versão principal desde 18/12/2026)
 - Endereço: https://dezpila.web.app (desde 19/12/2026). O endereço antigo https://fernandosupermax-hub.github.io/10-pila/ continua funcionando, com os mesmos dados. Abre em qualquer navegador, sem precisar do Claude.
-- Entre com e-mail e senha. Na primeira vez, toque em "Criar uma conta nova". Esqueceu a senha? Toque em "Esqueci minha senha" e siga o e-mail.
+- Tela de entrada (desde 20/12/2026): mostra o logo, o lema "De dez em dez, tu chega lá.", uma frase sobre o que o app faz e três exemplos. Quem chega pela primeira vez toca no botão lima **"Primeira vez aqui? Criar conta"**. Quem já tem conta toca em **"Já tenho conta: entrar"**. No aparelho onde a pessoa já entrou uma vez, a tela abre direto no Entrar.
+- Esqueceu a senha? No Entrar, toque em "Esqueci minha senha" e siga o e-mail. Sem e-mail digitado, o app avisa para digitar o e-mail primeiro.
+- No rodapé do login e do cadastro há o link **"Privacidade e termos"**, com um texto curto e simples sobre o que o app guarda, quem pode ver e as regras do teste.
+- Os erros do login aparecem em vermelho, em português e sem código técnico. O botão do olho mostra ou esconde a senha.
 - Cada pessoa vê só os próprios dados. Em Ajustes → Sua conta → "Sair da conta" para trocar de usuário.
 - Instalar no celular: em Ajustes, quadro **Instalar app**, toque em "Instalar app". No celular, a tela inicial também mostra o convite "Instale o 10 Pila no celular" (o ✕ esconde o convite). Se o navegador não abrir a janela de instalação: no Chrome, três pontinhos → "Instalar app" (ou "Adicionar à tela inicial"). No iPhone, Safari → Compartilhar → "Adicionar à Tela de Início".
 - Atualizações chegam sozinhas: o endereço não muda. Recarregue a página (ou feche e abra o app instalado) para ver a versão nova.
-- Para ditar por voz no site, use o microfone do teclado do celular no campo de texto.
 
 ### Versão no Claude (anterior)
 - Abra pelo link do app no Claude. Ele funciona no navegador do celular e do computador, com a mesma conta do Claude.
@@ -22,6 +24,8 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Na primeira vez que usar o microfone, o Claude pede permissão. Fale a frase e o app abre a tela de lançamento preenchida.
 
 ## 2. Tela inicial
+- **Primeiros passos (conta nova, desde 20/12/2026):** na primeira vez que a pessoa entra, abre um passo a passo curto: 1) cadastrar o primeiro banco (nome e saldo de hoje), 2) fazer o primeiro lançamento (digitando ou falando), 3) ver onde ficam o sino de lembretes, Meu carro, Projeção e o microfone. Dá para pular qualquer passo ou tudo ("Pular"). Quem pula vê na tela inicial o cartão **Primeiros passos**, com o que falta e um botão para cada item. O cartão some sozinho quando os 3 estão feitos. Contas que já tinham dados não veem o passo a passo.
+- **Cadastrar banco direto da tela inicial (desde 20/12/2026):** "+ Cadastrar banco" e "+ Cadastrar cartão benefício" abrem uma janela com nome e saldo de hoje. "Cancelar" e "Salvar conta" fecham a janela e a pessoa continua onde estava. Para alterar ou excluir contas, use "Bancos e cartões" (Ajustes).
 - **Visual "Noite Gaúcha" (desde 18/12/2026):** tema escuro verde-noite com destaque em verde-lima. No topo, o logo **10 Pila** e "Olá, [seu nome]" (se o nome estiver em Ajustes). Ícones de alertas, atualizar e Ajustes (engrenagem) em círculos.
 - **Cartão principal no celular:** Saldo nos bancos em destaque (valor grande em lima), com o saldo de cada conta em letra pequena logo abaixo. No mesmo cartão vêm o Resultado do mês, menor, e Receitas e Despesas lado a lado. Sem banco cadastrado, o destaque é o Resultado do mês. No computador, o Resultado do mês continua em destaque no quadro da direita.
 - **Lançamentos:** cada linha tem um ícone da categoria, o nome, a data e a categoria, e o valor colorido (lima para receita, vermelho para despesa). Para editar ou excluir, toque no lançamento: a tela de edição tem o botão "Excluir este lançamento". Aportes e resgates de projetos abrem direto a confirmação de exclusão.
@@ -67,13 +71,14 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Se o app não achar o valor, ele avisa e você preenche.
 
 ## 4. Lançamento por voz
-- Toque no microfone redondo no centro da barra de baixo (no computador, "Lançar por voz" no menu). Abre a tela "Lançar por voz".
-- Na primeira vez, o Claude pede permissão para usar o microfone. Aceite.
+- Toque no microfone redondo no centro da barra de baixo (no computador, "Lançar por voz" no menu). Abre a tela "Lançar por voz", que ainda não está ouvindo: toque no microfone grande ("Toque para falar") para começar.
+- Na primeira vez, o navegador pede permissão para usar o microfone. Toque em Permitir.
+- Na mesma tela há o campo "Ou digite aqui", para lançar escrevendo, se preferir ou se o microfone não funcionar.
 - Fale a frase, como "despesa 35 restaurante". O que você fala aparece na tela enquanto fala. Ao terminar a frase, o app abre a tela de lançamento preenchida para conferir. O botão "Pronto" encerra na hora.
 - O app entende valores falados por extenso ("trinta e cinco reais", "cento e vinte reais e cinquenta centavos") ou com números, e datas como "hoje", "ontem", "dia 10", "15 de dezembro" ou "1º de janeiro de 2026". Sem data, usa a de hoje. Sem a palavra receita, recebi ou salário, entende como despesa.
 - Na tela de conferência aparece "Você disse: ..." com a frase ouvida, para você conferir os campos.
-- A voz do app funciona no Chrome ou no Edge, entrando com a sua conta do Claude. Em outros navegadores, a tela avisa.
-- Se aparecer um aviso de erro, ele diz o motivo (por exemplo, microfone não liberado). Se o microfone não funcionar de jeito nenhum: clique no campo de texto da tela inicial e use o ditado do aparelho (Windows + H no computador, ou o microfone do teclado no celular).
+- A voz funciona melhor no Chrome ou no Edge. Em navegadores sem reconhecimento de voz, a tela avisa e oferece o campo para digitar.
+- Se algo der errado, a mensagem é em português e diz o que fazer, por exemplo: "Não consegui acessar o microfone. Você pode digitar aqui embaixo." (com a dica de liberar o microfone no cadeado ao lado do endereço). Também dá para usar o ditado do teclado do celular no campo de texto.
 
 ## 5. Parcelamento no cartão de crédito
 - Escolha a forma de pagamento Crédito e informe o valor total e o número de parcelas.
@@ -318,3 +323,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 19/12/2026: endereço novo e mais curto: https://dezpila.web.app (Firebase Hosting). Cada atualização é publicada sozinha nele e no endereço antigo; o login e os dados são os mesmos.
 - 19/12/2026: Painel do dono em Ajustes, com o número de contas cadastradas, contas novas, quem usou nos últimos 7 dias e a lista de contas, com botão para mandar o e-mail de troca de senha. Só o dono vê.
 - 20/12/2026: o cadastro de conta nova pede o telefone com DDD (WhatsApp). Quem já tinha conta responde o telefone uma vez, ao abrir o app. O Painel do dono mostra o telefone com link para o WhatsApp.
+- 20/12/2026 (Fase 1, entrada dos testadores): tela de entrada com lema, frase do que o app faz e botão lima "Primeira vez aqui? Criar conta"; link Privacidade e termos; erros do login sem código técnico; passo a passo de primeiros passos para conta nova (banco, primeiro lançamento, onde ficam as coisas) e cartão Primeiros passos na tela inicial; "+ Cadastrar banco" abre uma janela direto na tela inicial; voz só começa a ouvir depois de tocar no microfone, com mensagens de erro em português e campo para digitar na mesma tela.
