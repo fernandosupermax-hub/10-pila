@@ -49,6 +49,8 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - receita 5000 salário
 - TV 1200 em 12x crédito
 
+**Datas no texto:** "20/12", "dia 10", "ontem" ou "15 de dezembro" viram a data do lançamento e saem da descrição. Quando vem do texto ou da voz, o campo Data fica logo abaixo da descrição, com a frase "Vai salvar em 20/12/2026 · entendi “20/12” como a data". Se o número era parte do nome, toque em "“20/12” era parte da descrição": ele volta para a descrição e a data fica hoje.
+
 **Categoria automática:** o app só escolhe a categoria quando encontra uma palavra clara na frase (por exemplo "restaurante", "mercado", "uber"). Sem palavra clara, usa "Outros". Você pode trocar na tela de conferência.
 
 **Conta:** quem ainda não cadastrou banco vê "Sem conta" já escolhido. Para cadastrar um banco ali mesmo, escolha "+ Cadastrar nova conta" na lista.
@@ -110,7 +112,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 Seus sonhos e metas, com o dinheiro andando.
 - **Topo:** total guardado em todos os projetos e o botão "+ Novo projeto".
 - **Primeiro uso:** toque em um exemplo (Reserva de emergência, Viagem, Troca do carro, Casa, Estudo) para já abrir o cadastro preenchido, ou em "Criar do meu jeito".
-- **Cadastro:** nome, ícone, cor, meta (digite só os números, o app põe vírgula e ponto), prazo opcional (mês e ano) e quanto já tem guardado (só marca, não mexe no banco). Com meta e prazo, o app mostra quanto guardar por mês para chegar lá.
+- **Cadastro:** nome, ícone, cor, meta (desde 20/12/2026, digite em reais: "100" vira R$ 100,00; para centavos, use vírgula, como "99,90"; o app põe os pontos de milhar), prazo opcional (mês e ano) e quanto já tem guardado (só marca, não mexe no banco). Com meta e prazo, o app mostra quanto guardar por mês para chegar lá.
 - **Guardar todo mês (opcional):** marque, informe o valor (vem sugerido pela meta e prazo) e o dia. Esse aporte entra na Projeção como compromisso e, no dia, o sino lembra. O app não move o dinheiro sozinho: você toca em Guardar.
 - **Cartões:** o primeiro projeto (o principal) tem um anel que fecha conforme o percentual. Os outros têm barra. Cada um mostra quanto falta, o prazo ("faltam 5 meses") e uma frase de ritmo, como "Guardando R$ 600 por mês, tu chega lá em jun/2027" ou "No ritmo atual, atinge em março". Sem meta ou sem histórico, não inventa previsão.
 - **Marcos:** 25%, 50%, 75% e 100%. Ao passar de um marco guardando dinheiro, aparece uma chuva de confete e o selo fica marcado. Em 100%, o cartão vira "Conquista!" com o botão "Concluir e arquivar".
@@ -118,7 +120,7 @@ Seus sonhos e metas, com o dinheiro andando.
   - Guardar: o dinheiro sai da conta escolhida e fica reservado no projeto, fora do saldo livre. O saldo do banco diminui.
   - Resgatar: o dinheiro volta para a conta escolhida. Não dá para resgatar mais do que o projeto tem.
   - "Sem conta (não mexe no banco)" só muda o valor do projeto.
-  - Na mesma tela aparece o histórico de aportes e resgates do projeto.
+  - Na mesma tela aparece o histórico do projeto: cada Guardar e Resgatar com data, valor e de onde saiu ou para onde voltou ("saiu de Itaú", "sem mexer no banco"). Desde 20/12/2026, os feitos com "Sem conta" também aparecem.
 - **Por voz ou texto:** "guarda 50 no projeto viagem" (ou "resgata 100 da viagem") abre a tela de Guardar ou Resgatar já preenchida.
 - **Alterar (lápis):** muda nome, ícone, cor, meta, prazo, valor guardado hoje (sem mexer no banco) e o aporte mensal. Também tem "Mais prioridade"/"Menos prioridade" (o primeiro da lista é o principal), "Concluir / arquivar" e "Excluir projeto" (toque duas vezes).
 - **Concluídos e arquivados:** ficam numa lista no fim da tela, com o botão Reativar.
@@ -324,3 +326,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 19/12/2026: Painel do dono em Ajustes, com o número de contas cadastradas, contas novas, quem usou nos últimos 7 dias e a lista de contas, com botão para mandar o e-mail de troca de senha. Só o dono vê.
 - 20/12/2026: o cadastro de conta nova pede o telefone com DDD (WhatsApp). Quem já tinha conta responde o telefone uma vez, ao abrir o app. O Painel do dono mostra o telefone com link para o WhatsApp.
 - 20/12/2026 (Fase 1, entrada dos testadores): tela de entrada com lema, frase do que o app faz e botão lima "Primeira vez aqui? Criar conta"; link Privacidade e termos; erros do login sem código técnico; passo a passo de primeiros passos para conta nova (banco, primeiro lançamento, onde ficam as coisas) e cartão Primeiros passos na tela inicial; "+ Cadastrar banco" abre uma janela direto na tela inicial; voz só começa a ouvir depois de tocar no microfone, com mensagens de erro em português e campo para digitar na mesma tela.
+- 20/12/2026 (Fase 2, correções do teste): Guardar e Resgatar com "Sem conta" passam a aparecer no histórico do projeto; meta e valores dos projetos digitados em reais (100 = R$ 100,00); tela de conferência mostra a data que o app entendeu e permite devolver o texto para a descrição; mais espaço no fim das telas para a barra de baixo não cobrir nada; valores grandes não quebram em duas linhas no computador; franquia e cobertura do seguro aparecem inteiras; gasto do carro já pago não aparece mais em Próximos vencimentos nem no sino.
