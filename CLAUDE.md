@@ -27,6 +27,8 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Projeção (18/12/2026): view `proj`, dados em `S.rec` [{id,k:'in'|'out',n,v,c,f:'AAAA-MM',m:meses ou 0}] e `S.ph` (3/6/12). Ideia pedida e ainda não feita: botão "Pagar"/"Recebi" em cada item previsto, que vira lançamento real e marca a previsão como paga.
 - Botão Atualizar (`reload`) ao lado da engrenagem de Ajustes.
 
+- Orçamentos (Fase 5, 20/12/2026): view `orc`, dados em `S.orc` [{id,n,d,obs,ex,it:[{id,n,q,u,obs}],fs:[{id,n,tel,p:{itemId:preço unit},fr,pz,obs,d}],win,tx (g do lançamento),bx}]. Vencedor = menor total (itens+frete) entre orçamentos completos, ou `win` escolhido. Lançamento via openForm com F.orc (o save grava o.tx). No celular entra pelo cartão orcCard da home.
+
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
 2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.
