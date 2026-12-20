@@ -82,6 +82,8 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - A voz funciona melhor no Chrome ou no Edge. Em navegadores sem reconhecimento de voz, a tela avisa e oferece o campo para digitar.
 - Se algo der errado, a mensagem é em português e diz o que fazer, por exemplo: "Não consegui acessar o microfone. Você pode digitar aqui embaixo." (com a dica de liberar o microfone no cadeado ao lado do endereço). Também dá para usar o ditado do teclado do celular no campo de texto.
 
+**Débito automático (desde 20/12/2026):** nova forma de pagamento "Débito automático", que sai do banco escolhido como o débito. Por texto, "débito automático" na frase já escolhe essa forma.
+
 ## 5. Parcelamento no cartão de crédito
 - Escolha a forma de pagamento Crédito e informe o valor total e o número de parcelas.
 - Logo abaixo de "Em quantas parcelas?", o app já mostra a conta pronta, por exemplo "3x de R$ 333,33 (última de R$ 333,34) · total R$ 1.000,00".
@@ -201,7 +203,41 @@ Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 mes
 - **Fatura do cartão:** tudo o que foi comprado no crédito em um mês (compras à vista e parcelas) é somado e aparece para pagar no mês seguinte, separado por cartão. Exemplo: as compras de dezembro aparecem na fatura de janeiro.
 - **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, fatura do cartão, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
 - **Cores:** verde até 70% da receita comprometida, laranja a partir de 70% e vermelho a partir de 90%.
-- A projeção começa no mês seguinte ao atual.
+- A previsão dos próximos meses começa no mês seguinte ao atual. O mês atual fica no quadro "A pagar neste mês", no topo.
+- Quando uma conta do mês é paga (ou um salário é recebido) pelo "A pagar neste mês", a projeção usa o lançamento real no lugar da previsão, nunca os dois somados.
+
+### A pagar neste mês (desde 20/12/2026)
+No topo da Projeção, o quadro **A PAGAR EM [MÊS]** junta tudo o que vence no mês escolhido (setas ‹ › mudam o mês):
+- despesas fixas cadastradas na Projeção;
+- parcela do financiamento e parcela do seguro do Meu carro (o seguro aparece quando tem valor da parcela e número de parcelas);
+- aportes mensais dos Projetos ("Guardar todo mês");
+- fatura de cada cartão de crédito (as compras do mês anterior);
+- gastos já lançados com data futura dentro do mês, marcados como "Já lançado".
+
+Cada linha mostra o ícone, o nome, de onde vem, o dia, o valor, um selo ("Venceu dia 10" em vermelho, "Vence hoje" em destaque, "Vence dia 30") e o botão **Pagar**. No topo: "Falta pagar" e "Já pago", com a barrinha do mês. Os pagos vão para "Pagos neste mês", riscados, com a data, a conta e o botão "Desfazer".
+
+**Pagar:** abre uma janela com o valor (dá para mudar), a data (hoje, dá para mudar) e a pergunta "De onde está saindo o pagamento?", com cada banco e o saldo, a carteira em dinheiro, os cartões benefício, "Sem conta (não mexe no banco)" e "+ Cadastrar nova conta", sem sair da janela. A conta padrão da despesa (ou a última usada) já vem marcada. Para banco, escolha Débito, Pix ou Débito automático. Ao confirmar, o lançamento aparece em Lançamentos e na tela inicial, o saldo muda na hora e aparece um aviso com "Desfazer". Tocar duas vezes não paga duas vezes.
+- **Pagamento parcial:** pagando menos, o resto fica pendente ("Falta R$ 800,00 de R$ 1.800,00"). Pagando mais (juros ou multa), vale o valor pago.
+- **Já lançou antes?** Se já existe no mês um lançamento parecido (mesmo nome ou categoria e valor parecido), a janela mostra "Já lançou?" com o botão "É este": ele liga a conta ao lançamento que já existe, sem lançar de novo.
+- Se a data for anterior ao dia do saldo informado da conta, a janela avisa que o saldo mostrado não vai mudar.
+- **Desfazer** (no aviso ou em Pagos) devolve tudo: apaga o lançamento criado, devolve o saldo e reabre a conta. Excluir o lançamento em Lançamentos também reabre a conta.
+- **Alterar este mês:** muda o valor ou o dia só daquele mês, sem mexer na série.
+
+Como cada tipo funciona, sem contar duas vezes:
+- **Despesa fixa:** pagar cria a despesa. A previsão daquele mês sai da projeção.
+- **Aporte de projeto:** pagar é o mesmo que "Guardar": entra no histórico e no total do projeto. Guardar pelo Projetos no mês também conta como o aporte do mês, e a tela de Guardar avisa quando o aporte do mês já foi feito.
+- **Parcela do financiamento:** pagar conta como parcela paga no Meu carro e o próximo vencimento passa a ser a parcela seguinte. As parcelas que já tinham vencido quando esta tela começou continuam contadas como pagas.
+- **Fatura do cartão:** as compras já são despesas. Pagar a fatura só tira o dinheiro do banco (uma transferência para o cartão) e dá baixa na fatura, sem criar despesa nova. O botão "Pagar fatura" da tela inicial abre esta mesma janela.
+- **Parcelas no cartão:** não aparecem soltas; elas estão dentro da fatura do mês.
+- **Gasto já lançado com data futura:** confirmar só marca como pago, com a data e a conta escolhidas, sem lançar de novo. Desfazer volta a data, a conta e o valor de antes.
+
+**A receber em [mês]:** as receitas fixas (salário, ticket etc.) com o botão **Recebi**, que pergunta "Entrou em qual conta?", cria a receita e muda o saldo, com Desfazer.
+
+**Sino:** conta vencendo hoje ou atrasada aparece no sino do topo, que ganha um ponto vermelho. Tocar no sino abre a Projeção.
+
+**Despesa fixa com dia e conta:** no cadastro há "Dia do vencimento" (dia 31 em fevereiro vence no último dia), "Sai de qual conta?" (opcional) e "Débito automático em conta". O botão "Alterar" em cada fixa muda valor, dia e conta; vale para os meses ainda não pagos e não apaga os pagamentos feitos.
+
+**Cartão de crédito:** no cadastro do cartão há "Dia do vencimento da fatura", usado no "A pagar neste mês".
 
 ## 12. Ver, editar e excluir lançamentos
 - Filtros: na tela de lançamentos (Ver todos), toque em "Filtros". Dá para procurar pela descrição ou categoria, escolher um período (De e Até), a forma de pagamento, a conta ou cartão e o tipo (receitas, despesas ou transferências). O total do que foi filtrado aparece logo acima da lista. Sem datas, a busca fica no mês escolhido no topo; com datas, procura em todos os meses. "Limpar filtros" volta ao normal.
@@ -327,3 +363,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 20/12/2026: o cadastro de conta nova pede o telefone com DDD (WhatsApp). Quem já tinha conta responde o telefone uma vez, ao abrir o app. O Painel do dono mostra o telefone com link para o WhatsApp.
 - 20/12/2026 (Fase 1, entrada dos testadores): tela de entrada com lema, frase do que o app faz e botão lima "Primeira vez aqui? Criar conta"; link Privacidade e termos; erros do login sem código técnico; passo a passo de primeiros passos para conta nova (banco, primeiro lançamento, onde ficam as coisas) e cartão Primeiros passos na tela inicial; "+ Cadastrar banco" abre uma janela direto na tela inicial; voz só começa a ouvir depois de tocar no microfone, com mensagens de erro em português e campo para digitar na mesma tela.
 - 20/12/2026 (Fase 2, correções do teste): Guardar e Resgatar com "Sem conta" passam a aparecer no histórico do projeto; meta e valores dos projetos digitados em reais (100 = R$ 100,00); tela de conferência mostra a data que o app entendeu e permite devolver o texto para a descrição; mais espaço no fim das telas para a barra de baixo não cobrir nada; valores grandes não quebram em duas linhas no computador; franquia e cobertura do seguro aparecem inteiras; gasto do carro já pago não aparece mais em Próximos vencimentos nem no sino.
+- 20/12/2026 (Fase 3, pagamentos do mês): quadro "A pagar neste mês" no topo da Projeção, com despesas fixas, financiamento, seguro, aportes de projetos, faturas e gastos já lançados com data futura; botão Pagar com escolha da conta, pagamento parcial, Desfazer e proteção contra toque duplo; "A receber neste mês" com botão Recebi; despesa fixa com dia do vencimento, conta padrão, débito automático e botão Alterar; dia do vencimento da fatura no cartão de crédito; nova forma de pagamento Débito automático; sino com contas vencendo hoje ou atrasadas.
