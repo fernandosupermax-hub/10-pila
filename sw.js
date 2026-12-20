@@ -1,5 +1,5 @@
 /* Guarda o app para abrir rápido e funcionar sem internet; sempre tenta a versão nova primeiro. */
-var C="10pila-v12",F=["./","index.html","img/garagem-base.jpg","img/garagem-carro.webp","site.js","config.js","fb.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+var C="10pila-v13",F=["./","index.html","img/garagem-base.jpg","img/garagem-carro.webp","site.js","config.js","fb.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 /* Comprovante compartilhado pelo botão Compartilhar do Android: guarda e abre o app para conferir. */

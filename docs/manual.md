@@ -233,6 +233,7 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
   - No extrato do cartão, as compras entram como Crédito. No extrato da conta, os gastos entram como Débito ou Pix.
 - **Lançamentos:** botão "Apagar todos os lançamentos". Pede um segundo toque para confirmar. Categorias, metas, caixinhas e saldo em dinheiro não são apagados.
 - **Painel do dono (contas cadastradas):** só aparece para o dono do app. Em Ajustes, toque em "Ver contas cadastradas". A tela mostra o total de contas, quantas foram criadas hoje e nos últimos 7 dias, quantas pessoas usaram o app nos últimos 7 dias, um gráfico de contas novas por dia (últimos 14 dias) e a lista de quem tem conta, com o dia em que criou e o último uso. O botão Atualizar traz os números do momento.
+  - **Telefone:** cada conta mostra o telefone da pessoa. Tocando nele, abre a conversa no WhatsApp. Se aparecer "Sem telefone ainda", a pessoa ainda não abriu o app depois dessa mudança.
   - **Resetar senha:** embaixo de cada conta há "Resetar senha". Depois de confirmar, a pessoa recebe um e-mail com um link para criar uma senha nova (vale avisar para olhar o spam). Ninguém, nem o dono, vê a senha de outra pessoa.
   - Para virar o dono (uma vez só): abra https://dezpila.web.app/#dono, entre com a sua conta, vá em Ajustes e toque em "Tornar-me o dono do app". Depois disso ninguém mais consegue se tornar dono pelo app.
   - Uma conta só entra na lista depois que a pessoa abre o app nesta versão. A lista completa de cadastros também fica no console do Firebase, em Authentication.
@@ -316,3 +317,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 18/12/2026: Meu carro no computador com os quadros lado a lado (para onde foi o dinheiro e seguro, saúde do carro, próximos vencimentos) para rolar menos.
 - 19/12/2026: endereço novo e mais curto: https://dezpila.web.app (Firebase Hosting). Cada atualização é publicada sozinha nele e no endereço antigo; o login e os dados são os mesmos.
 - 19/12/2026: Painel do dono em Ajustes, com o número de contas cadastradas, contas novas, quem usou nos últimos 7 dias e a lista de contas, com botão para mandar o e-mail de troca de senha. Só o dono vê.
+- 20/12/2026: o cadastro de conta nova pede o telefone com DDD (WhatsApp). Quem já tinha conta responde o telefone uma vez, ao abrir o app. O Painel do dono mostra o telefone com link para o WhatsApp.

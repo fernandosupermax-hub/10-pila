@@ -12,7 +12,7 @@ service cloud.firestore {
     // Registro de cada conta (e-mail, criação, último uso): a própria pessoa grava, só o dono lê todos.
     match /contas/{uid} {
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['em', 'cr', 'ul']);
+        && request.resource.data.keys().hasOnly(['em', 'cr', 'ul', 'tel']);
       allow read: if request.auth != null && (request.auth.uid == uid || dono());
     }
     // Dono do app: o primeiro que se registrar fica sendo o dono, e não pode ser trocado pelo app.
