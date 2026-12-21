@@ -82,6 +82,14 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - A voz funciona melhor no Chrome ou no Edge. Em navegadores sem reconhecimento de voz, a tela avisa e oferece o campo para digitar.
 - Se algo der errado, a mensagem é em português e diz o que fazer, por exemplo: "Não consegui acessar o microfone. Você pode digitar aqui embaixo." (com a dica de liberar o microfone no cadeado ao lado do endereço). Também dá para usar o ditado do teclado do celular no campo de texto.
 
+**O que mais dá para lançar por voz (desde 21/12/2026):** o microfone (e o campo "Ou digite aqui") entende outros tipos além de despesa e receita. Sempre abre a tela certa preenchida, para você conferir antes de salvar.
+- **Despesa ou receita fixa (Projeção):** fale "todo mês", "mensal", "por mês", "despesa fixa", "receita fixa" ou "todo dia 5". Ex.: "aluguel 1500 todo mês dia 10", "salário 5000 todo dia 5 no Itaú", "academia 120 por mês por 12 meses". Abre a Projeção com o quadro preenchido; toque em Incluir na projeção.
+- **Novo pedido de orçamento:** "orçamento pintura da sala: 2 latas de tinta, 3 rolos e fita crepe" ou "orçamento reforma do banheiro com 10 sacos de cimento e 2 metros de cano". O nome vem antes dos dois pontos (ou do "com"); os itens são separados por vírgula ou "e", com a quantidade na frente. Unidades como kg, metros, litros, sacos e caixas são reconhecidas. Abre o Novo pedido com a lista "Itens que entendi"; toque em Criar pedido.
+- **Preços de um fornecedor:** "preços da Loja Central: tinta 389,90, rolo 24,90, frete 25, entrega em 2 dias". Vale para o pedido aberto na tela ou, se nenhum estiver aberto, para o pedido citado pelo nome ou o mais recente em andamento. Abre o orçamento do fornecedor preenchido, com o aviso "Confira antes de salvar".
+- **Carro:** "troquei o óleo 250 reais km 50450" e "revisão 800" abrem o serviço do carro (óleo, revisão; "calibrei os pneus" abre a calibragem). "pedágio 15", "lavagem 40", "estacionamento 20", "multa 195", "IPVA 1200 em 3x" e "oficina pastilha de freio 480" abrem o Gasto do carro do tipo certo. Com mais de um carro, diga o nome do carro na frase; sem nome, vale o carro aberto.
+- Continuam valendo: abastecimento ("abasteci 200 reais 35 litros km 50450"), projetos ("guardar 200 no projeto férias", "resgatar 100 do projeto carro") e transferência ("transferi 500 do Itaú para o Banrisul").
+- Os exemplos aparecem na própria tela "Lançar por voz".
+
 **Débito automático (desde 20/12/2026):** nova forma de pagamento "Débito automático", que sai do banco escolhido como o débito. Por texto, "débito automático" na frase já escolhe essa forma.
 
 ## 5. Parcelamento no cartão de crédito
@@ -385,3 +393,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 20/12/2026: botão 📷 no cartão do Meu carro para colocar ou trocar a foto do carro direto; a foto própria aparece mais nítida atrás do desenho.
 - 20/12/2026: corrigido o saldo do banco que não mudava quando a pessoa cadastrava o banco e lançava algo no mesmo dia. Contas antigas não foram alteradas; se algum banco estiver com saldo diferente do real, basta abrir a conta e salvar o saldo de hoje.
 - 20/12/2026: o carro que marca o percentual agora é o escolhido pela pessoa: a foto do próprio carro (preto e branco, pintando de vermelho da traseira para a frente) ou o desenho. No lápis dá para escolher entre foto e desenho e para que lado fica a frente do carro na foto.
+- 21/12/2026: o microfone passou a entender outros tipos de lançamento: despesa e receita fixa da Projeção, novo pedido de orçamento com itens, preços de fornecedor, serviços do carro (óleo, revisão, calibragem) e gastos do carro (pedágio, lavagem, estacionamento, multa, IPVA, oficina). Ao colar a resposta de um fornecedor, o app agora acha o item também no singular ("rolo" para "Rolos").
