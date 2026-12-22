@@ -273,8 +273,12 @@ Serve para pedir preço a vários fornecedores e ver quem sai mais barato. No co
 No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botão **Atualizar** (duas setas em círculo). Ele recarrega o app e traz a versão mais nova do site.
 - **Seu nome:** aparece na saudação da tela inicial.
 - **Carteira em dinheiro:** saldo inicial em dinheiro.
-- **Categorias de despesa e metas:** criar, excluir e definir meta.
-- **Categorias de receita:** criar e excluir.
+- **Categorias de despesa e metas:** criar, definir meta e alterar. Cada categoria mostra o total do mês.
+- **Categorias de receita:** criar e alterar. Cada categoria mostra o total do mês e em quais contas o dinheiro entrou.
+  - **Botão Alterar:** abre a categoria, com o total por conta ("Onde entrou" nas receitas, "De onde saiu" nas despesas) e a lista de lançamentos do mês. Toque em um lançamento para mudar a categoria ou a conta. As setas trocam o mês.
+  - **Trocar o nome:** o nome novo vale também para os lançamentos antigos, as metas e a Projeção. Algumas categorias que o app usa sozinho (Salário, Vale refeição, Vale alimentação, Bônus, Benefício, Combustível, Manutenção do carro e Despesas do carro) não mudam de nome.
+  - **Excluir:** fica dentro de Alterar e pede um segundo toque. Os lançamentos continuam no app.
+  - **Atalho:** na tela inicial, o botão Alterar nos quadros Receitas e Despesas leva direto para essas listas.
 - **Contas bancárias:** cadastre cada banco (por exemplo Itaú e Banrisul) em "+ Nova conta", com o nome, o saldo no começo do dia e o dia. O app soma a esse saldo as receitas e os gastos no débito ou Pix lançados nessa conta a partir desse dia. O saldo de cada conta aparece em Carteiras.
   - Em "Alterar" dá para mudar nome e saldo, excluir a conta (os lançamentos continuam, só ficam sem conta) e colocar nessa conta os lançamentos que ainda estão sem conta.
   - Toda receita pergunta "Entra em qual conta ou cartão?", e toda despesa no débito, Pix ou cartão benefício pergunta "Sai de qual conta?" (ou qual cartão benefício). O app lembra a última usada. Na mesma lista dá para escolher "+ Cadastrar nova conta" (informando nome e saldo antes do lançamento) ou "Sem conta". Despesas no crédito saem da fatura do cartão e em dinheiro saem da carteira, por isso não perguntam a conta.
@@ -398,3 +402,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 21/12/2026: o microfone passou a entender outros tipos de lançamento: despesa e receita fixa da Projeção, novo pedido de orçamento com itens, preços de fornecedor, serviços do carro (óleo, revisão, calibragem) e gastos do carro (pedágio, lavagem, estacionamento, multa, IPVA, oficina). Ao colar a resposta de um fornecedor, o app agora acha o item também no singular ("rolo" para "Rolos").
 - 21/12/2026: por voz, "lançar 15 no projeto férias" ou só "15 nas férias" agora vai para o projeto (antes virava despesa). Valores falados por extenso ("quinze") também valem nos projetos.
 - 22/12/2026: Despesas do mês passou a somar só as compras já feitas. Contas pagas pela Projeção e lançamentos com data futura ficaram separados, na tela inicial, em Lançamentos, no resumo do mês e nos Gráficos. O saldo dos bancos também deixou de descontar lançamentos com data futura.
+- 22/12/2026: botão Alterar nas categorias de receita e de despesa: mostra em qual conta entrou ou de onde saiu cada valor, permite mudar a categoria ou a conta de cada lançamento e trocar o nome da categoria. Excluir categoria passou para dentro de Alterar, com confirmação. Atalho nos quadros Receitas e Despesas da tela inicial.
