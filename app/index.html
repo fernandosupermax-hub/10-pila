@@ -253,15 +253,26 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 var KW={"Bônus":"premio gratificacao plr participacao nos lucros","Alimentação fora de casa":"restaurante lanche almoco jantar padaria pizza cafe ifood","Alimentação em casa":"mercado supermercado feira acougue","Transporte":"gasolina combustivel uber onibus estacionamento pedagio posto","Saúde":"farmacia remedio medico consulta dentista","Lazer":"cinema bar viagem show","Assinaturas":"netflix spotify assinatura","Compras":"roupa loja","Educação":"curso escola faculdade livro","Moradia":"aluguel luz agua internet condominio"};
 var NUMW={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezasseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,cincoenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,duzentas:200,trezentos:300,trezentas:300,quatrocentos:400,quatrocentas:400,quinhentos:500,quinhentas:500,seiscentos:600,seiscentas:600,setecentos:700,setecentas:700,oitocentos:800,oitocentas:800,novecentos:900,novecentas:900,mil:1000};
 var MESES=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-function numWords(t){var tk=t.split(/\s+/),out=[],i=0;function w(x){return norm(x||"").replace(/[^a-z]/g,"")}
-function isN(j,inSeq){var x=w(tk[j]);if(!(x in NUMW))return false;if((x==="um"||x==="uma")&&!inSeq)return/^(real|reais|mil|centavos?|litros?|km|quilometros?)$/.test(w(tk[j+1]));return true}
-while(i<tk.length){if(!isN(i,false)){out.push(tk[i]);i++;continue}var tot=0,cur=0;
-while(i<tk.length){if(isN(i,true)){var x=w(tk[i]);if(x==="mil"){tot+=(cur||1)*1000;cur=0}else cur+=NUMW[x];i++}else if(w(tk[i])==="e"&&isN(i+1,true)&&i>0)i++;else break}
-out.push(String(tot+cur))}return out.join(" ")}
+function numWords(t){t=t.replace(/(^|\s)(\d{1,3}),(\d)\s+mil(?=\s|[,.;:]|$)/gi,function(m,a,b,c){return a+(+b*1000+ +c*100)});var tk=t.split(/\s+/),out=[],i=0;function w(x){return norm(x||"").replace(/[^a-z]/g,"")}
+function dg(j){return/^\d{1,3}$/.test(tk[j]||"")}
+function isN(j,inSeq){if(dg(j)&&w(tk[j+1])==="mil")return true;var x=w(tk[j]);if(/\d/.test(tk[j]||"")||!NUMW.hasOwnProperty(x))return false;if((x==="um"||x==="uma")&&!inSeq)return/^(real|reais|mil|centavos?|litros?|km|quilometros?)$/.test(w(tk[j+1]));return true}
+/* só soma quando a combinação existe: "trinta e cinco" sim; "trinta e cinco e noventa" são dois números (35 e 90) */
+function fits(c,x){return!c||(c%100===0&&x<100)||(c%100>=20&&c%10===0&&x<10)}
+while(i<tk.length){if(!isN(i,false)){out.push(tk[i]);i++;continue}var tot=0,cur=0,any=false,end="";
+while(i<tk.length&&!end){var j=i;if(any&&w(tk[j])==="e")j++;var x=w(tk[j]),dm=dg(j)&&(w(tk[j+1])==="mil"||(tot&&!cur&&j>i));if(!dm&&!isN(j,any))break;
+if(x==="mil"){if(tot||j>i)break;tot=(cur||1)*1000;cur=0}else{var nv=dm?+tk[j]:NUMW[x];if(!fits(cur,nv)||(dm&&tot&&w(tk[j+1])==="mil"))break;cur+=nv}
+any=true;end=(tk[j].match(/[,;:.]+$/)||[""])[0];i=j+1}
+if(!any){out.push(tk[i]);i++;continue}out.push(String(tot+cur)+end)}return out.join(" ")}
+var NOCENT="(?!\\d|[.,/:]\\d|\\s*(?:x|vezes|litros?|l|km|kg|quil\\w*|dias?|m[eê]s|meses|anos?|horas?|metros?|m2|sacos?|caixas?|latas?|rolos?|pacotes?|unidades?|pe[cç]as?|por cento|%|de\\s+(?:janeiro|fevereiro|mar|abril|maio|jun|jul|agosto|setembro|outubro|novembro|dezembro))(?![a-z\\u00c0-\\u00fa]))";
+var CENT1=new RegExp("(^|[^\\d.,/:])(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4})\\s+(?:(?:reais|real)\\s+(?:e|com)|e|com)\\s+(?:r\\$\\s*)?(\\d{2})(?:,00(?!\\d))?"+NOCENT,"gi");
+/* "10 com R$ 50" (jeito que o Android escreve "dez com cinquenta"), "35 e 90", "35 reais e 90", "35 com 90" e "35:90" são 35,90 */
+function cents(s){s=s.replace(/(\d+)\s+(?:(?:reais|real)\s+)?(?:e|com)\s+r\$\s*0,(\d{2})(?!\d)/gi,"$1,$2");s=s.replace(/(^|\s)(R\$\s*)?(\d{1,3}):(\d{2})(?![\d:])/gi,function(m,a,b,c,d,o,z){return/\b(as|às|das)\s*$/i.test(z.slice(0,o+a.length))?m:a+(b||"")+c+","+d});
+s=s.replace(/(^|\s)(\d{1,4})\s+(?:(?:reais|real)\s+)?e\s+mei[oa](?=\s|[,.;]|$)/gi,"$1$2,50");
+return s.replace(CENT1,function(m,a,b,c,o,z){return/\b(dia|entre)\s*$/i.test(z.slice(0,o+a.length))?m:a+b+","+c})}
 function prep(t){var s=numWords(String(t||"").normalize("NFC"));
-s=s.replace(/(\d+)\s*(reais|real)\s*(e\s*)?(\d{1,2})\s*centavos?/gi,function(m,a,b,c,d){return a+","+(d.length===1?"0"+d:d)+" reais"});
+s=s.replace(/(\d+)(?:\s*(reais|real)\s*((?:e|com)\s*)?|\s+(?:e|com)\s+)(?:r\$\s*)?(\d{1,2})\s*centavos?/gi,function(m,a,b,c,d){return a+","+(d.length===1?"0"+d:d)+" reais"});
 s=s.replace(/\b(\d{1,2})\s*[º°]/g,"$1").replace(/\b(\d{1,2})o\s+de\s+/gi,"$1 de ");s=s.replace(/(\d+)\s*v[ií]rgula\s*(\d{1,2})\b/gi,"$1,$2");
-s=s.replace(/\b(\d+)\s*centavos?\b/gi,function(m,a){return"0,"+(a.length===1?"0"+a:a)+" reais"});return s}
+s=s.replace(/\b(\d+)\s*centavos?\b/gi,function(m,a){return"0,"+(a.length===1?"0"+a:a)+" reais"});return cents(s)}
 function cutRange(s,a,b){return s.slice(0,a)+" ".repeat(b-a)+s.slice(b)}
 function takeDate(s){var n=norm(s),now=new Date(),d="",m,mt="",
 ym=function(day,mon,yr){var y=yr?(+yr<100?2000+ +yr:+yr):now.getFullYear(),mo=mon===undefined?now.getMonth():mon,dt=new Date(y,mo,day);if(!yr&&dt>now){if(mon===undefined)dt=new Date(y,mo-1,day);else dt=new Date(y-1,mo,day)}return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())};
@@ -276,17 +287,17 @@ function kwHit(txt,z){if(!z)return false;var e=z.replace(/[.*+?^${}()|[\]\\]/g,"
 function catGuess(k,n){var c="";S.cats[k].forEach(function(x){if(c)return;var w=(KW[ctOrig(k,x)]||"").split(" ");if(x.length>3)w.push(norm(x));if(w.some(function(z){return kwHit(n,z)}))c=x});if(!c)c=ctNow(k,"Outros");return c}
 function parse(t0){var t=prep(t0),dt=takeDate(t);t=dt.s;
 var n=norm(t),k=/(receita|recebi|entrada|salario|ganhei|recebimento)/.test(n)?"in":"out",p="debito",i=1;
-var mi=n.match(/(\d+)\s*(x|vezes)\b/);if(mi){i=parseInt(mi[1]);t=cutRange(t,mi.index,mi.index+mi[0].length);n=norm(t)}
-if(/debito automatico|debito em conta|debitado automaticamente/.test(n))p="auto";else if(/credito/.test(n)||i>1)p="credito";else if(/dinheiro|especie/.test(n))p="dinheiro";else if(/pix/.test(n))p="pix";else if(/vale|vr |va |beneficio|ticket|flash|alelo|sodexo|pluxee|caju|swile|vr$|va$/.test(n))p="vr";
+var mi=n.match(/(\d+)\s*(x|vezes)\b/);var per=0;if(mi){i=parseInt(mi[1]);var pm=n.slice(mi.index+mi[0].length).match(/^\s*de\s+(?:r\$\s*)?(\d+(?:[.,]\d+)*)/);if(pm)per=num(pm[1])*i;t=cutRange(t,mi.index,mi.index+mi[0].length);n=norm(t)}
+if(/debito automatico|debito em conta|debitado automaticamente/.test(n))p="auto";else if(/credito/.test(n)||i>1)p="credito";else if(/dinheiro|especie/.test(n))p="dinheiro";else if(/pix/.test(n))p="pix";else if(/\b(vale|vales|vr|va|beneficio|ticket|flash|alelo|sodexo|pluxee|caju|swile)\b/.test(n))p="vr";
 var pa="";acctMatch(t).forEach(function(id){if(pa)return;var A=acctById(id);if(A.t==="ben"){if(k==="out"&&p!=="credito")p="vr";pa=id}else if(A.t==="cc"){if(k==="out"){p="credito";pa=id}}else if(k==="in"||p==="debito"||p==="pix"||p==="auto")pa=id});
 var m=n.match(/r\$\s*(\d+(?:[.,]\d+)*)/)||n.match(/(\d+(?:[.,]\d+)*)\s*(reais|real|pila|pilas|conto|contos)\b/)||n.match(/(?:valor|valor de|de)\s+(\d+(?:[.,]\d+)*)/)||n.match(/(\d+(?:[.,]\d+)*)/),v="";
-if(m){var s=m[1];if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/\.\d{3}$/.test(s))s=s.replace(/\./g,"");v=parseFloat(s);var vi=n.indexOf(m[0]);t=cutRange(t,vi,vi+m[0].length);n=norm(t)}
+if(m){var s=m[1];if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/\.\d{3}$/.test(s))s=s.replace(/\./g,"");v=parseFloat(s);var vi=n.indexOf(m[0]);t=cutRange(t,vi,vi+m[0].length);n=norm(t);if(per>0){v=per;var pi=n.match(/\bde\s+(?:r\$\s*)?\d+(?:[.,]\d+)*(\s*reais)?/);if(pi){t=cutRange(t,pi.index,pi.index+pi[0].length);n=norm(t)}}}
 var c=catGuess(k,n);if(k==="in"&&p==="vr"&&!isBen({k:k,c:c})&&!/salario|bonus/.test(n)){if(S.cats.in.indexOf("Benefício")<0)S.cats.in.push("Benefício");c="Benefício"}
 var d=t.replace(/\b(a t[ií]tulo de|referente ao?|no valor de|na data de|com data de|data de|no dia|lan[çc]amento avulso|avulso|(preciso|quero|vou|pode|favor)\s+(fazer|lan[çc]ar|anotar|registrar)|fazer|registrar)\b/gi," ").replace(/^\s*(um|uma|novo|nova)?\s*lan[çc]amento\s+(de\s+)?/i," ").replace(/\b(anotar|lançar|lancar|nova|novo|uma|um|despesa|receita|gastei|gasto|paguei|pago|comprei|recebi|reais|real|pila|pilas|contos?|r\$|crédito|credito|débito|debito|no cartão|no cartao|cartão de|cartao de|valor|data|descrição|descricao|motivo|categoria|forma de pagamento|pagamento|com pix|no pix|via pix|pix|em dinheiro|dinheiro|parcelad[oa]|em|vezes)\b/gi," ").replace(/[,.;:]+/g," ").replace(/\s+/g," ").trim();
 for(var q=0;q<3;q++)d=d.replace(/^(de|do|da|com|no|na|em|para|pra|por|e|o|a)\s+/i,"").replace(/\s+(de|do|da|com|no|na|em|para|pra|por|e|o|a)$/i,"").trim();
 d=d.charAt(0).toUpperCase()+d.slice(1);
 if(/transferi|transferencia|transferir/.test(n)){var am=acctMatch(t),fa=am[0]||defAcct(),ta=am[1]||otherAcct(fa);if(am.length===1&&/para\s+(o\s+|a\s+)?$/.test(n.slice(0,n.indexOf(norm(acctName(am[0]))))))ta=am[0],fa=otherAcct(am[0]);return{k:"tr",v:v,n:"",c:"",p:"",i:1,d:dt.d||today(),a:fa,to:ta,heard:t0}}
-if(pa){var an=acctById(pa).n;d=d.replace(new RegExp("\\s*(no|na|do|da|pelo|pela|com o|com a)?\\s*"+an.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*","i")," ").replace(/\s+/g," ").trim();d=d.charAt(0).toUpperCase()+d.slice(1)}
+if(pa){var an=acctById(pa).n,aw=norm(t).indexOf(norm(an))<0?acctWord(pa,norm(t)):"";if(aw){var ai=norm(d).search(new RegExp("\\b"+rxE(aw)+"\\b"));if(ai>-1)an=d.substr(ai,aw.length)}d=d.replace(new RegExp("\\s*(no|na|do|da|pelo|pela|com o|com a)?\\s*"+an.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*","i")," ").replace(/\s+/g," ").trim();d=d.charAt(0).toUpperCase()+d.slice(1)}
 return{k:k,v:v===""?"":(Math.round(v*100)%100?v.toFixed(2):String(v)).replace(".",","),n:d,c:c,p:p,i:i,d:dt.d||today(),a:pa,heard:t0,dtx:dt.d&&!/^(data\s*(de\s*)?)?(hoje)$/i.test(norm(dt.mt))?dt.mt:""}}
 function byNew(x,y){return x.d<y.d?1:x.d>y.d?-1:(y.id||0)-(x.id||0)}
 function opts(a,sel,empty){return(empty?'<option value="">'+empty+"</option>":"")+a.map(function(x){return'<option value="'+esc(x)+'"'+(x===sel?" selected":"")+">"+esc(x)+"</option>"}).join("")}
@@ -315,7 +326,7 @@ if(!F&&CTS){$("#sb").innerHTML=ctSheet();o.style.display="flex";return}
 if(!F&&ONB){$("#sb").innerHTML=onbSheet();o.style.display="flex";return}
 if(!F){o.style.display="none";return}
 var cr=F.k==="out"&&F.p==="credito"&&!F.id;if(usesAcct(F)&&F.a!=="new"&&F.a!=="none"){var okA=acctById(F.a),nt0=needType(F);if(!okA||(nt0&&(okA.t||"bank")!==nt0))F.a=defAcct(nt0)}
-$("#sb").innerHTML='<div class="r"><h2>'+(F.id?"Editar lançamento":"Novo lançamento")+'</h2><button class="x" data-a="close" aria-label="Fechar">✕</button></div>'+(F.heard?'<div class="m" style="margin:4px 0 8px">'+(F.src===2?"Lido do comprovante":F.src?"Da notificação do banco":"Você disse")+': “'+esc(F.heard)+'”. Confira os campos.</div>':"")+
+$("#sb").innerHTML='<div class="r"><h2>'+(F.id?"Editar lançamento":"Novo lançamento")+'</h2><button class="x" data-a="close" aria-label="Fechar">✕</button></div>'+(F.heard?'<div class="m" style="margin:4px 0 8px">'+(F.src===2?"Lido do comprovante":F.src?"Da notificação do banco":"Você disse")+': “'+esc(F.heard)+'”. Confira os campos.</div>'+(F.src?"":vAgainBtn()):"")+
 '<div class="row2"><button class="'+(F.k==="out"?"p":"")+'" data-a="kind" data-k="out" style="flex:1">Despesa</button><button class="'+(F.k==="in"?"p":"")+'" data-a="kind" data-k="in" style="flex:1">Receita</button><button class="'+(F.k==="tr"?"p":"")+'" data-a="kind" data-k="tr" style="flex:1">Transferência</button></div>'+(F.k==="tr"?trFields():
 '<label for="fv">'+(cr?"Valor total":"Valor")+' (R$)</label><input id="fv" data-f="v" inputmode="decimal" value="'+esc(F.v)+'" placeholder="35,00">'+
 '<label for="fn">Descrição</label><input id="fn" data-f="n" value="'+esc(F.n)+'">'+(F.heard?dateFld():"")+
@@ -792,7 +803,7 @@ h+='<div class="c"><h2>Seguro</h2><div class="g2f">'+SEGF.map(function(f){return
 h+='<div class="c"><h2>Contatos</h2><div class="g2f">'+CIF.map(function(f){return"<div>"+ciField(I,f)+"</div>"}).join("")+'</div><div class="m" style="margin-top:6px">Salva sozinho enquanto você digita.</div></div>';return h}
 function uplTxt(){var v=num(FU.v),l=num(FU.l);return v>0&&l>0?"Preço por litro: <b>"+R(v/l)+"</b>":"O preço por litro aparece quando você informar valor e litros."}
 function fuelSheet(){var c=carD(FU.car),last=fuelSorted(c),lk=last.length?last[last.length-1].km:0,cs=cars();
-return'<div class="r"><h2>Abastecimento</h2><button class="x" data-a="close" aria-label="Fechar" style="min-height:44px;min-width:44px">✕</button></div>'+(FU.heard?'<div class="m" style="margin:4px 0 8px">Você disse: “'+esc(FU.heard)+'”. Confira os campos.</div>':"")+
+return'<div class="r"><h2>Abastecimento</h2><button class="x" data-a="close" aria-label="Fechar" style="min-height:44px;min-width:44px">✕</button></div>'+(FU.heard?'<div class="m" style="margin:4px 0 8px">Você disse: “'+esc(FU.heard)+'”. Confira os campos.</div>'+vAgainBtn():"")+
 (cs.length>1?'<label for="uc">Carro</label><select id="uc" data-u="car" data-ur="1">'+cs.map(function(x){return'<option value="'+x.id+'"'+(x.id==FU.car?" selected":"")+">"+esc(x.n)+(x.emp?" (empresa)":"")+"</option>"}).join("")+"</select>":"")+
 '<label>Combustível</label><div class="chips">'+Object.keys(FTY).map(function(k){return'<button data-a="fuFt" data-v="'+k+'" class="'+(FU.ft===k?"on":"")+'">'+FTY[k]+"</button>"}).join("")+"</div>"+
 '<div class="row2" style="margin:0"><div style="flex:1"><label for="uv">Valor (R$)</label><input id="uv" data-u="v" inputmode="decimal" value="'+esc(FU.v)+'" placeholder="250,00"></div><div style="flex:1"><label for="ul">Litros</label><input id="ul" data-u="l" inputmode="decimal" value="'+esc(FU.l)+'" placeholder="42,5"></div></div><div class="m" id="upl" style="margin-top:6px">'+uplTxt()+"</div>"+
@@ -841,7 +852,11 @@ function usesAcct(f){return(f.k==="in"&&f.c!=="Bônus"&&(f.p!=="dinheiro"||isBen
 function defAcct(t){var a=t?acctsOf(t):accts();if(!a.length)return"";var l=t==="ben"?S.lastB:S.lastA,x=acctById(l);return x&&a.indexOf(x)>-1?l:a[0].id}
 function otherAcct(id){var a=accts().filter(function(x){return x.id!=id});return a.length?a[0].id:""}
 function acctOpts(sel,t){return(t?acctsOf(t):accts()).map(function(a){return'<option value="'+a.id+'"'+(a.id==sel?" selected":"")+">"+esc(a.t==="ben"?accLbl(a.n):a.n)+"</option>"}).join("")}
-function acctMatch(txt){var n=norm(txt),hits=[];accts().forEach(function(a){var w=norm(a.n),i=n.indexOf(w);if(w&&i>-1)hits.push([i,a.id])});return hits.sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]})}
+function rxE(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+var ACGEN=/^(saldo|conta|contas|cartao|cartoes|banco|vale|corrente|poupanca|salario|credito|debito|alimentacao|refeicao|beneficio|beneficios|principal|pessoal|pago|mercado|carteira|digital|casa|empresa)$/;
+/* palavra do nome que só existe nessa conta ("flash" em "Saldo Flash") e que foi dita na frase */
+function acctWord(id,n){var r="";accts().forEach(function(a){if(a.id!==id)return;norm(a.n).split(/[^a-z0-9]+/).forEach(function(w){if(r||w.length<4||ACGEN.test(w)||Object.keys(KW).some(function(k){return(" "+KW[k]+" ").indexOf(" "+w+" ")>-1}))return;if(!new RegExp("\\b"+w+"\\b").test(n))return;if(accts().some(function(b){return b.id!==id&&norm(b.n).split(/[^a-z0-9]+/).indexOf(w)>-1}))return;r=w})});return r}
+function acctMatch(txt){var n=norm(txt),hits=[];accts().forEach(function(a){var w=norm(a.n).trim(),m=w&&n.match(new RegExp("(^|[^a-z0-9])"+rxE(w)+"(?![a-z0-9])"));if(m){hits.push([m.index+m[1].length,a.id]);return}w=acctWord(a.id,n);if(w)hits.push([n.search(new RegExp("\\b"+w+"\\b")),a.id])});return hits.sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]})}
 function bankCard(){var L=acctsOf("bank"),tot=L.reduce(function(x,a){return x+acctBal(a)},0),un=S.tx.filter(function(t){return!t.a&&fitsType(t,"bank")}).length,CC=acctsOf("cc");
 if(!L.length)return'<div class="c"><h2>Saldo nos bancos</h2>'+emp("🏦","Nenhum banco ainda.",'<button class="p" data-a="goAcc" data-n="1">+ Cadastrar banco</button>')+"</div>"+benCard()+ccCard();
 return'<div class="c"><div class="r"><h2 style="margin:0">Saldo nos bancos</h2><b style="font-size:20px">'+R(tot)+"</b></div>"+L.map(function(a){return'<div class="r li"><span>'+esc(a.n)+"</span><b>"+R(acctBal(a))+"</b></div>"}).join("")+(un?'<div class="m" style="margin-top:6px">'+un+' lançamentos ainda sem banco. Em "Bancos e cartões" você pode colocá-los em um banco.</div>':"")+'<div class="row2"><button data-a="goAcc" style="flex:1">Bancos e cartões</button>'+(accts().length>1?'<button data-a="trNew" style="flex:1">Transferir</button>':"")+"</div></div>"+benCard()+ccCard()}
@@ -1415,7 +1430,27 @@ var mk2=n.match(/\b(orcamentos?|cotacao|cotacoes|pedido de precos?)\b\s*(?:(?:de
 var nm=vCap(s2.slice(0,ci)),its=s2.slice(ci).replace(/^\s*(:|com\s+os?\s+itens?|com|itens?|sendo|preciso de|precisa de)\s*/i,"").split(/\s*(?:,|;|\s+e\s+|\s+mais\s+)\s*/).map(oItemV).filter(Boolean);
 if(!nm)nm=its.length?"Pedido: "+its.map(function(i){return i.n}).slice(0,2).join(", "):"Pedido por voz";
 V="orc";ORC=null;armed=null;render();OS={m:"ped",oid:null,n:nm,obs:"",vit:its};sheet();return true}
-function handleSpeech(t){t=t.trim();if(!t){toast("Não ouvi nada. Tente de novo ou digite.");return}if(orcVoice(t))return;var bp=boxParse(t);if(bp){if(bp.none){toast("Crie um projeto primeiro.");V="boxes";render();return}BXM=bp;sheet();return}if(recVoice(t))return;if(carVoice(t))return;if(isFuel(norm(t))){FU=fuelParse(t);sheet();return}openForm(parse(t))}
+/* Voz: conserta palavras trocadas pelo reconhecimento, usando os nomes que a pessoa cadastrou */
+function vNames(){var o=[];accts().forEach(function(a){o.push(a.n)});(S.boxes||[]).forEach(function(b){if(!b.arch)o.push(b.n)});cars().forEach(function(c){o.push(c.n)});orcs().forEach(function(x){if(!x.ex){o.push(x.n);(x.fs||[]).forEach(function(f){o.push(f.n)})}});return o.filter(function(x){return x&&norm(x).replace(/[^a-z0-9]/g,"").length>=4})}
+function vDist(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+var VSTOP=/^(o|a|os|as|e|no|na|nos|nas|do|da|dos|das|de|em|um|uma|para|pra|pro|com|por|pelo|pela|ao)$/,VCMD=/^(despesas?|receitas?|gastei|gasto|paguei|comprei|compras?|recebi|salario|cartao|credito|debito|dinheiro|pix|reais|conta|banco|projetos?|guardar|guarda|resgatar|transferi|abasteci|litros?|orcamentos?|precos?|frete|vezes|todo|hoje|ontem|caro|cara|carta|carga|caixas)$/;
+function vKnown(w){return VCMD.test(w)||MESES.indexOf(w)>-1||NUMW.hasOwnProperty(w)||Object.keys(KW).some(function(k){return(" "+KW[k]+" ").indexOf(" "+w+" ")>-1})}
+function vFix(t){t=String(t||"").replace(/(^|\s)(é|eh|ahn?|hum+|hã|né|ahm)(?=[\s,.]|$)/gi,"$1").replace(/(^|\s)([a-zà-ú]+)(\s+\2)+(?=\s|$)/gi,"$1$2").replace(/\s+/g," ").trim();
+t=t.replace(/^(dispensa|dispesa|despeza|depesa|de pesa)(?=\s)/i,"despesa").replace(/^(gastar|gastem|gaste) (?=(r\$\s*)?\d)/i,"gastei ").replace(/(^|\s)(pics|picks|piquis|piques|pique|pixe)(?=\s|$)/gi,"$1pix").replace(/(^|\s)(ai|aí|hi|i) food(?=\s|$)/gi,"$1ifood");
+var N=vNames();if(N.some(function(x){return/\bitau\b/.test(norm(x))}))t=t.replace(/(^|\s)(e tau|etau|ita u|i tau|itaú?m)(?=\s|$)/gi,"$1Itaú");
+var tk=t.split(" "),nk=tk.map(function(x){return norm(x).replace(/[^a-z0-9]/g,"")}),lock=nk.map(function(){return false}),V=N.map(function(x){return{n:x,j:norm(x).replace(/[^a-z0-9]/g,""),w:norm(x).split(/\s+/).length}});
+V.forEach(function(v){for(var i=0;i<nk.length;i++)if(nk.slice(i,i+v.w).join("")===v.j)for(var k=0;k<v.w;k++)lock[i+k]=true});
+for(var g=0;g<4;g++){var best=null;V.forEach(function(v){for(var i=0;i<nk.length;i++)for(var l=1;l<=v.w+1&&i+l<=nk.length;l++){var W=nk.slice(i,i+l),j=W.join("");if(lock.slice(i,i+l).some(Boolean)||/\d/.test(j)||Math.abs(j.length-v.j.length)>2||W.every(vKnown))continue;
+if(j===v.j+"s"||j+"s"===v.j)continue;var L=v.j.length,mx=L>=8?2:L>=5?1:0;if(VSTOP.test(W[0])||VSTOP.test(W[l-1]))mx=L>=6?Math.min(mx,1):0;if(L<7&&j[0]!==v.j[0])continue;var d=vDist(j,v.j);if(d<=mx&&(!best||d<best.d||(d===best.d&&l<best.l)))best={d:d,l:l,i:i,n:v.n}}});
+if(!best)break;var tail=(tk[best.i+best.l-1].match(/[,.;:]+$/)||[""])[0];tk.splice(best.i,best.l,best.n+tail);nk.splice(best.i,best.l,"");lock.splice(best.i,best.l,true)}
+return tk.join(" ")}
+/* Entre as opções que o navegador ouviu, fica com a que mais parece um lançamento; nunca troca o número da primeira opção */
+function vScore(t){var n=norm(t),s=/\d/.test(prep(t))?3:0;if(n.split(/\s+/).some(function(w){return/^(despesa|receita|gastei|paguei|comprei|recebi|guardar|guarda|resgatar|transferi|abasteci|orcamento|precos|troquei|salario)$/.test(w)}))s+=1;vNames().forEach(function(x){if(new RegExp("\\b"+rxE(norm(x))+"\\b").test(n))s+=2});if(Object.keys(KW).some(function(k){return KW[k].split(" ").some(function(w){return kwHit(n,w)})}))s+=1;return s}
+function vNums(t){return(prep(t).match(/\d+(?:[.,]\d+)*/g)||[]).join(" ")}
+function vPick(segs){var pk=segs.map(function(a){return a[0]}),n0=vNums(pk.join(" ")),bs=vScore(vJoin(pk));segs.forEach(function(a,i){a.slice(1).forEach(function(x,q){var c=pk.slice();c[i]=x;if(n0&&vNums(c.join(" "))!==n0)return;var s=vScore(vJoin(c))-(q+1)*.3;if(s>bs+.5){bs=s;pk=c}})});return vJoin(pk)}
+function vAgainBtn(){return'<button data-a="vRe" style="width:100%;margin:0 0 8px">🎤 Não foi isso? Corrigir a frase ou falar de novo</button>'}
+act.vRe=function(){var t=F&&F.heard||FU&&FU.heard||"";F=null;FU=null;micGo();VOICE.q=t;sheet()};
+function handleSpeech(t){t=vFix(t.trim());if(!t){toast("Não ouvi nada. Tente de novo ou digite.");return}if(orcVoice(t))return;var bp=boxParse(t);if(bp){if(bp.none){toast("Crie um projeto primeiro.");V="boxes";render();return}BXM=bp;sheet();return}if(recVoice(t))return;if(carVoice(t))return;if(isFuel(norm(t))){FU=fuelParse(t);sheet();return}openForm(parse(t))}
 var SRI=null;
 function vIsErr(t){return/^(não|microfone não|o pedido|a voz|este navegador|parei)/i.test(t||"")}
 function vEng(){if(DICT)return"dict";var SR=window.SpeechRecognition||window.webkitSpeechRecognition,fr=false;try{fr=window.self!==window.top}catch(e){fr=true}if(SR&&!fr)return"sr";return DST==="wait"?"wait":"none"}
@@ -1426,7 +1461,7 @@ return'<div class="shin"><div class="r"><h2 style="margin:0">Lançar por voz</h2
 (lab?'<span class="vtap" style="color:'+(on?"var(--ac)":"var(--tx)")+'">'+lab+"</span>":"")+(on?'<button class="p" data-a="vDone" style="width:100%;margin-top:10px">Pronto, terminei</button>':"")+
 '<div id="vs" role="status" style="text-align:center;font-size:14px;margin-top:8px;color:'+(er?"var(--rd)":"var(--mu)")+'">'+esc(st||(eng==="none"||on?"":"Na primeira vez, o navegador pede para usar o microfone. Toque em Permitir."))+"</div>"+
 '<div id="vt" style="font-size:19px;font-weight:600;min-height:30px;margin:10px 0;text-align:center">'+esc(VOICE.txt||"")+"</div>"+
-'<label for="vq" style="margin-top:0">Ou digite aqui</label><div class="vin" style="margin-top:0"><input id="vq" placeholder="Ex.: despesa 35 restaurante" autocomplete="off"><button class="p" data-a="vTxt">Lançar</button></div>'+
+'<label for="vq" style="margin-top:0">Ou digite aqui</label><div class="vin" style="margin-top:0"><input id="vq" value="'+esc(VOICE.q||"")+'" placeholder="Ex.: despesa 35 restaurante" autocomplete="off"><button class="p" data-a="vTxt">Lançar</button></div>'+
 '<h2 style="margin-top:14px">Exemplos para falar</h2><div class="vx"><div>🍽️ “despesa 35 restaurante”</div><div>💼 “receita 5000 salário”</div><div>🛍️ “TV 1200 em 12x crédito”</div><div>⛽ “abasteci 200 reais 35 litros km 50450”</div><div>🔁 “aluguel 1500 todo mês dia 10”</div><div>🧾 “orçamento pintura da sala: 2 latas de tinta, 3 rolos e fita crepe”</div><div>💬 “preços da Loja Central: tinta 389,90, rolo 24,90, frete 25”</div><div>🔧 “troquei o óleo 250 reais km 50450”</div><div>🛣️ “pedágio 15”</div><div>🐷 “guardar 200 no projeto férias”</div><div>🔄 “transferi 500 do Itaú para o Banrisul”</div></div><div class="row2"><button data-a="vCancel" style="flex:1">Cancelar</button></div></div>'}
 function vSet(st,txt){if(!VOICE)return;if(st!==undefined)VOICE.st=st;if(txt!==undefined)VOICE.txt=txt;var a=$("#vs"),b=$("#vt");if(a&&st!==undefined){a.textContent=st;a.style.color=vIsErr(st)?"var(--rd)":"var(--mu)"}if(b&&txt!==undefined)b.textContent=txt}
 var V_NOMIC="Não consegui acessar o microfone. Você pode digitar aqui embaixo.",V_NONE="Não ouvi nada. Toque no microfone e fale de novo, ou digite aqui embaixo.";
@@ -1435,12 +1470,25 @@ function vStart(){heard="";VOICE={on:true,txt:"",st:""};sheet();
 try{DICT.start().then(function(){},function(e){if(!VOICE)return;VOICE.on=false;VOICE.st=vErr(e);sheet()})}catch(e){VOICE.on=false;VOICE.st=vErr(e);sheet()}}
 var VSIL=null;
 function vJoin(L){var o=[];L.forEach(function(t){t=t.trim();if(!t)return;var p=o.length?o[o.length-1]:"";if(p&&norm(t).indexOf(norm(p))===0)o[o.length-1]=t;else if(!(p&&norm(p).indexOf(norm(t))===0))o.push(t)});return o.join(" ")}
-function srStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,got=false;try{var r=new SR();SRI=r;r.lang="pt-BR";r.interimResults=true;r.continuous=true;r.maxAlternatives=1;VOICE={on:true,txt:"",st:""};sheet();
-var fin=function(){if(got)return;clearTimeout(VSIL);var t=(VOICE&&VOICE.txt||"").trim();if(!t)return false;got=true;SRI=null;VOICE=null;try{r.onend=null;r.stop()}catch(x){}sheet();handleSpeech(t);return true};
-r.onresult=function(e){var F=[],it="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)F.push(e.results[i][0].transcript);else it+=e.results[i][0].transcript}var t=(vJoin(F)+" "+it).trim();vSet(undefined,t);clearTimeout(VSIL);VSIL=setTimeout(fin,2600)};
-r.onerror=function(ev){clearTimeout(VSIL);if(!VOICE)return;if(ev&&ev.error==="no-speech"&&(VOICE.txt||"").trim()){fin();return}VOICE.on=false;if(ev&&ev.error==="aborted"){VOICE.st="";sheet();return}VOICE.st=vErr(ev);sheet()};
-r.onend=function(){clearTimeout(VSIL);SRI=null;if(VOICE&&VOICE.on&&!got){if(fin())return;VOICE.on=false;VOICE.st=V_NONE;sheet()}};r.start()}catch(e){VOICE={on:false,txt:"",st:vErr(e)};sheet()}}
-function vStop(){clearTimeout(VSIL);try{DICT&&DICT.stop().catch(function(){})}catch(e){}try{if(SRI){var r=SRI;SRI=null;r.onend=null;r.onresult=null;r.onerror=null;r.abort()}}catch(e){}}
+/* O Android encerra a escuta em qualquer pausa: aqui ela recomeça sozinha e junta os pedaços, até haver silêncio de verdade.
+No fim, espera a versão final do navegador, que é mais certa do que a prévia mostrada enquanto se fala. */
+function srStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,AND=/android/i.test(navigator.userAgent),done=[],cur=[],r=null,ended=false,stopping=false,t0=Date.now(),last=t0,quick=0,me={};
+function all(){return done.concat(cur)}
+function text(){return vJoin(all().map(function(a){return a[0]}))}
+function off(){clearTimeout(VSIL);if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(x){}}if(SRI===me)SRI=null}
+function fin(){if(ended)return;ended=true;var a=all();off();if(!VOICE)return;if(!a.length){VOICE.on=false;VOICE.st=V_NONE;sheet();return}var t=vPick(a);VOICE=null;sheet();handleSpeech(t)}
+function fail(m){if(ended)return;ended=true;off();if(!VOICE)return;VOICE.on=false;VOICE.st=m;sheet()}
+function stop(){if(ended||stopping)return;stopping=true;clearTimeout(VSIL);if(all().length)vSet("Entendendo…");VSIL=setTimeout(fin,1500);try{r.stop()}catch(x){fin()}}
+function arm(){clearTimeout(VSIL);if(stopping)return;var tx=text(),lim=!tx?10000:/\d/.test(numWords(tx))?2600:4500;VSIL=setTimeout(stop,Math.max(0,last+lim-Date.now()))}
+function open(){var s0=Date.now(),x=r=new SR();x.lang="pt-BR";x.interimResults=true;x.continuous=!AND;x.maxAlternatives=5;
+x.onresult=function(e){if(ended)return;var F=[],it="";for(var i=0;i<e.results.length;i++){var R0=e.results[i],alt=[];for(var j=0;j<R0.length;j++){var q=(R0[j].transcript||"").trim();if(q&&alt.indexOf(q)<0)alt.push(q)}if(!alt.length)continue;if(R0.isFinal){var pv=F.length?F[F.length-1]:null;if(pv&&norm(alt[0]).indexOf(norm(pv[0]))===0)F[F.length-1]=alt;else if(!(pv&&norm(pv[0]).indexOf(norm(alt[0]))===0))F.push(alt)}else it+=" "+R0[0].transcript.trim()}
+if(it.trim())F.push([it.trim()]);cur=F;last=Date.now();vSet(undefined,text());arm()};
+x.onerror=function(ev){var c=ev&&ev.error||"";if(c==="no-speech"||(c==="aborted"&&all().length))return;if(all().length){fin();return}fail(c==="aborted"?"":vErr(ev))};
+x.onend=function(){if(ended)return;done=done.concat(cur);cur=[];if(stopping){fin();return}quick=Date.now()-s0<400?quick+1:0;if(quick>3){fin();return}setTimeout(function(){if(ended)return;if(stopping){fin();return}try{open()}catch(z){fin()}},60)};
+x.start()}
+me.stop=stop;me.abort=function(){ended=true;off()};VOICE={on:true,txt:"",st:""};sheet();SRI=me;arm();
+try{open()}catch(e){fail(vErr(e))}}
+function vStop(){clearTimeout(VSIL);try{DICT&&DICT.stop().catch(function(){})}catch(e){}try{if(SRI){var r=SRI;SRI=null;r.abort()}}catch(e){}}
 function vFinish(){if(!VOICE)return;var t=(VOICE.txt||heard).trim();VOICE=null;vStop();sheet();if(t)handleSpeech(t);else toast("Não ouvi nada. Tente de novo ou digite.")}
 function micGo(){var eng=vEng();VOICE={on:false,txt:"",st:eng==="none"?"Este navegador não reconhece voz. Use o Chrome ou o Edge, ou digite aqui embaixo.":eng==="wait"?"Preparando o microfone… toque nele de novo em alguns segundos.":""};sheet()}
 act.vTap=function(){var eng=vEng();if(eng==="dict")vStart();else if(eng==="sr")srStart();else micGo()};
