@@ -132,6 +132,22 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Fatura do mês: despesas no crédito do mês selecionado.
 
 ## 9. Projetos
+Desde 28/12/2026, a aba tem duas partes, escolhidas no topo:
+- **Guardar:** juntar dinheiro para uma meta. É tudo o que já existia.
+- **Realizar:** qualquer coisa que você vai fazer, montar ou reformar (uma oficina, o som do carro, um estúdio), com tudo o que gastou nela.
+
+### Realizar (desde 28/12/2026)
+- **Criar:** dê o nome, escolha um ícone e, se quiser, informe quanto pretende gastar e as etapas (separe por vírgula para criar várias, como "Fundação, Paredes, Telhado"). Etapa e valor planejado são opcionais.
+- **Lista:** mostra só o nome, o total gasto e, se houver valor planejado, quanto falta ou quanto passou. Toque no projeto para ver os detalhes.
+- **Lançar um gasto:** toque em "+ Lançar gasto" dentro do projeto, ou faça um lançamento normal e escolha o projeto em "É de algum projeto?" (o campo só aparece se houver projeto em Realizar). Escolha a etapa ("Geral" quando serve para tudo) e o tipo: material ou peça, serviço, ou outros.
+- **Não conta duas vezes:** o gasto continua sendo uma despesa normal, na categoria dele e na conta usada. O projeto só soma os gastos ligados a ele. Nos lançamentos, o nome do projeto aparece embaixo da despesa.
+- **Compra parcelada:** o projeto soma o valor inteiro e avisa quanto ainda vai vencer. No mês, entra só a parcela do mês.
+- **Detalhes:** total, divisão por tipo e total de cada etapa. Toque na etapa para ver os gastos dela; toque no gasto para alterar ou excluir.
+- **Alterar (lápis):** muda nome, ícone, valor planejado e etapas. Se tirar uma etapa, os gastos dela vão para Geral. "Excluir projeto" (toque duas vezes) não apaga os gastos dos lançamentos.
+- **Concluir projeto:** toque duas vezes. Ele vai para a lista "Concluídos", com quanto custou. Dá para reabrir.
+- **Por voz:** diga o nome do projeto e, se quiser, a etapa: "200 cimento no débito, oficina, fundação". Se não disser a etapa, o app pede antes de salvar. Com o projeto aberto na tela, não precisa dizer o nome dele. Palavras como "pedreiro" e "mão de obra" marcam serviço; "frete" marca outros.
+
+### Guardar
 Seus sonhos e metas, com o dinheiro andando.
 - **Topo:** total guardado em todos os projetos e o botão "+ Novo projeto".
 - **Primeiro uso:** toque em um exemplo (Reserva de emergência, Viagem, Troca do carro, Casa, Estudo) para já abrir o cadastro preenchido, ou em "Criar do meu jeito".
@@ -426,3 +442,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 27/12/2026: microfone entende melhor: centavos falados ("dez com cinquenta" = 10,50), "2 mil", parcelas "12x de 100", nomes de bancos e projetos trocados pelo celular, escuta que continua depois das pausas no Android e botão para corrigir a frase ou falar de novo.
 - 27/12/2026: quando a forma de pagamento não é falada, o app pergunta "Como tu pagou?" com botões de um toque (os mais usados primeiro) em vez de assumir Débito no Itaú. Só salva depois da escolha.
 - 27/12/2026: receita falada sem dizer a conta agora pergunta "Onde entrou esse dinheiro?" com botões, em vez de usar a conta padrão. Vale também para receita fixa da Projeção.
+- 28/12/2026: a aba Projetos foi dividida em Guardar (as metas de antes) e Realizar (novo): projetos com etapas livres e opcionais, valor planejado opcional, gastos ligados às despesas sem contar duas vezes, lançamento por voz e custo final ao concluir.

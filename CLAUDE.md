@@ -28,6 +28,7 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Botão Atualizar (`reload`) ao lado da engrenagem de Ajustes.
 
 - Cartões benefício (22/12/2026): `isBen(t)` = receita com categoria de vale/Benefício; `needType` obriga conta t:"ben". `benWrong()`/`benFix()` listam e corrigem os que estão em banco (`S.benOk` = ids que o usuário mandou deixar); `t.nc` = id do cartão em que o lançamento só aparece no extrato, sem mexer no saldo.
+- Projetos > Realizar (28/12/2026): `BXT` "g" (Guardar, `S.boxes`) ou "r" (Realizar, `S.rz` [{id,n,e,cl,pl,d,dn,et:[{id,n}]}]). O gasto é um tx comum com `rz` (projeto), `re` (etapa; ausente = Geral) e `rt` (m/s/o); nunca duplicar o valor. Voz: `rzVoice` roda antes de boxParse e carVoice. Genérico de propósito (nada específico de obra) e enxuto: o Fernando não quer a aba amontoada. Ainda não feito: diário com fotos. Ele não quer marcar despesas antigas.
 - Orçamentos (Fase 5, 20/12/2026): view `orc`, dados em `S.orc` [{id,n,d,obs,ex,it:[{id,n,q,u,obs}],fs:[{id,n,tel,p:{itemId:preço unit},fr,pz,obs,d}],win,tx (g do lançamento),bx}]. Vencedor = menor total (itens+frete) entre orçamentos completos, ou `win` escolhido. Lançamento via openForm com F.orc (o save grava o.tx). No celular entra pelo cartão orcCard da home.
 
 ## Etapas do projeto
