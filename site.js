@@ -49,7 +49,11 @@ b.onclick=sv;o.onkeydown=function(e){if(e.key==="Enter")sv()};setTimeout(functio
 function conta(u){var no=function(){};var cr="";try{cr=new Date(u.metadata.creationTime).toISOString()}catch(e){}
 var ref=F.doc(DB,"contas/"+u.uid),d={em:u.email||"",cr:cr,ul:new Date().toISOString()},tp=ls(K+"_tel");if(tp)d.tel=tp;
 F.setDoc(ref,d,{merge:true}).then(function(){if(tp)ls(K+"_tel",null);return F.getDoc(ref)}).then(function(s){if(s&&s.exists()&&!s.data().tel)askTel(ref)}).catch(no);
-SITE.contas=function(){return F.getDocs(F.collection(DB,"contas")).then(function(q){return q.docs.map(function(d){return d.data()})})};
+SITE.contas=function(){return F.getDocs(F.collection(DB,"contas")).then(function(q){return q.docs.map(function(d){var c=d.data();c.uid=d.id;return c})})};
+/* Plano Premium: planos/{uid} {ate, org, d}. Cada conta lê o seu; só o dono lê todos e grava (firestore.rules). SITE.plano fica undefined enquanto não souber. */
+SITE.planos=function(){return F.getDocs(F.collection(DB,"planos")).then(function(q){var o={};q.docs.forEach(function(d){o[d.id]=d.data()});return o})};
+SITE.setPlano=function(id,d){return F.setDoc(F.doc(DB,"planos/"+id),d)};
+F.getDoc(F.doc(DB,"planos/"+u.uid)).then(function(s){SITE.plano=s.exists()?s.data():null;if(window.PREM&&PREM.on&&window.render)try{render()}catch(x){}}).catch(no);
 SITE.resetSenha=function(em){return F.sendPasswordResetEmail(A,em)};
 SITE.virarDono=function(){return F.setDoc(F.doc(DB,"admin/dono"),{uid:u.uid,d:new Date().toISOString()}).then(function(){SITE.dono=true;SITE.semDono=false})};
 F.getDoc(F.doc(DB,"admin/dono")).then(function(s){SITE.dono=s.exists()&&s.data().uid===u.uid;SITE.semDono=!s.exists();if(window.render)try{render()}catch(x){}}).catch(no)}

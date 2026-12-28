@@ -31,6 +31,8 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Projetos > Realizar (28/12/2026): `BXT` "g" (Guardar, `S.boxes`) ou "r" (Realizar, `S.rz` [{id,n,e,cl,pl,d,dn,et:[{id,n}]}]). O gasto é um tx comum com `rz` (projeto), `re` (etapa; ausente = Geral) e `rt` (m/s/o); nunca duplicar o valor. Voz: `rzVoice` roda antes de boxParse e carVoice. Genérico de propósito (nada específico de obra) e enxuto: o Fernando não quer a aba amontoada. Ainda não feito: diário com fotos. Ele não quer marcar despesas antigas.
 - Orçamentos (Fase 5, 20/12/2026): view `orc`, dados em `S.orc` [{id,n,d,obs,ex,it:[{id,n,q,u,obs}],fs:[{id,n,tel,p:{itemId:preço unit},fr,pz,obs,d}],win,tx (g do lançamento),bx}]. Vencedor = menor total (itens+frete) entre orçamentos completos, ou `win` escolhido. Lançamento via openForm com F.orc (o save grava o.tx). No celular entra pelo cartão orcCard da home.
 
+- Premium (28/12/2026): `planos/{uid}` {ate:'AAAA-MM-DD' ou '', org:hot|cur|cor, d}, só o dono grava (firestore.rules); `SITE.plano` = plano de quem entrou (undefined = não sei, deixa usar). `PREM` em app/index.html tem `on:false` (bloqueio DESLIGADO até o Fernando decidir) e `its` (telas Premium). `premLock` só bloqueia abrir a tela: antes de ligar, rever voz, atalhos da home e os textos "grátis/em teste" do site.js. As regras não publicam sozinhas: o Fernando cola no console.
+
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
 2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.
