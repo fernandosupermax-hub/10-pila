@@ -73,10 +73,10 @@ SITE.contas=function(){return F.getDocs(F.collection(DB,"contas")).then(function
 /* Plano Premium: planos/{uid} {ate, org, d}. Cada conta lê o seu; só o dono lê todos e grava (firestore.rules). SITE.plano fica undefined enquanto não souber. */
 SITE.planos=function(){return F.getDocs(F.collection(DB,"planos")).then(function(q){var o={};q.docs.forEach(function(d){o[d.id]=d.data()});return o})};
 SITE.setPlano=function(id,d){return F.setDoc(F.doc(DB,"planos/"+id),d)};
-F.getDoc(F.doc(DB,"planos/"+u.uid)).then(function(s){SITE.plano=s.exists()?s.data():null;if(window.PREM&&PREM.on&&window.render)try{render()}catch(x){}}).catch(no);
+F.getDoc(F.doc(DB,"planos/"+u.uid)).then(function(s){SITE.plano=s.exists()?s.data():null;if(window.PREM&&premOn()&&window.render)try{render()}catch(x){}}).catch(no);
 /* Dados da cobrança (chave Pix, nome, WhatsApp): config/venda. Quem tem conta lê; só o dono grava. */
 SITE.uid=u.uid;SITE.setVenda=function(d){return F.setDoc(F.doc(DB,"config/venda"),d)};
-F.getDoc(F.doc(DB,"config/venda")).then(function(s){SITE.venda=s.exists()?s.data():null;if(window.PREM&&(PREM.on||SITE.dono)&&window.render)try{render()}catch(x){}}).catch(no);
+F.getDoc(F.doc(DB,"config/venda")).then(function(s){SITE.venda=s.exists()?s.data():null;if(window.PREM&&(premOn()||SITE.dono)&&window.render)try{render()}catch(x){}}).catch(no);
 SITE.resetSenha=function(em){return F.sendPasswordResetEmail(A,em)};
 SITE.virarDono=function(){return F.setDoc(F.doc(DB,"admin/dono"),{uid:u.uid,d:new Date().toISOString()}).then(function(){SITE.dono=true;SITE.semDono=false})};
 F.getDoc(F.doc(DB,"admin/dono")).then(function(s){SITE.dono=s.exists()&&s.data().uid===u.uid;SITE.semDono=!s.exists();if(window.render)try{render()}catch(x){}}).catch(no)}
