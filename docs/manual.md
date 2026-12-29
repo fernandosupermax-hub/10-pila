@@ -235,6 +235,7 @@ A aba Gráficos é um painel com movimento. As colunas sobem, a rosca gira, a li
 
 Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 meses. Abra pelo ícone de linha subindo na barra de baixo (entre Meu carro e Projetos) ou pelo cartão "Projeção dos próximos meses" na tela inicial.
 
+- **Botão "+ Lançar na projeção" (desde 29/12/2026):** fica no topo da tela, antes de "A pagar". Toque nele para ir direto ao formulário. Exemplo, seguro residencial em 12 parcelas: Tipo "Despesa fixa", descrição, valor da parcela, dia do vencimento, mês em "Começa em" e 12 em "Por quantos meses". Se for pago uma vez só, use 1.
 - **Receitas e despesas fixas:** cadastre o que se repete todo mês, como salário fixo, aluguel, impostos e escola. Informe tipo, descrição, valor mensal, categoria, mês de início e por quantos meses (em branco = sem prazo). São só previsão: não mexem no saldo dos bancos.
 - **Receita fixa por origem:** ao escolher "Receita fixa", diga de onde vem (Salário, Ticket / vale, Bônus ou Outra receita), o dia do mês e onde cai (banco, cartão benefício ou carteira). Ticket já sugere o cartão benefício. Bônus vai sempre para a carteira e, se você não disser quantos meses, conta só no mês de início.
 - **Bônus nos lançamentos:** uma receita na categoria "Bônus" entra na carteira em dinheiro. Ela não pergunta conta e não muda o saldo dos bancos.
@@ -448,3 +449,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 28/12/2026: a aba Projetos foi dividida em Guardar (as metas de antes) e Realizar (novo): projetos com etapas livres e opcionais, valor planejado opcional, gastos ligados às despesas sem contar duas vezes, lançamento por voz e custo final ao concluir.
 - 28/12/2026: base do Premium no Painel do dono: plano com data de validade em cada conta, com Liberar, Renovar e Tirar, e resumo de quantas contas são Premium e quantas vencem em 7 dias. O bloqueio está desligado: nada muda para quem usa o app. Regras novas do banco para ninguém liberar a própria conta.
 - 29/12/2026: Projeção: as compras no crédito não aparecem mais uma a uma em cada mês. Agora há uma linha só, "Cartão de crédito", com o total.
+- 29/12/2026: Projeção: botão "+ Lançar na projeção" em destaque no topo da tela, que abre direto o formulário de receita ou despesa fixa.
