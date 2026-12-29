@@ -461,3 +461,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 29/12/2026: tela Assinar Premium (Pix, 1 mês ou 1 ano), dados da cobrança e cortesia de 3 meses no Painel do dono, Termos de uso e Política de privacidade novos. O bloqueio continua desligado e a tela de assinatura ainda não aparece para os usuários.
 - 29/12/2026: botão "Testar assinatura nesta conta" no Painel do dono, que mostra a assinatura e o bloqueio só na conta escolhida.
 - 29/12/2026: botão "Ver como usuário" para o dono ver a assinatura e o bloqueio na própria conta, sem mudar nada para os outros.
+- 29/12/2026: convite que abre o app ao tocar: quem cola o link https://dezpila.web.app/?convite no WhatsApp vê a imagem "Pra onde foi o salário?", e tocar nela abre o app. A imagem é `img/convite.jpg` e o texto fica no `build.py`.
