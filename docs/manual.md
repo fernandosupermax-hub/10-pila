@@ -338,8 +338,14 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
   - **Liberar Premium (desde 28/12/2026):** cada conta mostra o plano (Grátis ou Premium até tal data). Toque em "Liberar Premium", escolha 1, 3, 6 ou 12 meses (ou uma data), o motivo (Compra na Hotmart, Aluno do curso ou Cortesia) e Salvar. "Renovar" soma o tempo depois do vencimento atual. "Tirar" volta a conta para o grátis. Quando a data passa, a conta volta sozinha para o grátis. Nenhum dado é apagado.
   - **Bloqueio desligado:** por enquanto o Premium é só uma marcação. Todo mundo continua usando tudo e ninguém vê aviso de cobrança. Previsto para o Premium: Projeção, Orçamentos, Meu carro e Projetos > Realizar (a lista pode mudar).
   - Só o dono consegue liberar. Isso é garantido nas regras do banco de dados, que precisam estar publicadas no console do Firebase.
+  - **Cobrança (desde 29/12/2026):** em "Cadastrar chave Pix", preencha a chave, o nome que aparece no Pix, o WhatsApp, o CPF ou CNPJ e o endereço. Dá para trocar quando quiser, em Alterar. "Ver tela Assinar" mostra como vai ficar para quem for pagar.
+  - **Quando alguém pagar:** confira o Pix no banco, ache o e-mail da pessoa na lista, toque em "Liberar Premium", escolha "Pagou por Pix" e o tempo (1 mês ou 12 meses).
+  - **Tempo sugerido por motivo:** Pix 1 mês, Hotmart 12 meses, aluno do curso 6 meses, cortesia 3 meses. Dá para mudar antes de salvar.
+  - **Cortesia para quem já testa:** o botão dá 3 meses de Premium a todas as contas que nunca tiveram. O tempo conta a partir do toque, então use no dia em que o bloqueio for ligado.
   - Para virar o dono (uma vez só): abra https://dezpila.web.app/#dono, entre com a sua conta, vá em Ajustes e toque em "Tornar-me o dono do app". Depois disso ninguém mais consegue se tornar dono pelo app.
   - Uma conta só entra na lista depois que a pessoa abre o app nesta versão. A lista completa de cadastros também fica no console do Firebase, em Authentication.
+- **Assinar Premium (ainda não aparece para os usuários):** R$ 9,90 por 1 mês ou R$ 89,00 por 1 ano, por Pix. A pessoa copia a chave, paga e avisa pelo WhatsApp com a mensagem pronta. Não renova sozinho. Só aparece quando o bloqueio for ligado e a chave Pix estiver cadastrada.
+- **Termos e privacidade:** em Ajustes e na tela de entrada, com os Termos de uso e a Política de privacidade.
 - **Exportar:** resumo do mês (receitas, despesas e totais por categoria) e lista de todos os lançamentos em formato de planilha. Toque em copiar e cole em outro lugar.
 
 ## 14. Versão para computador
@@ -450,3 +456,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 28/12/2026: base do Premium no Painel do dono: plano com data de validade em cada conta, com Liberar, Renovar e Tirar, e resumo de quantas contas são Premium e quantas vencem em 7 dias. O bloqueio está desligado: nada muda para quem usa o app. Regras novas do banco para ninguém liberar a própria conta.
 - 29/12/2026: Projeção: as compras no crédito não aparecem mais uma a uma em cada mês. Agora há uma linha só, "Cartão de crédito", com o total.
 - 29/12/2026: Projeção: botão "+ Lançar na projeção" em destaque no topo da tela, que abre direto o formulário de receita ou despesa fixa.
+- 29/12/2026: tela Assinar Premium (Pix, 1 mês ou 1 ano), dados da cobrança e cortesia de 3 meses no Painel do dono, Termos de uso e Política de privacidade novos. O bloqueio continua desligado e a tela de assinatura ainda não aparece para os usuários.
