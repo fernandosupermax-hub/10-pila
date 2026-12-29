@@ -341,6 +341,7 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
   - **Cobrança (desde 29/12/2026):** em "Cadastrar chave Pix", preencha a chave, o nome que aparece no Pix, o WhatsApp, o CPF ou CNPJ e o endereço. Dá para trocar quando quiser, em Alterar. "Ver tela Assinar" mostra como vai ficar para quem for pagar.
   - **Quando alguém pagar:** confira o Pix no banco, ache o e-mail da pessoa na lista, toque em "Liberar Premium", escolha "Pagou por Pix" e o tempo (1 mês ou 12 meses).
   - **Tempo sugerido por motivo:** Pix 1 mês, Hotmart 12 meses, aluno do curso 6 meses, cortesia 3 meses. Dá para mudar antes de salvar.
+  - **Ver como usuário (desde 29/12/2026):** em Ajustes, no quadro Painel do dono. Mostra o app como uma pessoa comum vê, com o quadro "Teu plano", a tela Assinar e as telas bloqueadas. A barra amarela no topo troca entre Grátis e Premium e tem o botão "Voltar a ser dono". Não muda o plano de ninguém, e recarregar a página também volta ao normal. Os lançamentos são os de verdade.
   - **Testar assinatura nesta conta (desde 29/12/2026):** liga a cobrança só naquela conta, para tu ver o que o usuário vai ver. Entre no app com ela: em Ajustes aparece "Teu plano", e as telas Premium ficam bloqueadas. "Parar o teste" volta ao normal. As outras contas não mudam.
   - **Cortesia para quem já testa:** o botão dá 3 meses de Premium a todas as contas que nunca tiveram. O tempo conta a partir do toque, então use no dia em que o bloqueio for ligado.
   - Para virar o dono (uma vez só): abra https://dezpila.web.app/#dono, entre com a sua conta, vá em Ajustes e toque em "Tornar-me o dono do app". Depois disso ninguém mais consegue se tornar dono pelo app.
@@ -459,3 +460,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 29/12/2026: Projeção: botão "+ Lançar na projeção" em destaque no topo da tela, que abre direto o formulário de receita ou despesa fixa.
 - 29/12/2026: tela Assinar Premium (Pix, 1 mês ou 1 ano), dados da cobrança e cortesia de 3 meses no Painel do dono, Termos de uso e Política de privacidade novos. O bloqueio continua desligado e a tela de assinatura ainda não aparece para os usuários.
 - 29/12/2026: botão "Testar assinatura nesta conta" no Painel do dono, que mostra a assinatura e o bloqueio só na conta escolhida.
+- 29/12/2026: botão "Ver como usuário" para o dono ver a assinatura e o bloqueio na própria conta, sem mudar nada para os outros.
