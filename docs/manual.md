@@ -24,7 +24,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Na primeira vez que usar o microfone, o Claude pede permissão. Fale a frase e o app abre a tela de lançamento preenchida.
 
 ## 2. Tela inicial
-- **Primeiros passos (conta nova, desde 20/12/2026):** na primeira vez que a pessoa entra, abre um passo a passo curto: 1) cadastrar o primeiro banco (nome e saldo de hoje), 2) fazer o primeiro lançamento (digitando ou falando), 3) ver onde ficam o sino de lembretes, Meu carro, Projeção e o microfone. Dá para pular qualquer passo ou tudo ("Pular"). Quem pula vê na tela inicial o cartão **Primeiros passos**, com o que falta e um botão para cada item. O cartão some sozinho quando os 3 estão feitos. Contas que já tinham dados não veem o passo a passo.
+- **Primeiros passos (conta nova, desde 20/12/2026):** na primeira vez que a pessoa entra, abre um passo a passo curto. Desde 30/12/2026 ele começa com a pergunta "Tu tem carro ou moto?": quem responde "Não tenho" não vê a aba Meu carro (dá para ligar depois em Ajustes). Depois vem: 1) cadastrar o primeiro banco (nome e saldo de hoje), 2) fazer o primeiro lançamento (digitando ou falando), 3) ver onde ficam o sino de lembretes, Meu carro, Projeção e o microfone. Dá para pular qualquer passo ou tudo ("Pular"). Quem pula vê na tela inicial o cartão **Primeiros passos**, com o que falta e um botão para cada item. O cartão some sozinho quando os 3 estão feitos. Contas que já tinham dados não veem o passo a passo.
 - **Cadastrar banco direto da tela inicial (desde 20/12/2026):** "+ Cadastrar banco" e "+ Cadastrar cartão benefício" abrem uma janela com nome e saldo de hoje. "Cancelar" e "Salvar conta" fecham a janela e a pessoa continua onde estava. Para alterar ou excluir contas, use "Bancos e cartões" (Ajustes). Regra do saldo: lançamentos do mesmo dia feitos antes de salvar o saldo já estão dentro do saldo informado e não contam de novo; os feitos depois contam normalmente.
 - **Visual "Noite Gaúcha" (desde 18/12/2026):** tema escuro verde-noite com destaque em verde-lima. No topo, o logo **10 Pila** e "Olá, [seu nome]" (se o nome estiver em Ajustes). Ícones de alertas, atualizar e Ajustes (engrenagem) em círculos.
 - **Cartão principal no celular:** Saldo nos bancos em destaque (valor grande em lima), com o saldo de cada conta em letra pequena logo abaixo. No mesmo cartão vêm o Resultado do mês, menor, e Receitas e Despesas lado a lado. Sem banco cadastrado, o destaque é o Resultado do mês. No computador, o Resultado do mês continua em destaque no quadro da direita.
@@ -169,7 +169,7 @@ Seus sonhos e metas, com o dinheiro andando.
 - **Em outras telas:** Gráficos mostra quanto foi guardado nos projetos no mês; a Projeção inclui os aportes mensais combinados; o sino lembra o dia do aporte e prazo perto, e leva para a aba Projetos.
 
 ## 10. Meu carro
-- Toque no carrinho na barra de baixo (no computador, Meu carro na barra de baixo também).
+- Toque no carrinho na barra de baixo (no computador, Meu carro na barra de baixo também). Se ele não aparece, ligue em Ajustes > O que tu quer ver no app.
 - **Vários carros:** os botões no topo trocam de carro. "+ Novo carro" abre o cadastro.
 
 ### A tela do carro (visual "garagem")
@@ -303,6 +303,11 @@ Serve para pedir preço a vários fornecedores e ver quem sai mais barato. No co
 ## 13. Ajustes
 
 No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botão **Atualizar** (duas setas em círculo). Ele recarrega o app e traz a versão mais nova do site.
+- **O que tu quer ver no app (desde 30/12/2026):** um botão de ligar e desligar o **Meu carro**. Vale para a conta, no celular e no computador.
+  - **Desligado:** somem a aba Meu carro, os avisos do carro no sino e os exemplos do microfone. Falar "abasteci 200 reais" vira uma despesa comum, sem pedir km nem litros.
+  - **Nada é apagado:** carros, abastecimentos e gastos ficam guardados, e as despesas já lançadas continuam contando no mês. Ao ligar de novo, volta tudo.
+  - **Continuam na Projeção:** as parcelas do financiamento e do seguro, porque são contas a pagar.
+  - Para quem já usava o app, começa ligado.
 - **Seu nome:** aparece na saudação da tela inicial.
 - **Carteira em dinheiro:** saldo inicial em dinheiro.
 - **Categorias de despesa e metas:** criar, definir meta e alterar. Cada categoria mostra o total do mês.
@@ -467,3 +472,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 29/12/2026: botão "Ver como usuário" para o dono ver a assinatura e o bloqueio na própria conta, sem mudar nada para os outros.
 - 29/12/2026: convite que abre o app ao tocar: quem cola o link https://dezpila.web.app/?convite no WhatsApp vê a imagem "Pra onde foi o salário?", e tocar nela abre o app. A imagem é `img/convite.jpg` e o texto fica no `build.py`.
 - 30/12/2026: emblemas para gastos do dia a dia na tela de lançamento e na lista, e desenho de cartão de crédito em cada cartão e nas faturas.
+- 30/12/2026: cada pessoa liga e desliga o Meu carro em Ajustes > O que tu quer ver no app. Conta nova começa com a pergunta "Tu tem carro ou moto?". Desligar só esconde, não apaga nada.

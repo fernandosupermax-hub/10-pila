@@ -25,6 +25,7 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - O Fernando usa só a web: a cada mudança, republicar no mesmo slug e mandar o link.
 
 - Projeção (18/12/2026): view `proj`, dados em `S.rec` [{id,k:'in'|'out',n,v,c,f:'AAAA-MM',m:meses ou 0}] e `S.ph` (3/6/12). Ideia pedida e ainda não feita: botão "Pagar"/"Recebi" em cada item previsto, que vira lançamento real e marca a previsão como paga.
+- Emblemas (30/12/2026): `EMB` (desenhos próprios, nunca logos oficiais), `embOf(t)` reconhece pela descrição, `embRow()` é a fileira no lançamento novo, `cardArt(id)` desenha o cartão de crédito. Nada novo no estado salvo.
 - Botão Atualizar (`reload`) ao lado da engrenagem de Ajustes.
 
 - Cartões benefício (22/12/2026): `isBen(t)` = receita com categoria de vale/Benefício; `needType` obriga conta t:"ben". `benWrong()`/`benFix()` listam e corrigem os que estão em banco (`S.benOk` = ids que o usuário mandou deixar); `t.nc` = id do cartão em que o lançamento só aparece no extrato, sem mexer no saldo.
@@ -32,6 +33,8 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 - Orçamentos (Fase 5, 20/12/2026): view `orc`, dados em `S.orc` [{id,n,d,obs,ex,it:[{id,n,q,u,obs}],fs:[{id,n,tel,p:{itemId:preço unit},fr,pz,obs,d}],win,tx (g do lançamento),bx}]. Vencedor = menor total (itens+frete) entre orçamentos completos, ou `win` escolhido. Lançamento via openForm com F.orc (o save grava o.tx). No celular entra pelo cartão orcCard da home.
 
 - Premium (28/12/2026): `planos/{uid}` {ate:'AAAA-MM-DD' ou '', org:hot|cur|cor, d}, só o dono grava (firestore.rules); `SITE.plano` = plano de quem entrou (undefined = não sei, deixa usar). `PREM` em app/index.html tem `on:false` (bloqueio DESLIGADO até o Fernando decidir) e `its` (telas Premium). Aprovado em 29/12/2026: R$ 9,90/mês ou R$ 89/ano por Pix manual. `config/venda` {pix,nome,zap,doc,end,d} (`SITE.venda`) é preenchido por ele no painel; nunca pôr chave Pix, CPF ou WhatsApp no código (repo público). View `ass` = Assinar Premium; só o dono vê enquanto `on:false`. `premLock` só bloqueia com chave cadastrada; `premK` cuida da voz. Modo teste por conta: `org` com prefixo "t_" (ex.: "t_pix") liga tudo só naquela conta (`premOn()`, `premTst`, `premOrg`). "Ver como usuário" do dono: `VU` ""/"free"/"prem", só na memória; nas telas usar sempre `isDono()` e `myPlan()`, nunca SITE.dono/SITE.plano direto. Para LIGAR (só com a ordem dele): conferir a chave, avisar os usuários antes, trocar em termos() do site.js a frase "Hoje tudo está liberado", pôr `on:true` e ele toca na cortesia no mesmo dia. As regras não publicam sozinhas: o Fernando cola no console.
+
+- Ligar e desligar partes do app (30/12/2026): `S.off` = {car:1} quando desligado (ausente = ligado). `MODS` lista o que aparece no quadro "O que tu quer ver no app" de Ajustes; `offMod(k)` diz se está desligado. Só esconde: nunca apagar dados. Com o carro desligado, voz e texto usam `plainParse`; financiamento e seguro seguem na Projeção. Próximos candidatos: Projetos e cartões benefício. Todo lugar novo que mostrar o carro deve conferir `offMod("car")`.
 
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
