@@ -50,6 +50,8 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 ## 3. Como fazer um lançamento
 **Pelo botão Lançar:** toque em Lançar com o campo vazio. Abre a tela de lançamento, onde você escolhe Despesa ou Receita e preenche os campos.
 
+**Pelos emblemas do dia a dia:** na tela de lançamento, em Despesa, há uma fileira de desenhos: Uber/99, iFood, Mercado, Almoço, Padaria, Farmácia, Compras online e Streaming. Toque em um e o app preenche a descrição e a categoria; falta só o valor. Os que você mais usa aparecem primeiro. Arraste para o lado para ver todos. A categoria sugerida é a última que você usou naquele tipo de gasto. São desenhos próprios do 10 Pila, não os logos das empresas.
+
 **Por texto:** digite uma frase e toque em Lançar. O app identifica tipo, valor, categoria e forma de pagamento e abre a tela já preenchida para você conferir. Exemplos:
 - despesa 35 restaurante
 - receita 5000 salário
@@ -296,6 +298,8 @@ Serve para pedir preço a vários fornecedores e ver quem sai mais barato. No co
 - Toque no ícone da lixeira (no computador, no botão Excluir) ao lado do lançamento. O app mostra os dados do lançamento e pede confirmação: Cancelar não apaga nada, e Excluir este lançamento apaga só aquele. Se o lançamento for uma parcela do crédito, aparece também Excluir todas as parcelas, que apaga a compra parcelada inteira.
 - Para corrigir um lançamento, toque no lápis (no computador, no botão Editar). Abre a mesma tela de lançamento, já preenchida, com o título Editar lançamento. Mude o que precisar e toque em Salvar alterações. Numa compra parcelada, a edição vale só para aquela parcela, e o campo de parcelas não aparece.
 
+- Emblemas na lista: o app reconhece a descrição (por exemplo Uber, 99 pop, iFood, Shopee, Netflix, mercado, farmácia) e mostra o desenho no lugar do ícone da categoria, inclusive nos lançamentos antigos. Cada cartão de crédito aparece com um cartão desenhado, em cores diferentes.
+
 ## 13. Ajustes
 
 No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botão **Atualizar** (duas setas em círculo). Ele recarrega o app e traz a versão mais nova do site.
@@ -462,3 +466,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 29/12/2026: botão "Testar assinatura nesta conta" no Painel do dono, que mostra a assinatura e o bloqueio só na conta escolhida.
 - 29/12/2026: botão "Ver como usuário" para o dono ver a assinatura e o bloqueio na própria conta, sem mudar nada para os outros.
 - 29/12/2026: convite que abre o app ao tocar: quem cola o link https://dezpila.web.app/?convite no WhatsApp vê a imagem "Pra onde foi o salário?", e tocar nela abre o app. A imagem é `img/convite.jpg` e o texto fica no `build.py`.
+- 30/12/2026: emblemas para gastos do dia a dia na tela de lançamento e na lista, e desenho de cartão de crédito em cada cartão e nas faturas.
