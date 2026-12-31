@@ -36,6 +36,8 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 
 - Ligar e desligar partes do app (30/12/2026): `S.off` = {car:1} quando desligado (ausente = ligado). `MODS` lista o que aparece no quadro "O que tu quer ver no app" de Ajustes; `offMod(k)` diz se está desligado. Só esconde: nunca apagar dados. Com o carro desligado, voz e texto usam `plainParse`; financiamento e seguro seguem na Projeção. Próximos candidatos: Projetos e cartões benefício. Todo lugar novo que mostrar o carro deve conferir `offMod("car")`.
 
+- Saque (31/12/2026): tx `k:"tr"` com `sq:1`, `a` = banco e sem `to`; `cashBal()` soma na carteira. Tela: Transferência > "Saque em dinheiro" (`F.sq`); voz/texto: `SQRX` em `parse`.
+
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
 2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.

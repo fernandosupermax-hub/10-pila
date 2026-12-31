@@ -102,7 +102,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - **Preços de um fornecedor:** "preços da Loja Central: tinta 389,90, rolo 24,90, frete 25, entrega em 2 dias". Vale para o pedido aberto na tela ou, se nenhum estiver aberto, para o pedido citado pelo nome ou o mais recente em andamento. Abre o orçamento do fornecedor preenchido, com o aviso "Confira antes de salvar".
 - **Carro:** "troquei o óleo 250 reais km 50450" e "revisão 800" abrem o serviço do carro (óleo, revisão; "calibrei os pneus" abre a calibragem). "pedágio 15", "lavagem 40", "estacionamento 20", "multa 195", "IPVA 1200 em 3x" e "oficina pastilha de freio 480" abrem o Gasto do carro do tipo certo. Com mais de um carro, diga o nome do carro na frase; sem nome, vale o carro aberto.
 - **Projetos:** basta falar a palavra "projeto" ou o nome do projeto com o valor. Ex.: "lançar 15 no projeto férias", "15 nas férias", "guardar 200 no projeto carro". Para tirar dinheiro, use "resgatar" ou "tirar" ("resgatar 100 do projeto férias"). Se a frase tiver "despesa", "gastei", "paguei" ou "comprei", vira despesa normal, mesmo citando o nome do projeto.
-- Continuam valendo: abastecimento ("abasteci 200 reais 35 litros km 50450") e transferência ("transferi 500 do Itaú para o Banrisul").
+- Continuam valendo: abastecimento ("abasteci 200 reais 35 litros km 50450") e transferência ("transferi 500 do Itaú para o Banrisul") e saque ("saquei 200 do Itaú", que tira do banco e põe na carteira em dinheiro).
 - Os exemplos aparecem na própria tela "Lançar por voz".
 
 **Débito automático (desde 20/12/2026):** nova forma de pagamento "Débito automático", que sai do banco escolhido como o débito. Por texto, "débito automático" na frase já escolhe essa forma.
@@ -128,7 +128,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - O sino do topo mostra as metas que já passaram de 80%.
 
 ## 8. Carteiras
-- Dinheiro: saldo inicial (informado em Ajustes) menos as despesas pagas em dinheiro.
+- Dinheiro: saldo inicial (informado em Ajustes) mais as receitas em dinheiro e os saques, menos as despesas pagas em dinheiro.
 - Vale refeição: veja a seção 6.
 - Projetos: soma de todos os projetos.
 - Fatura do mês: despesas no crédito do mês selecionado.
@@ -321,7 +321,8 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
   - **Acertar o saldo:** em "Alterar", o app mostra o saldo que calcula agora. Se o real for outro, digite o valor certo: ele passa a valer a partir de agora e só os lançamentos feitos depois mudam esse valor. No extrato do cartão benefício há o atalho "O saldo não bate? Acertar saldo". Mudar só o nome não mexe no saldo.
   - Em "Alterar" dá para mudar nome e saldo, excluir a conta (os lançamentos continuam, só ficam sem conta) e colocar nessa conta os lançamentos que ainda estão sem conta.
   - Toda receita pergunta "Entra em qual conta ou cartão?", e toda despesa no débito, Pix ou cartão benefício pergunta "Sai de qual conta?" (ou qual cartão benefício). O app lembra a última usada. Na mesma lista dá para escolher "+ Cadastrar nova conta" (informando nome e saldo antes do lançamento) ou "Sem conta". Despesas no crédito saem da fatura do cartão e em dinheiro saem da carteira, por isso não perguntam a conta.
-  - **Transferência entre contas:** toque em "Transferir entre contas" (ou escolha Transferência na tela de lançamento) e informe o valor, de qual conta sai e em qual entra. Também dá para digitar ou falar "transferi 500 do Itaú para o Banrisul". A transferência muda o saldo das duas contas, mas não conta como receita nem como despesa.
+  - **Transferência entre contas:** toque em "Transferir ou sacar" (ou escolha Transferência na tela de lançamento) e informe o valor, de qual conta sai e em qual entra. Também dá para digitar ou falar "transferi 500 do Itaú para o Banrisul". A transferência muda o saldo das duas contas, mas não conta como receita nem como despesa.
+  - **Saque em dinheiro:** na mesma tela de Transferência, toque em "Saque em dinheiro", informe o valor e de qual banco saiu. O valor sai do saldo do banco e entra na carteira em dinheiro. Não conta como receita nem como despesa: a despesa é lançada quando tu gasta, com o pagamento "Dinheiro". Também dá para digitar ou falar "saquei 200 do Itaú". Basta ter um banco cadastrado. Para corrigir ou desfazer, toque no lançamento e altere ou exclua: o banco e a carteira se acertam sozinhos. Se tu importar o extrato do banco depois, o saque do mesmo dia e valor já vem desmarcado, para não contar duas vezes.
 - **Cartões de crédito:** toque em "+ Cartão de crédito" e informe quanto está em aberto hoje. Uma conta já cadastrada pode virar cartão: toque em "Alterar", troque o Tipo para "Cartão de crédito" e salve.
   - Gasto: escolha a forma de pagamento "Crédito" e o app pergunta "Qual cartão de crédito?". Também dá para falar "despesa 50 farmácia no cartão itaú".
   - Na tela inicial, o quadro "Saldo nos bancos" mostra os cartões à parte, com o valor em aberto (isso não entra no total dos bancos).
@@ -473,3 +474,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 29/12/2026: convite que abre o app ao tocar: quem cola o link https://dezpila.web.app/?convite no WhatsApp vê a imagem "Pra onde foi o salário?", e tocar nela abre o app. A imagem é `img/convite.jpg` e o texto fica no `build.py`.
 - 30/12/2026: emblemas para gastos do dia a dia na tela de lançamento e na lista, e desenho de cartão de crédito em cada cartão e nas faturas.
 - 30/12/2026: cada pessoa liga e desliga o Meu carro em Ajustes > O que tu quer ver no app. Conta nova começa com a pergunta "Tu tem carro ou moto?". Desligar só esconde, não apaga nada.
+- 31/12/2026: saque em dinheiro dentro de Transferência: o valor sai do banco e entra na carteira em dinheiro, sem contar como despesa. Também por voz ou texto ("saquei 200 do Itaú").
