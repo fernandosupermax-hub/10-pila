@@ -217,10 +217,12 @@ Seus sonhos e metas, com o dinheiro andando.
 
 ### Financiamento
 - Na aba **Financiamento** do carro, informe o valor da parcela, o número de parcelas, o dia do vencimento e o mês da 1ª parcela. Banco e valor financiado são opcionais.
-- O app conta como pagas as parcelas com vencimento até hoje e mostra o percentual quitado, quanto falta pagar, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também quanto custam os juros e taxas.
-- Pagou uma parcela adiantada ou atrasada? Use "+ 1 parcela paga" ou "− 1 parcela paga".
-- A parcela entra sozinha na Projeção como despesa fixa (categoria Transporte) até a última parcela, e no custo do carro do mês. Dá para desligar a Projeção no "Alterar".
-- O sino avisa 5 dias antes do vencimento.
+- **É só para acompanhar (desde 01/01/2027):** esta aba não cria conta a pagar, não entra na Projeção e não lança despesa. Ela mostra o percentual quitado, quanto falta, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também os juros e taxas.
+- **Baixa automática:** quando a parcela do carro é paga nas tuas contas, ela é baixada aqui. Vale para a despesa fixa ligada ao financiamento (botão Pagar na Projeção) e para a despesa avulsa com nome do carro (ex.: "parcela do carro") e valor até 15% diferente da parcela. Pagamento parcial só conta quando completa o valor. Desfazer ou excluir o pagamento volta a contagem.
+- **Qual despesa fixa é a parcela deste carro?** O app reconhece sozinho pelo nome e valor. Se não reconhecer, escolha a conta em "Alterar". O quadro "Como as parcelas são baixadas" mostra a conta ligada e as últimas baixas.
+- Não tem a parcela como despesa fixa? Use "+ Criar despesa fixa da parcela": abre o formulário da Projeção já preenchido.
+- Ao cadastrar, as parcelas que já venceram contam como pagas. "+ 1 parcela paga" e "− 1 parcela paga" só acertam a contagem, sem mexer no dinheiro.
+- O custo do carro no mês continua somando a parcela como referência, só na aba Meu carro.
 - **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, seguro com 80% da vigência ou a 30 dias do fim, parcela do financiamento e gastos do carro perto do vencimento.
 
 ## 11. Gráficos
@@ -251,7 +253,7 @@ Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 mes
 ### A pagar neste mês (desde 20/12/2026)
 No topo da Projeção, o quadro **A PAGAR EM [MÊS]** junta tudo o que vence no mês escolhido (setas ‹ › mudam o mês):
 - despesas fixas cadastradas na Projeção;
-- parcela do financiamento e parcela do seguro do Meu carro (o seguro aparece quando tem valor da parcela e número de parcelas);
+- parcela do seguro do Meu carro (quando tem valor da parcela e número de parcelas). A parcela do financiamento não entra por aqui: cadastre como despesa fixa;
 - aportes mensais dos Projetos ("Guardar todo mês");
 - fatura de cada cartão de crédito (as compras do mês anterior);
 - gastos já lançados com data futura dentro do mês, marcados como "Já lançado".
@@ -268,7 +270,7 @@ Cada linha mostra o ícone, o nome, de onde vem, o dia, o valor, um selo ("Vence
 Como cada tipo funciona, sem contar duas vezes:
 - **Despesa fixa:** pagar cria a despesa. A previsão daquele mês sai da projeção.
 - **Aporte de projeto:** pagar é o mesmo que "Guardar": entra no histórico e no total do projeto. Guardar pelo Projetos no mês também conta como o aporte do mês, e a tela de Guardar avisa quando o aporte do mês já foi feito.
-- **Parcela do financiamento:** pagar conta como parcela paga no Meu carro e o próximo vencimento passa a ser a parcela seguinte. As parcelas que já tinham vencido quando esta tela começou continuam contadas como pagas.
+- **Parcela do carro:** é uma despesa fixa comum. Ao pagar, conta como parcela paga no financiamento do Meu carro. Parcelas pagas pela linha antiga do financiamento continuam em "Pagos"; se a despesa fixa do mesmo mês ainda estiver pendente, toque em Pagar e em "É este" para usar o pagamento já feito.
 - **Fatura do cartão:** as compras já são despesas. Pagar a fatura só tira o dinheiro do banco (uma transferência para o cartão) e dá baixa na fatura, sem criar despesa nova. O botão "Pagar fatura" da tela inicial abre esta mesma janela.
 - **Parcelas no cartão:** não aparecem soltas; elas estão dentro da fatura do mês.
 - **Gasto já lançado com data futura:** confirmar só marca como pago, com a data e a conta escolhidas, sem lançar de novo. Desfazer volta a data, a conta e o valor de antes.
@@ -306,7 +308,7 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - **O que tu quer ver no app (desde 30/12/2026):** um botão de ligar e desligar o **Meu carro**. Vale para a conta, no celular e no computador.
   - **Desligado:** somem a aba Meu carro, os avisos do carro no sino e os exemplos do microfone. Falar "abasteci 200 reais" vira uma despesa comum, sem pedir km nem litros.
   - **Nada é apagado:** carros, abastecimentos e gastos ficam guardados, e as despesas já lançadas continuam contando no mês. Ao ligar de novo, volta tudo.
-  - **Continuam na Projeção:** as parcelas do financiamento e do seguro, porque são contas a pagar.
+  - **Continuam na Projeção:** as parcelas do seguro, porque são contas a pagar.
   - Para quem já usava o app, começa ligado.
 - **Seu nome:** aparece na saudação da tela inicial.
 - **Carteira em dinheiro:** saldo inicial em dinheiro.
@@ -477,3 +479,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 30/12/2026: cada pessoa liga e desliga o Meu carro em Ajustes > O que tu quer ver no app. Conta nova começa com a pergunta "Tu tem carro ou moto?". Desligar só esconde, não apaga nada.
 - 31/12/2026: saque em dinheiro dentro de Transferência: o valor sai do banco e entra na carteira em dinheiro, sem contar como despesa. Também por voz ou texto ("saquei 200 do Itaú").
 - 31/12/2026: na Transferência, "Carteira em dinheiro" aparece na lista "Entra na conta", e a mesma conta não fica mais na saída e na entrada.
+- 01/01/2027: corrigida a parcela do carro em dobro na Projeção. O financiamento do Meu carro virou só referência e dá baixa sozinho quando a parcela é paga nas contas.

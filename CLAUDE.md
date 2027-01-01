@@ -38,6 +38,8 @@ App de controle financeiro pessoal para uso próprio do Fernando. Se funcionar b
 
 - Saque (31/12/2026): tx `k:"tr"` com `sq:1`, `a` = banco e sem `to`; `cashBal()` soma na carteira. Tela: Transferência > "Saque em dinheiro" ou destino "Carteira em dinheiro" (`F.sq`; selects com `data-tr`); voz/texto: `SQRX` em `parse`.
 
+- Financiamento do carro (01/01/2027): só referência, a pedido do Fernando; nunca gera conta, projeção ou despesa. `finPays(c)` acha os pagamentos reais (despesa fixa ligada em `c.fin.rec`: id, 0 = nenhuma, ausente = reconhece por nome e valor com `finFit`; ou despesa avulsa) e `finStat` soma as parcelas vencidas até `c.fin.pgt` + esses pagamentos + `adj`. Chaves antigas `fin<carro>|<mês>` em `S.pg` só aparecem se já tiverem pagamento.
+
 ## Etapas do projeto
 1. Etapa 1 (em andamento): básico financeiro.
 2. Etapa 2: módulo de veículos (pode virar um segundo app). Ver `docs/descritivo.md`, seção Veículos.
