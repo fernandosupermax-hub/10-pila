@@ -255,7 +255,7 @@ No topo da Projeção, o quadro **A PAGAR EM [MÊS]** junta tudo o que vence no 
 - despesas fixas cadastradas na Projeção;
 - parcela do seguro do Meu carro (quando tem valor da parcela e número de parcelas). A parcela do financiamento não entra por aqui: cadastre como despesa fixa;
 - aportes mensais dos Projetos ("Guardar todo mês");
-- fatura de cada cartão de crédito (as compras do mês anterior);
+- fatura de cada cartão de crédito: as compras do mês anterior mais o valor em aberto que você informou no cadastro do cartão ("Quanto já está gasto e não foi pago"), enquanto não for pago. Se no dia do cadastro o vencimento do mês já tinha passado, esse valor entra no mês seguinte. Compras já lançadas não contam duas vezes. Fatura de cartão sem dia de vencimento aparece no topo da lista;
 - gastos já lançados com data futura dentro do mês, marcados como "Já lançado".
 
 Cada linha mostra o ícone, o nome, de onde vem, o dia, o valor, um selo ("Venceu dia 10" em vermelho, "Vence hoje" em destaque, "Vence dia 30") e o botão **Pagar**. No topo: "Falta pagar" e "Já pago", com a barrinha do mês. Os pagos vão para "Pagos neste mês", riscados, com a data, a conta e o botão "Desfazer".
@@ -480,3 +480,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 31/12/2026: saque em dinheiro dentro de Transferência: o valor sai do banco e entra na carteira em dinheiro, sem contar como despesa. Também por voz ou texto ("saquei 200 do Itaú").
 - 31/12/2026: na Transferência, "Carteira em dinheiro" aparece na lista "Entra na conta", e a mesma conta não fica mais na saída e na entrada.
 - 01/01/2027: corrigida a parcela do carro em dobro na Projeção. O financiamento do Meu carro virou só referência e dá baixa sozinho quando a parcela é paga nas contas.
+- 01/01/2027: a fatura do cartão agora aparece em "A pagar" também quando o valor em aberto foi só informado no cadastro do cartão, sem compras lançadas. Cartão sem dia de vencimento passou para o topo da lista.
