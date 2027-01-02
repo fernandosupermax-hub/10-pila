@@ -24,7 +24,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Na primeira vez que usar o microfone, o Claude pede permissão. Fale a frase e o app abre a tela de lançamento preenchida.
 
 ## 2. Tela inicial
-- **Primeiros passos (conta nova, desde 20/12/2026):** na primeira vez que a pessoa entra, abre um passo a passo curto. Desde 30/12/2026 ele começa com a pergunta "Tu tem carro ou moto?": quem responde "Não tenho" não vê a aba Meu carro (dá para ligar depois em Ajustes). Depois vem: 1) cadastrar o primeiro banco (nome e saldo de hoje), 2) fazer o primeiro lançamento (digitando ou falando), 3) ver onde ficam o sino de lembretes, Meu carro, Projeção e o microfone. Dá para pular qualquer passo ou tudo ("Pular"). Quem pula vê na tela inicial o cartão **Primeiros passos**, com o que falta e um botão para cada item. O cartão some sozinho quando os 3 estão feitos. Contas que já tinham dados não veem o passo a passo.
+- **Primeiros passos (conta nova, desde 20/12/2026):** na primeira vez que a pessoa entra, abre um passo a passo curto. Desde 30/12/2026 ele começa com a pergunta "Tu tem carro ou moto?": quem responde "Não tenho" não vê a aba Meu carro (dá para ligar depois em Ajustes). Depois vem: 1) cadastrar o primeiro banco (nome e saldo de hoje), 2) fazer o primeiro lançamento (digitando ou falando), 3) ver onde ficam o sino de lembretes, Meu carro, Contas e o microfone. Dá para pular qualquer passo ou tudo ("Pular"). Quem pula vê na tela inicial o cartão **Primeiros passos**, com o que falta e um botão para cada item. O cartão some sozinho quando os 3 estão feitos. Contas que já tinham dados não veem o passo a passo.
 - **Cadastrar banco direto da tela inicial (desde 20/12/2026):** "+ Cadastrar banco" e "+ Cadastrar cartão benefício" abrem uma janela com nome e saldo de hoje. "Cancelar" e "Salvar conta" fecham a janela e a pessoa continua onde estava. Para alterar ou excluir contas, use "Bancos e cartões" (Ajustes). Regra do saldo: lançamentos do mesmo dia feitos antes de salvar o saldo já estão dentro do saldo informado e não contam de novo; os feitos depois contam normalmente.
 - **Visual "Noite Gaúcha" (desde 18/12/2026):** tema escuro verde-noite com destaque em verde-lima. No topo, o logo **10 Pila** e "Olá, [seu nome]" (se o nome estiver em Ajustes). Ícones de alertas, atualizar e Ajustes (engrenagem) em círculos.
 - **Cartão principal no celular:** Saldo nos bancos em destaque (valor grande em lima), com o saldo de cada conta em letra pequena logo abaixo. No mesmo cartão vêm o Resultado do mês, menor, e Receitas e Despesas lado a lado. Sem banco cadastrado, o destaque é o Resultado do mês. No computador, o Resultado do mês continua em destaque no quadro da direita.
@@ -32,9 +32,9 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Quando ainda não há banco, cartão benefício, dinheiro na carteira ou lançamentos, aparece um aviso curto com ícone e um botão para começar.
 - No topo: o mês (setas ‹ › para mudar), a saudação com seu nome, o sino de alertas e a engrenagem, que abre os Ajustes.
 - No topo, em destaque: Saldo nos bancos (o dinheiro que está nos bancos hoje). Logo abaixo, menor, o Resultado do mês (receitas menos compras e contas já pagas), com os totais de receitas e despesas. O resultado não é o saldo do banco.
-- **O que entra em Despesas do mês (desde 22/12/2026):** só as compras já feitas (no débito, Pix, dinheiro, benefício ou crédito). As contas pagas pelo botão Pagar da Projeção aparecem à parte, em "Contas da Projeção já pagas", e são descontadas só no Resultado do mês. Lançamentos com data futura aparecem em "Com data futura (ainda não conta)" e só entram nos totais quando chega o dia. Vale para a tela inicial, Lançamentos, resumo do mês e Gráficos. O saldo dos bancos, dos cartões benefício e da carteira também só muda quando chega o dia do lançamento. As metas por categoria não mudaram.
+- **O que entra em Despesas do mês (desde 22/12/2026):** só as compras já feitas (no débito, Pix, dinheiro, benefício ou crédito). As contas pagas pelo botão Pagar da aba Contas aparecem à parte, em "Contas do mês já pagas", e são descontadas só no Resultado do mês. Lançamentos com data futura aparecem em "Com data futura (ainda não conta)" e só entram nos totais quando chega o dia. Vale para a tela inicial, Lançamentos, resumo do mês e Gráficos. O saldo dos bancos, dos cartões benefício e da carteira também só muda quando chega o dia do lançamento. As metas por categoria não mudaram.
 - Benefícios (desde 22/12/2026): no mesmo quadro do Saldo nos bancos, separado por uma linha tracejada, aparece o saldo dos cartões benefício (Ticket, Flash, VR, VA). É só para consulta: não entra na soma dos bancos. Só aparece se houver cartão benefício cadastrado.
-- Cartão benefício é uma conta própria (desde 22/12/2026): crédito com categoria Vale refeição, Vale alimentação ou Benefício só pode entrar em um cartão benefício, nunca em um banco. Vale para o lançamento, a voz, a Projeção ("Recebi") e o botão que coloca lançamentos sem conta em uma conta.
+- Cartão benefício é uma conta própria (desde 22/12/2026): crédito com categoria Vale refeição, Vale alimentação ou Benefício só pode entrar em um cartão benefício, nunca em um banco. Vale para o lançamento, a voz, a aba Contas ("Recebi") e o botão que coloca lançamentos sem conta em uma conta.
 - Extrato de cada cartão benefício: no quadro Saldo benefícios, toque no nome do cartão. Aparecem as entradas (+) e as saídas (-) do mês e a lista de todos os lançamentos do cartão, separados por mês. Os botões Tudo, Entradas e Saídas filtram a lista. Lançamentos feitos antes do último saldo informado aparecem como "já incluído no saldo"; os de data futura, como "ainda não conta". Tocar em um lançamento abre a edição, para trocar o cartão.
   - "Lançamentos de benefício sem cartão": lista gastos e créditos de benefício que não estão ligados a nenhum cartão. Toque em "É do Ticket" (ou o nome do cartão) para o lançamento aparecer no extrato dele. O saldo não muda.
 - Quadro "Benefício fora do cartão certo": aparece na tela inicial só quando há lançamento de benefício contando em um banco ou sem cartão. Escolha o cartão certo de cada um e toque em "Corrigir saldo". Se algum estiver certo, escolha "Está certo, deixar como está".
@@ -45,7 +45,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Cartões de meta: um para cada categoria com meta definida.
 - Carteiras: dinheiro, vale refeição e caixinhas, mais a fatura do cartão de crédito no mês.
 - Últimos lançamentos: os cinco mais recentes, com atalho "Ver todos".
-- Barra de baixo: Início, Gráficos, microfone (centro), Meu carro, Projeção e Projetos, com o nome escrito embaixo de cada ícone. No celular, os Ajustes ficam na engrenagem do topo da tela inicial.
+- Barra de baixo: Início, Gráficos, microfone (centro), Meu carro, Contas e Projetos, com o nome escrito embaixo de cada ícone. No celular, os Ajustes ficam na engrenagem do topo da tela inicial.
 
 ## 3. Como fazer um lançamento
 **Pelo botão Lançar:** toque em Lançar com o campo vazio. Abre a tela de lançamento, onde você escolhe Despesa ou Receita e preenche os campos.
@@ -97,7 +97,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 - Se algo der errado, a mensagem é em português e diz o que fazer, por exemplo: "Não consegui acessar o microfone. Você pode digitar aqui embaixo." (com a dica de liberar o microfone no cadeado ao lado do endereço). Também dá para usar o ditado do teclado do celular no campo de texto.
 
 **O que mais dá para lançar por voz (desde 21/12/2026):** o microfone (e o campo "Ou digite aqui") entende outros tipos além de despesa e receita. Sempre abre a tela certa preenchida, para você conferir antes de salvar.
-- **Despesa ou receita fixa (Projeção):** fale "todo mês", "mensal", "por mês", "despesa fixa", "receita fixa" ou "todo dia 5". Ex.: "aluguel 1500 todo mês dia 10", "salário 5000 todo dia 5 no Itaú", "academia 120 por mês por 12 meses". Abre a Projeção com o quadro preenchido; toque em Incluir na projeção.
+- **Despesa ou receita fixa (Contas):** fale "todo mês", "mensal", "por mês", "despesa fixa", "receita fixa" ou "todo dia 5". Ex.: "aluguel 1500 todo mês dia 10", "salário 5000 todo dia 5 no Itaú", "academia 120 por mês por 12 meses". Abre a aba Contas com o quadro preenchido; toque em Incluir em Contas.
 - **Novo pedido de orçamento:** "orçamento pintura da sala: 2 latas de tinta, 3 rolos e fita crepe" ou "orçamento reforma do banheiro com 10 sacos de cimento e 2 metros de cano". O nome vem antes dos dois pontos (ou do "com"); os itens são separados por vírgula ou "e", com a quantidade na frente. Unidades como kg, metros, litros, sacos e caixas são reconhecidas. Abre o Novo pedido com a lista "Itens que entendi"; toque em Criar pedido.
 - **Preços de um fornecedor:** "preços da Loja Central: tinta 389,90, rolo 24,90, frete 25, entrega em 2 dias". Vale para o pedido aberto na tela ou, se nenhum estiver aberto, para o pedido citado pelo nome ou o mais recente em andamento. Abre o orçamento do fornecedor preenchido, com o aviso "Confira antes de salvar".
 - **Carro:** "troquei o óleo 250 reais km 50450" e "revisão 800" abrem o serviço do carro (óleo, revisão; "calibrei os pneus" abre a calibragem). "pedágio 15", "lavagem 40", "estacionamento 20", "multa 195", "IPVA 1200 em 3x" e "oficina pastilha de freio 480" abrem o Gasto do carro do tipo certo. Com mais de um carro, diga o nome do carro na frase; sem nome, vale o carro aberto.
@@ -110,7 +110,7 @@ Versão do protótipo: etapa 1 (financeiro básico). Última atualização: 17/1
 ## 5. Parcelamento no cartão de crédito
 - Escolha a forma de pagamento Crédito e informe o valor total e o número de parcelas.
 - Logo abaixo de "Em quantas parcelas?", o app já mostra a conta pronta, por exemplo "3x de R$ 333,33 (última de R$ 333,34) · total R$ 1.000,00".
-- Na Projeção, cada mês mostra só a parcela daquele mês na fatura, nunca o valor total da compra.
+- Na aba Contas, cada mês mostra só a parcela daquele mês na fatura, nunca o valor total da compra.
 - O app divide o valor e lança uma parcela em cada mês seguinte, como "TV (3/12)". A diferença de centavos do arredondamento vai para a última parcela.
 - A fatura do mês aparece na área de Carteiras, na tela inicial.
 - Para excluir, use a lixeira em qualquer parcela e escolha entre apagar só aquela parcela ou todas as parcelas da compra.
@@ -154,7 +154,7 @@ Seus sonhos e metas, com o dinheiro andando.
 - **Topo:** total guardado em todos os projetos e o botão "+ Novo projeto".
 - **Primeiro uso:** toque em um exemplo (Reserva de emergência, Viagem, Troca do carro, Casa, Estudo) para já abrir o cadastro preenchido, ou em "Criar do meu jeito".
 - **Cadastro:** nome, ícone, cor, meta (desde 20/12/2026, digite em reais: "100" vira R$ 100,00; para centavos, use vírgula, como "99,90"; o app põe os pontos de milhar), prazo opcional (mês e ano) e quanto já tem guardado (só marca, não mexe no banco). Com meta e prazo, o app mostra quanto guardar por mês para chegar lá.
-- **Guardar todo mês (opcional):** marque, informe o valor (vem sugerido pela meta e prazo) e o dia. Esse aporte entra na Projeção como compromisso e, no dia, o sino lembra. O app não move o dinheiro sozinho: você toca em Guardar.
+- **Guardar todo mês (opcional):** marque, informe o valor (vem sugerido pela meta e prazo) e o dia. Esse aporte entra na aba Contas como compromisso e, no dia, o sino lembra. O app não move o dinheiro sozinho: você toca em Guardar.
 - **Cartões:** todos os projetos têm um anel que fecha conforme o percentual, com o número no meio (desde 20/12/2026; o primeiro, o principal, tem o anel maior). Cada um mostra quanto falta, o prazo ("faltam 5 meses") e uma frase de ritmo, como "Guardando R$ 600 por mês, tu chega lá em jun/2027" ou "No ritmo atual, atinge em março". Sem meta ou sem histórico, não inventa previsão.
 - **Marcos:** 25%, 50%, 75% e 100%. Ao passar de um marco guardando dinheiro, aparece uma chuva de confete e o selo fica marcado. Em 100%, o cartão vira "Conquista!" com o botão "Concluir e arquivar".
 - **Guardar e Resgatar:** botões no cartão. Escolha o valor e a conta.
@@ -166,7 +166,7 @@ Seus sonhos e metas, com o dinheiro andando.
 - **Alterar (lápis):** muda nome, ícone, cor, meta, prazo, valor guardado hoje (sem mexer no banco) e o aporte mensal. Também tem "Mais prioridade"/"Menos prioridade" (o primeiro da lista é o principal), "Concluir / arquivar" e "Excluir projeto" (toque duas vezes).
 - **Concluídos e arquivados:** ficam numa lista no fim da tela, com o botão Reativar.
 - Aportes e resgates aparecem nos lançamentos como transferência (por exemplo "Itaú → Projeto FÉRIAS"). Não contam como receita nem despesa. Para desfazer, exclua o lançamento: o valor do projeto e do banco voltam ao que eram.
-- **Em outras telas:** Gráficos mostra quanto foi guardado nos projetos no mês; a Projeção inclui os aportes mensais combinados; o sino lembra o dia do aporte e prazo perto, e leva para a aba Projetos.
+- **Em outras telas:** Gráficos mostra quanto foi guardado nos projetos no mês; a aba Contas inclui os aportes mensais combinados; o sino lembra o dia do aporte e prazo perto, e leva para a aba Projetos.
 
 ## 10. Meu carro
 - Toque no carrinho na barra de baixo (no computador, Meu carro na barra de baixo também). Se ele não aparece, ligue em Ajustes > O que tu quer ver no app.
@@ -217,10 +217,10 @@ Seus sonhos e metas, com o dinheiro andando.
 
 ### Financiamento
 - Na aba **Financiamento** do carro, informe o valor da parcela, o número de parcelas, o dia do vencimento e o mês da 1ª parcela. Banco e valor financiado são opcionais.
-- **É só para acompanhar (desde 01/01/2027):** esta aba não cria conta a pagar, não entra na Projeção e não lança despesa. Ela mostra o percentual quitado, quanto falta, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também os juros e taxas.
-- **Baixa automática:** quando a parcela do carro é paga nas tuas contas, ela é baixada aqui. Vale para a despesa fixa ligada ao financiamento (botão Pagar na Projeção) e para a despesa avulsa com nome do carro (ex.: "parcela do carro") e valor até 15% diferente da parcela. Pagamento parcial só conta quando completa o valor. Desfazer ou excluir o pagamento volta a contagem.
+- **É só para acompanhar (desde 01/01/2027):** esta aba não cria conta a pagar, não entra na aba Contas e não lança despesa. Ela mostra o percentual quitado, quanto falta, quanto já foi pago e a próxima parcela. Com o valor financiado, mostra também os juros e taxas.
+- **Baixa automática:** quando a parcela do carro é paga nas tuas contas, ela é baixada aqui. Vale para a despesa fixa ligada ao financiamento (botão Pagar na aba Contas) e para a despesa avulsa com nome do carro (ex.: "parcela do carro") e valor até 15% diferente da parcela. Pagamento parcial só conta quando completa o valor. Desfazer ou excluir o pagamento volta a contagem.
 - **Qual despesa fixa é a parcela deste carro?** O app reconhece sozinho pelo nome e valor. Se não reconhecer, escolha a conta em "Alterar". O quadro "Como as parcelas são baixadas" mostra a conta ligada e as últimas baixas.
-- Não tem a parcela como despesa fixa? Use "+ Criar despesa fixa da parcela": abre o formulário da Projeção já preenchido.
+- Não tem a parcela como despesa fixa? Use "+ Criar despesa fixa da parcela": abre o formulário da aba Contas já preenchido.
 - Ao cadastrar, as parcelas que já venceram contam como pagas. "+ 1 parcela paga" e "− 1 parcela paga" só acertam a contagem, sem mexer no dinheiro.
 - O custo do carro no mês continua somando a parcela como referência, só na aba Meu carro.
 - **Sino:** além das metas, avisa óleo, revisão, calibragem e verificação perto de vencer (80%) ou vencidos, seguro com 80% da vigência ou a 30 dias do fim, parcela do financiamento e gastos do carro perto do vencimento.
@@ -231,28 +231,30 @@ A aba Gráficos é um painel com movimento. As colunas sobem, a rosca gira, a li
 - **Receitas × despesas:** colunas dos últimos 6 meses (receita em lima, despesa em coral), com o mês escolhido em destaque. Toque numa coluna para ver mês, receitas, despesas e resultado. Toque de novo, ou fora, para fechar.
 - **Despesas por categoria:** rosca com o total no centro. Cada categoria tem sempre a mesma cor (Sem categoria em cinza). A partir da 7ª categoria, as menores viram "Outras". Toque numa fatia ou na lista para destacar e ver o detalhe. Em "Ver lançamentos" aparecem só os lançamentos daquela categoria no mês, com o botão "Voltar aos gráficos".
 - **Resultado acumulado no mês:** linha com receitas menos despesas, dia a dia. Toque ou arraste para ver o valor de cada dia. No mês atual, o dia de hoje tem um ponto em destaque.
-- **Projeção dos próximos 3 meses:** colunas com as receitas previstas e as despesas já comprometidas (despesas fixas, fatura do cartão e lançamentos futuros), usando o que está na aba Projeção. Embaixo, a sobra prevista e quanto da receita já está comprometido em cada mês. Toque numa coluna para ver o detalhe. Sem nada previsto, aparece o botão "Cadastrar na Projeção".
+- **Próximos 3 meses:** colunas com as receitas previstas e as despesas já comprometidas (despesas fixas, fatura do cartão e lançamentos futuros), usando o que está na aba Contas. Embaixo, a sobra prevista e quanto da receita já está comprometido em cada mês. Toque numa coluna para ver o detalhe. Sem nada previsto, aparece o botão "Cadastrar em Contas".
 - **Maiores gastos do mês:** os 5 maiores, com barra na cor da categoria. Toque para abrir o lançamento.
 - Mês sem lançamentos: aparece um aviso curto e o botão "Fazer um lançamento".
 
-## 11.1 Projeção dos próximos meses
+## 11.1 Contas (a pagar, a receber e próximos meses)
 
-Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 meses. Abra pelo ícone de linha subindo na barra de baixo (entre Meu carro e Projetos) ou pelo cartão "Projeção dos próximos meses" na tela inicial.
+Até 01/01/2027 esta aba se chamava Projeção.
 
-- **Botão "+ Lançar na projeção" (desde 29/12/2026):** fica no topo da tela, antes de "A pagar". Toque nele para ir direto ao formulário. Exemplo, seguro residencial em 12 parcelas: Tipo "Despesa fixa", descrição, valor da parcela, dia do vencimento, mês em "Começa em" e 12 em "Por quantos meses". Se for pago uma vez só, use 1.
+Mostra quanto da sua receita já está comprometido nos próximos 3, 6 ou 12 meses. Abra pelo ícone de linha subindo na barra de baixo (entre Meu carro e Projetos) ou pelo cartão "Contas e próximos meses" na tela inicial.
+
+- **Botão "+ Lançar conta ou receita fixa" (desde 29/12/2026):** fica no topo da tela, antes de "A pagar". Toque nele para ir direto ao formulário. Exemplo, seguro residencial em 12 parcelas: Tipo "Despesa fixa", descrição, valor da parcela, dia do vencimento, mês em "Começa em" e 12 em "Por quantos meses". Se for pago uma vez só, use 1.
 - **Receitas e despesas fixas:** cadastre o que se repete todo mês, como salário fixo, aluguel, impostos e escola. Informe tipo, descrição, valor mensal, categoria, mês de início e por quantos meses (em branco = sem prazo). São só previsão: não mexem no saldo dos bancos.
 - **Receita fixa por origem:** ao escolher "Receita fixa", diga de onde vem (Salário, Ticket / vale, Bônus ou Outra receita), o dia do mês e onde cai (banco, cartão benefício ou carteira). Ticket já sugere o cartão benefício. Bônus vai sempre para a carteira e, se você não disser quantos meses, conta só no mês de início.
 - **Bônus nos lançamentos:** uma receita na categoria "Bônus" entra na carteira em dinheiro. Ela não pergunta conta e não muda o saldo dos bancos.
 - **Resumo do período:** receitas previstas, despesas comprometidas, sobra prevista, de onde vêm as receitas (salário, ticket, bônus, outras) e barras com o percentual comprometido de cada mês. O mês mais apertado aparece destacado.
-- **Cartão de crédito:** tudo o que foi comprado no crédito em um mês (compras à vista e parcelas) é somado e aparece no mês seguinte em uma linha só, "Cartão de crédito", com o total de todos os cartões. As compras não são descritas uma a uma na projeção: elas ficam em Lançamentos. O total de cada cartão aparece no quadro "A pagar" do mês. Exemplo: as compras de dezembro entram no total de janeiro.
+- **Cartão de crédito:** tudo o que foi comprado no crédito em um mês (compras à vista e parcelas) é somado e aparece no mês seguinte em uma linha só, "Cartão de crédito", com o total de todos os cartões. As compras não são descritas uma a uma na aba: elas ficam em Lançamentos. O total de cada cartão aparece no quadro "A pagar" do mês. Exemplo: as compras de dezembro entram no total de janeiro.
 - **Mês a mês:** role a tela para ver um cartão por mês, com receitas previstas, despesas fixas, cartão de crédito, outros lançamentos já feitos para aquela data, sobra do mês e acumulado no período. "Ver itens" abre a lista.
 - **Cores:** verde até 70% da receita comprometida, laranja a partir de 70% e vermelho a partir de 90%.
 - A previsão dos próximos meses começa no mês seguinte ao atual. O mês atual fica no quadro "A pagar neste mês", no topo.
 - Quando uma conta do mês é paga (ou um salário é recebido) pelo "A pagar neste mês", a projeção usa o lançamento real no lugar da previsão, nunca os dois somados.
 
 ### A pagar neste mês (desde 20/12/2026)
-No topo da Projeção, o quadro **A PAGAR EM [MÊS]** junta tudo o que vence no mês escolhido (setas ‹ › mudam o mês):
-- despesas fixas cadastradas na Projeção;
+No topo da aba Contas, o quadro **A PAGAR EM [MÊS]** junta tudo o que vence no mês escolhido (setas ‹ › mudam o mês):
+- despesas fixas cadastradas na aba Contas;
 - parcela do seguro do Meu carro (quando tem valor da parcela e número de parcelas). A parcela do financiamento não entra por aqui: cadastre como despesa fixa;
 - aportes mensais dos Projetos ("Guardar todo mês");
 - fatura de cada cartão de crédito: as compras do mês anterior mais o valor em aberto que você informou no cadastro do cartão ("Quanto já está gasto e não foi pago"), enquanto não for pago. Se no dia do cadastro o vencimento do mês já tinha passado, esse valor entra no mês seguinte. Compras já lançadas não contam duas vezes. Fatura de cartão sem dia de vencimento aparece no topo da lista;
@@ -277,14 +279,14 @@ Como cada tipo funciona, sem contar duas vezes:
 
 **A receber em [mês]:** as receitas fixas (salário, ticket etc.) com o botão **Recebi**, que pergunta "Entrou em qual conta?", cria a receita e muda o saldo, com Desfazer.
 
-**Sino:** conta vencendo hoje ou atrasada aparece no sino do topo, que ganha um ponto vermelho. Tocar no sino abre a Projeção.
+**Sino:** conta vencendo hoje ou atrasada aparece no sino do topo, que ganha um ponto vermelho. Tocar no sino abre a aba Contas.
 
 **Despesa fixa com dia e conta:** no cadastro há "Dia do vencimento" (dia 31 em fevereiro vence no último dia), "Sai de qual conta?" (opcional) e "Débito automático em conta". O botão "Alterar" em cada fixa muda valor, dia e conta; vale para os meses ainda não pagos e não apaga os pagamentos feitos.
 
 **Cartão de crédito:** no cadastro do cartão há "Dia do vencimento da fatura", usado no "A pagar neste mês".
 
 ## 11.2 Orçamentos (desde 20/12/2026)
-Serve para pedir preço a vários fornecedores e ver quem sai mais barato. No computador, fica na barra de baixo (Orçamentos). No celular, toque no cartão **Orçamentos** na tela inicial (perto de Projeção).
+Serve para pedir preço a vários fornecedores e ver quem sai mais barato. No computador, fica na barra de baixo (Orçamentos). No celular, toque no cartão **Orçamentos** na tela inicial (perto de Contas).
 - **Sem nenhum pedido:** a tela explica para que serve e tem dois botões: "+ Criar primeiro pedido" e "Ver um exemplo pronto". O exemplo (material para pintar a sala, com 3 fornecedores) tem uma faixa amarela avisando que é exemplo; nada dele entra nas contas, e "Excluir exemplo" apaga.
 - **1. O que você precisa:** cada item tem nome, quantidade, unidade (un, kg, m, m², m³, L, cx, pct, sc, par, h, serviço) e observação opcional (marca, cor, medida). "Salvar e adicionar outro" agiliza listas grandes. Toque no item para alterar ou excluir.
 - **2. Pedir orçamento:** "Enviar pelo WhatsApp" monta a mensagem pronta com a lista numerada, a observação do pedido e o pedido de preço por item, frete e prazo. Dá para mudar o texto, escolher um fornecedor já cadastrado ou digitar o número. Sem número, o WhatsApp abre para escolher o contato. Também tem "Copiar mensagem". "Formulário em PDF" abre a janela de impressão com o formulário do pedido (itens, quantidades, observações e colunas em branco para o fornecedor preencher preço, frete, prazo, validade e forma de pagamento) e, se já houver orçamentos, o comparativo. Escolha "Salvar como PDF" para guardar ou mandar.
@@ -308,14 +310,14 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - **O que tu quer ver no app (desde 30/12/2026):** um botão de ligar e desligar o **Meu carro**. Vale para a conta, no celular e no computador.
   - **Desligado:** somem a aba Meu carro, os avisos do carro no sino e os exemplos do microfone. Falar "abasteci 200 reais" vira uma despesa comum, sem pedir km nem litros.
   - **Nada é apagado:** carros, abastecimentos e gastos ficam guardados, e as despesas já lançadas continuam contando no mês. Ao ligar de novo, volta tudo.
-  - **Continuam na Projeção:** as parcelas do seguro, porque são contas a pagar.
+  - **Continuam na aba Contas:** as parcelas do seguro, porque são contas a pagar.
   - Para quem já usava o app, começa ligado.
 - **Seu nome:** aparece na saudação da tela inicial.
 - **Carteira em dinheiro:** saldo inicial em dinheiro.
 - **Categorias de despesa e metas:** criar, definir meta e alterar. Cada categoria mostra o total do mês.
 - **Categorias de receita:** criar e alterar. Cada categoria mostra o total do mês e em quais contas o dinheiro entrou.
   - **Botão Alterar:** abre a categoria, com o total por conta ("Onde entrou" nas receitas, "De onde saiu" nas despesas) e a lista de lançamentos do mês. Toque em um lançamento para mudar a categoria ou a conta. As setas trocam o mês.
-  - **Trocar o nome:** o nome novo vale também para os lançamentos antigos, as metas e a Projeção. Algumas categorias que o app usa sozinho (Salário, Vale refeição, Vale alimentação, Bônus, Benefício, Combustível, Manutenção do carro e Despesas do carro) não mudam de nome.
+  - **Trocar o nome:** o nome novo vale também para os lançamentos antigos, as metas e a aba Contas. Algumas categorias que o app usa sozinho (Salário, Vale refeição, Vale alimentação, Bônus, Benefício, Combustível, Manutenção do carro e Despesas do carro) não mudam de nome.
   - **Excluir:** fica dentro de Alterar e pede um segundo toque. Os lançamentos continuam no app.
   - **Atalho:** na tela inicial, o botão Alterar nos quadros Receitas e Despesas leva direto para essas listas.
 - **Bancos e cartões:** o quadro é dividido em três partes: Bancos, Cartões benefício e Cartões de crédito, cada uma com o seu botão de cadastro. Cada banco e cada cartão tem a sua própria conta de saldo. Antes de salvar, a tela mostra a conta que vai ser criada, por exemplo "Saldo Flash com R$ 320,50". O app não deixa criar duas contas do mesmo tipo com o mesmo nome.
@@ -349,7 +351,7 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
   - **Telefone:** cada conta mostra o telefone da pessoa. Tocando nele, abre a conversa no WhatsApp. Se aparecer "Sem telefone ainda", a pessoa ainda não abriu o app depois dessa mudança.
   - **Resetar senha:** embaixo de cada conta há "Resetar senha". Depois de confirmar, a pessoa recebe um e-mail com um link para criar uma senha nova (vale avisar para olhar o spam). Ninguém, nem o dono, vê a senha de outra pessoa.
   - **Liberar Premium (desde 28/12/2026):** cada conta mostra o plano (Grátis ou Premium até tal data). Toque em "Liberar Premium", escolha 1, 3, 6 ou 12 meses (ou uma data), o motivo (Compra na Hotmart, Aluno do curso ou Cortesia) e Salvar. "Renovar" soma o tempo depois do vencimento atual. "Tirar" volta a conta para o grátis. Quando a data passa, a conta volta sozinha para o grátis. Nenhum dado é apagado.
-  - **Bloqueio desligado:** por enquanto o Premium é só uma marcação. Todo mundo continua usando tudo e ninguém vê aviso de cobrança. Previsto para o Premium: Projeção, Orçamentos, Meu carro e Projetos > Realizar (a lista pode mudar).
+  - **Bloqueio desligado:** por enquanto o Premium é só uma marcação. Todo mundo continua usando tudo e ninguém vê aviso de cobrança. Previsto para o Premium: Contas, Orçamentos, Meu carro e Projetos > Realizar (a lista pode mudar).
   - Só o dono consegue liberar. Isso é garantido nas regras do banco de dados, que precisam estar publicadas no console do Firebase.
   - **Cobrança (desde 29/12/2026):** em "Cadastrar chave Pix", preencha a chave, o nome que aparece no Pix, o WhatsApp, o CPF ou CNPJ e o endereço. Dá para trocar quando quiser, em Alterar. "Ver tela Assinar" mostra como vai ficar para quem for pagar.
   - **Quando alguém pagar:** confira o Pix no banco, ache o e-mail da pessoa na lista, toque em "Liberar Premium", escolha "Pagou por Pix" e o tempo (1 mês ou 12 meses).
@@ -481,3 +483,4 @@ No topo da tela inicial, ao lado do botão de Ajustes (engrenagem), fica o botã
 - 31/12/2026: na Transferência, "Carteira em dinheiro" aparece na lista "Entra na conta", e a mesma conta não fica mais na saída e na entrada.
 - 01/01/2027: corrigida a parcela do carro em dobro na Projeção. O financiamento do Meu carro virou só referência e dá baixa sozinho quando a parcela é paga nas contas.
 - 01/01/2027: a fatura do cartão agora aparece em "A pagar" também quando o valor em aberto foi só informado no cadastro do cartão, sem compras lançadas. Cartão sem dia de vencimento passou para o topo da lista.
+- 02/01/2027: a aba Projeção passou a se chamar **Contas**. Dentro dela, a previsão fica em "Próximos meses". O botão do topo virou "+ Lançar conta ou receita fixa". Só mudou o nome: nada foi apagado e por voz ainda dá para dizer "projeção".
